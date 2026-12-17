@@ -19,24 +19,39 @@ FMT = "%Y-%m-%dT%H:%M:%SZ"
 WINDOW = 600                                  # seconden: regels binnen 10 min met dezelfde tekst = 1 alarm
 
 
-# Soort uitruk, bepaald uit de tekst van de melding. De eerste regel die past wint.
+# Soort uitruk, bepaald uit de tekst van de melding. De eerste regel die past wint,
+# dus de specifieke soorten staan bovenaan. Wat nergens bij past, valt onder Dienstverlening.
 RULES = [
-    ("Voertuigbrand", r"\bbr wegvervoer\b|voertuigbrand|autobrand"),
-    ("Storm/water", r"storm|wateroverlast"),
+    ("Ongeval gev. stof", r"ongeval gev\.? ?stof|gev\.? ?stof ongeval|ongeval.*gevaarlijke stof"),
+    ("Autom. gev. stof", r"autom\.? ?gev\.? ?stof|automatisch.*gev\.? ?stof"),
+    ("Luid/optisch alarm", r"luid ?/ ?optisch|optisch alarm|luid alarm"),
+    ("Rookmelder", r"rookmelder"),
+    ("OMS brandmelding", r"\boms\b|brandmelding|brandalarm"),
+    ("Brandgerucht", r"brandgerucht"),
+    ("Stormschade", r"storm"),
+    ("Ass. Ambulance", r"ass\.? ?ambu|tilassistentie|afhijsen|assistentie ambulance"),
+    ("Dier in problemen", r"dier in problemen|\bdier\b"),
+    ("Stank/hind. lucht", r"stank|hind\.? lucht|gaslucht"),
+    ("Liftopsluiting", r"liftopsluiting|opsluiting lift"),
+    ("Buitensluiting", r"buitensluiting"),
     ("Ongeval", r"ongeval|aanrijding|\bhv\b"),
-    ("Gaslucht/stank", r"gaslucht|stank|hind\. lucht"),
-    ("Brandmelding (OMS)", r"\boms\b|brandmelding|automatisch"),
-    ("Assistentie", r"\bass\b|ass\.|tilassistentie|afhijsen|liftopsluiting|dier in problemen|dienstverlening|assistentie"),
-    ("Buitenbrand", r"\bbr (afval|buiten|natuur|gras|berm|heide|bos|container|stro|hooi)|buitenbrand|natuurbrand"),
-    ("Binnenbrand", r"\bbr\b|brand"),
+    ("Leefmilieu", r"\bgas\b|olie|milieu|chemisch|gevaarlijke stof"),
+    ("Alarm", r"\balarm\b"),
+    ("Brand", r"\bbr\b|brand|rookontwikkeling"),
 ]
+TYPES = [naam for naam, _ in RULES] + ["Dienstverlening"]
+INDELING = 3          # verhoog dit getal als de indeling verandert: alle alarmeringen worden dan opnieuw ingedeeld
+# Namen uit eerdere versies worden omgezet naar de huidige.
+LEGACY = {"Binnenbrand": "Brand", "Buitenbrand": "Brand", "Voertuigbrand": "Brand",
+          "Storm/water": "Stormschade", "Assistentie": "Dienstverlening", "Gaslucht/stank": "Stank/hind. lucht",
+          "Brandmelding (OMS)": "OMS brandmelding", "Overig": "Dienstverlening"}
 
 
 def classify(text):
     for naam, pat in RULES:
         if re.search(pat, text):
             return naam
-    return "Overig"
+    return "Dienstverlening"
 
 
 def fetch():
@@ -109,19 +124,29 @@ def main():
         return 1
     data = {"updated": None, "incidents": []}
     if os.path.exists(OUT):
-        try:
-            d = json.load(open(OUT, encoding="utf-8-sig"))
-            if isinstance(d, dict) and isinstance(d.get("incidents"), list):
-                data = d
-            else:
-                print("data.json heeft een onverwacht formaat, ik begin opnieuw.")
-        except Exception as e:
-            print("data.json is leeg of onleesbaar, ik begin opnieuw:", e)
+        raw = open(OUT, encoding="utf-8-sig").read()
+        if raw.strip():                       # een helemaal leeg bestand mag opnieuw beginnen
+            try:
+                d = json.loads(raw)
+                if not (isinstance(d, dict) and isinstance(d.get("incidents"), list)):
+                    raise ValueError('"incidents" ontbreekt of is geen lijst')
+            except Exception as e:
+                print("FOUT: data.json is niet in orde (%s). Ik pas niets aan, zodat er niets verloren gaat. "
+                      "Herstel het bestand (zie de bewerkgeschiedenis op GitHub) en draai opnieuw." % e, file=sys.stderr)
+                return 1
+            data = d
     changed = merge(data["incidents"], new)
-    for e in data["incidents"]:               # oudere alarmeringen zonder soort aanvullen
-        if not e.get("type"):                 # een soort die je zelf hebt aangepast blijft staan
+    if data.get("indeling") != INDELING:      # eenmalig: alles opnieuw indelen na een nieuwe indeling
+        for e in data["incidents"]:
             e["type"] = classify(e.get("tx", ""))
-            changed = True
+        data["indeling"] = INDELING
+        changed = True
+    else:
+        for e in data["incidents"]:           # aanvullen of omzetten; een geldige soort die je zelf koos blijft staan
+            t = e.get("type")
+            if t not in TYPES:
+                e["type"] = LEGACY.get(t) or classify(e.get("tx", ""))
+                changed = True
     if changed:
         data["incidents"].sort(key=lambda i: i["ts"], reverse=True)
         data["updated"] = datetime.now(timezone.utc).strftime(FMT)
