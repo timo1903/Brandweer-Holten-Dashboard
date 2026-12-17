@@ -6,7 +6,7 @@
   de voertuigen worden bij elkaar opgeteld.
 - Bestaande gegevens in data.json blijven bewaard, zodat de historie groeit.
 """
-import json, os, re, sys, urllib.request
+import json, os, re, sys, urllib.request, urllib.error
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
@@ -23,9 +23,16 @@ def fetch():
     path = os.environ.get("FEED_FILE")
     if path:                                  # voor testen met een lokaal bestand
         return open(path, "rb").read()
-    req = urllib.request.Request(FEED, headers={"User-Agent": "BrandweerHoltenDashboard/1.0 (niet-commercieel)"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read()
+    req = urllib.request.Request(FEED, headers={
+        "User-Agent": "Mozilla/5.0 (compatible; BrandweerHoltenDashboard/1.0; niet-commercieel)",
+        "Accept": "application/rss+xml, application/xml, text/xml, */*"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            body = r.read()
+            print("Feed opgehaald: HTTP", r.status, "-", len(body), "bytes")
+            return body
+    except urllib.error.HTTPError as e:
+        raise RuntimeError("De server van Alarmeringen.nl antwoordde met HTTP %s %s" % (e.code, e.reason))
 
 
 def parse(xml):
@@ -78,11 +85,18 @@ def main():
     try:
         new = parse(fetch())
     except Exception as e:
-        print("Feed ophalen/lezen mislukt:", e, file=sys.stderr)
+        print("Feed ophalen/lezen mislukt:", type(e).__name__, "-", e, file=sys.stderr)
         return 1
     data = {"updated": None, "incidents": []}
     if os.path.exists(OUT):
-        data = json.load(open(OUT, encoding="utf-8"))
+        try:
+            d = json.load(open(OUT, encoding="utf-8-sig"))
+            if isinstance(d, dict) and isinstance(d.get("incidents"), list):
+                data = d
+            else:
+                print("data.json heeft een onverwacht formaat, ik begin opnieuw.")
+        except Exception as e:
+            print("data.json is leeg of onleesbaar, ik begin opnieuw:", e)
     changed = merge(data["incidents"], new)
     if changed:
         data["incidents"].sort(key=lambda i: i["ts"], reverse=True)
