@@ -4,7 +4,8 @@
   "totaal": 100,
   "05-5231": 70,
   "05-5241": 9,
-  "05-5261": 40
+  "05-5261": 40,
+  "types": {"Brand": 57, "Ongeval": 13, "Dienstverlening": 11, "Leefmilieu": 15, "Alarm": 4}
  },
  "updated": "2026-12-17T10:30:46Z",
  "incidents": [
