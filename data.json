@@ -5,9 +5,15 @@
   "05-5231": 70,
   "05-5241": 9,
   "05-5261": 40,
-  "types": {"Brand": 57, "Ongeval": 13, "Dienstverlening": 11, "Leefmilieu": 15, "Alarm": 4}
+  "types": {
+   "Brand": 57,
+   "Ongeval": 13,
+   "Dienstverlening": 11,
+   "Leefmilieu": 15,
+   "Alarm": 4
+  }
  },
- "updated": "2026-12-17T10:30:46Z",
+ "updated": "2026-12-17T10:50:19Z",
  "incidents": [
   {
    "ts": "2026-12-16T16:20:39Z",
@@ -31,7 +37,7 @@
     "05-5231"
    ],
    "id": "17d2124b72c3",
-   "type": "Voertuigbrand"
+   "type": "Brand"
   },
   {
    "ts": "2026-12-09T17:56:05Z",
@@ -44,7 +50,7 @@
     "05-5231"
    ],
    "id": "51236a1cc52f",
-   "type": "Voertuigbrand"
+   "type": "Brand"
   },
   {
    "ts": "2026-12-06T09:16:09Z",
@@ -56,7 +62,7 @@
     "05-5231"
    ],
    "id": "0dc41523d8f7",
-   "type": "Assistentie"
+   "type": "Ass. Ambulance"
   },
   {
    "ts": "2026-11-20T16:47:01Z",
@@ -68,7 +74,7 @@
     "05-5231"
    ],
    "id": "bee36a5601ac",
-   "type": "Assistentie"
+   "type": "Dier in problemen"
   },
   {
    "ts": "2026-11-16T13:05:56Z",
@@ -80,7 +86,7 @@
     "05-5231"
    ],
    "id": "29bcfe862cd4",
-   "type": "Assistentie"
+   "type": "Ass. Ambulance"
   },
   {
    "ts": "2026-11-12T22:49:13Z",
@@ -93,7 +99,7 @@
     "05-5231"
    ],
    "id": "7c1ddcad8102",
-   "type": "Binnenbrand"
+   "type": "Brand"
   },
   {
    "ts": "2026-10-23T20:02:44Z",
@@ -105,7 +111,7 @@
     "05-5231"
    ],
    "id": "e156e0ddf088",
-   "type": "Storm/water"
+   "type": "Stormschade"
   },
   {
    "ts": "2026-10-23T18:40:14Z",
@@ -117,7 +123,7 @@
     "05-5231"
    ],
    "id": "45a6afd0cc60",
-   "type": "Storm/water"
+   "type": "Stormschade"
   },
   {
    "ts": "2026-10-12T07:10:35Z",
@@ -130,7 +136,7 @@
     "05-5231"
    ],
    "id": "24b6a9c267c2",
-   "type": "Buitenbrand"
+   "type": "Brand"
   },
   {
    "ts": "2026-10-09T13:15:12Z",
@@ -142,7 +148,7 @@
     "05-5231"
    ],
    "id": "b3c6824cd408",
-   "type": "Storm/water"
+   "type": "Stormschade"
   },
   {
    "ts": "2026-10-02T16:40:48Z",
@@ -154,7 +160,7 @@
     "05-5231"
    ],
    "id": "a1fefb6f60ba",
-   "type": "Gaslucht/stank"
+   "type": "Stank/hind. lucht"
   },
   {
    "ts": "2026-10-02T15:34:39Z",
@@ -166,7 +172,7 @@
     "05-5231"
    ],
    "id": "c7c841179410",
-   "type": "Assistentie"
+   "type": "Liftopsluiting"
   },
   {
    "ts": "2026-09-20T12:06:05Z",
@@ -179,7 +185,8 @@
     "05-5231"
    ],
    "id": "0b976782d26b",
-   "type": "Binnenbrand"
+   "type": "Brand"
   }
- ]
+ ],
+ "indeling": 3
 }
