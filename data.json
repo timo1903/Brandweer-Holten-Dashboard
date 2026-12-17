@@ -1,1 +1,163 @@
-{"updated": null, "incidents": []}
+{
+ "updated": "2026-12-17T10:11:34Z",
+ "incidents": [
+  {
+   "ts": "2026-12-16T16:20:39Z",
+   "prio": 1,
+   "tx": "bon-02 ongeval wegvervoer n344 - deventerweg holten",
+   "loc": "Ongeval op Deventerweg in Holten",
+   "oms": "bon-02 ongeval wegvervoer n344 - deventerweg holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "id": "9947e270ba31"
+  },
+  {
+   "ts": "2026-12-12T11:02:39Z",
+   "prio": 1,
+   "tx": "bon-04 br wegvervoer auto oude stationsweg holten",
+   "loc": "Voertuigbrand op Oude Stationsweg in Holten",
+   "oms": "bon-04 br wegvervoer auto oude stationsweg holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "id": "17d2124b72c3"
+  },
+  {
+   "ts": "2026-12-09T17:56:05Z",
+   "prio": 1,
+   "tx": "bon-02 br wegvervoer auto a1 li 120,4 holten",
+   "loc": "Voertuigbrand op A1 in Holten",
+   "oms": "bon-02 br wegvervoer auto a1 li 120,4 holten",
+   "voertuigen": [
+    "05-5261",
+    "05-5231"
+   ],
+   "id": "51236a1cc52f"
+  },
+  {
+   "ts": "2026-12-06T09:16:09Z",
+   "prio": 1,
+   "tx": "bon-06 ass. ambu afhijsen, tilassistentie haarstraat holten",
+   "loc": "Assistentie ambulance op Haarstraat in Holten",
+   "oms": "bon-06 ass. ambu afhijsen, tilassistentie haarstraat holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "id": "0dc41523d8f7"
+  },
+  {
+   "ts": "2026-11-20T16:47:01Z",
+   "prio": 2,
+   "tx": "bon-11 dier in problemen tolweg holten",
+   "loc": "Dier in problemen op Tolweg in Holten",
+   "oms": "bon-11 dier in problemen tolweg holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "id": "bee36a5601ac"
+  },
+  {
+   "ts": "2026-11-16T13:05:56Z",
+   "prio": 2,
+   "tx": "bon-04 ass. ambu afhijsen, tilassistentie smidsbelt holten",
+   "loc": "Assistentie ambulance op Smidsbelt in Holten",
+   "oms": "bon-04 ass. ambu afhijsen, tilassistentie smidsbelt holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "id": "29bcfe862cd4"
+  },
+  {
+   "ts": "2026-11-12T22:49:13Z",
+   "prio": 1,
+   "tx": "bon-01 kleine br br woning schoorsteen winkelbergweg holten",
+   "loc": "Woningbrand op Winkelbergweg in Holten",
+   "oms": "bon-01 kleine br br woning schoorsteen winkelbergweg holten",
+   "voertuigen": [
+    "05-5261",
+    "05-5231"
+   ],
+   "id": "7c1ddcad8102"
+  },
+  {
+   "ts": "2026-10-23T20:02:44Z",
+   "prio": 2,
+   "tx": "bon-105 stormschade raalterweg holten",
+   "loc": "Stormschade op Raalterweg in Holten",
+   "oms": "bon-105 stormschade raalterweg holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "id": "e156e0ddf088"
+  },
+  {
+   "ts": "2026-10-23T18:40:14Z",
+   "prio": 2,
+   "tx": "bon-105 stormschade n350 - rijssenseweg 5,3 holten",
+   "loc": "Stormschade op Rijssenseweg in Holten",
+   "oms": "bon-105 stormschade n350 - rijssenseweg 5,3 holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "id": "45a6afd0cc60"
+  },
+  {
+   "ts": "2026-10-12T07:10:35Z",
+   "prio": 2,
+   "tx": "bon-02 br afval dorperdijk holten",
+   "loc": "Afvalbrand op Dorperdijk in Holten",
+   "oms": "bon-02 br afval dorperdijk holten",
+   "voertuigen": [
+    "05-5261",
+    "05-5231"
+   ],
+   "id": "24b6a9c267c2"
+  },
+  {
+   "ts": "2026-10-09T13:15:12Z",
+   "prio": 2,
+   "tx": "bon-08 stormschade tolweg holten",
+   "loc": "Stormschade op Tolweg in Holten",
+   "oms": "bon-08 stormschade tolweg holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "id": "b3c6824cd408"
+  },
+  {
+   "ts": "2026-10-02T16:40:48Z",
+   "prio": 1,
+   "tx": "bon-03 stank/hind. lucht gaslucht binnen lageweg holten",
+   "loc": "Gaslucht op Lageweg in Holten",
+   "oms": "bon-03 stank/hind. lucht gaslucht binnen lageweg holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "id": "a1fefb6f60ba"
+  },
+  {
+   "ts": "2026-10-02T15:34:39Z",
+   "prio": 2,
+   "tx": "bon-04 liftopsluiting diessenplas carinova zorg vrijheidslaan holten",
+   "loc": "Assistentie bij liftopsluiting op Vrijheidslaan in Holten",
+   "oms": "bon-04 liftopsluiting diessenplas carinova zorg vrijheidslaan holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "id": "c7c841179410"
+  },
+  {
+   "ts": "2026-09-20T12:06:05Z",
+   "prio": 1,
+   "tx": "bon-02 br woning dak holterberg de camping reebokkenweg holten",
+   "loc": "Woningbrand op Reebokkenweg in Holten",
+   "oms": "bon-02 br woning dak holterberg de camping reebokkenweg holten",
+   "voertuigen": [
+    "05-5261",
+    "05-5231"
+   ],
+   "id": "0b976782d26b"
+  }
+ ]
+}
