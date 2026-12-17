@@ -372,5 +372,54 @@ $("admBtn").onclick=function(){$("adm").classList.toggle("open");if($("adm").cla
 function load(){if(!DATA_URL)return;fetch(DATA_URL+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){feed=d.incidents||[];feedOff=d.startwaarden||{};render()}).catch(function(){})}
 render();if(DATA_URL){load();setInterval(load,REFRESH_MS)}
 </script>
+<!-- ===== AUTO-SCROLL: plak dit blok vlak voor </body> ===== -->
+<style>
+#autoscroll-knop{position:fixed;left:14px;bottom:14px;height:34px;padding:0 12px;border-radius:99px;border:1px solid rgba(128,128,128,.4);background:#fff;color:#1c1b1a;font:12px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.18);opacity:.6;z-index:9999;display:none}
+#autoscroll-knop:hover{opacity:1}
+@media (prefers-color-scheme:dark){#autoscroll-knop{background:#201f1e;color:#f3f1ee}}
+</style>
+<button id="autoscroll-knop" type="button" title="Automatisch scrollen aan of uit">⏸ Auto-scroll</button>
+<script>
+(function(){
+  // Rustig naar beneden, onderaan even wachten, dan terug naar boven en opnieuw.
+  // Bij aanraken, scrollen of een toets pauzeert het even en gaat daarna verder.
+  function autoScroll(o){
+    var y=0,phase="top",until=o.now()+o.pause*1000,last=o.now(),busy=0,on=true,seen=false;
+    function frame(){
+      var n=o.now(),dt=Math.min(100,n-last),max=o.max();last=n;
+      if(!on||max<4){o.raf(frame);return}
+      if(n<busy){seen=true;o.raf(frame);return}
+      if(seen){seen=false;y=o.get();phase=y>=max-2?"bottom":"down";until=n+(phase==="bottom"?o.pause*1000:0)}
+      if(phase==="top"&&n>=until)phase="down";
+      else if(phase==="down"){y=Math.min(max,y+o.speed*dt/1000);o.set(y);if(y>=max){phase="bottom";until=n+o.pause*1000}}
+      else if(phase==="bottom"&&n>=until){y=0;o.set(0);phase="top";until=n+o.pause*1000}
+      o.raf(frame);
+    }
+    o.raf(frame);
+    return{touch:function(){busy=o.now()+o.idle*1000;seen=true},toggle:function(){on=!on;if(on){y=o.get();seen=false;phase=y>=o.max()-2?"bottom":"down";until=o.now()+(phase==="bottom"?o.pause*1000:0)}return on}};
+  }
+
+  var q=null;try{q=new URLSearchParams(location.search)}catch(e){}
+  var g=function(k,d){var v=q&&q.get(k);return v!=null&&v!==""&&!isNaN(+v)?+v:d},mode=q&&q.get("scroll");
+  var rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(mode==="uit"||(rm&&mode!=="aan"))return;            // ?scroll=uit zet het uit
+  var knop=document.getElementById("autoscroll-knop"),H=document.documentElement;
+  H.style.scrollBehavior="auto";
+  var c=autoScroll({
+    speed:g("snelheid",20),   // pixels per seconde
+    pause:g("pauze",6),       // seconden wachten bovenaan en onderaan
+    idle:g("wacht",20),       // seconden pauze na een aanraking
+    max:function(){return Math.max(0,H.scrollHeight-window.innerHeight)},
+    get:function(){return window.pageYOffset||H.scrollTop||0},
+    set:function(y){window.scrollTo(0,Math.round(y))},
+    raf:function(f){window.requestAnimationFrame(f)},
+    now:function(){return performance.now()}
+  });
+  ["wheel","touchstart","pointerdown","keydown"].forEach(function(e){window.addEventListener(e,c.touch,{passive:true})});
+  knop.style.display="block";
+  knop.onclick=function(){knop.textContent=c.toggle()?"⏸ Auto-scroll":"▶ Auto-scroll"};
+})();
+</script>
+<!-- ===== einde auto-scroll ===== -->
 </body>
 </html>
