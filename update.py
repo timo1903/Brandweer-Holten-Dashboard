@@ -19,6 +19,26 @@ FMT = "%Y-%m-%dT%H:%M:%SZ"
 WINDOW = 600                                  # seconden: regels binnen 10 min met dezelfde tekst = 1 alarm
 
 
+# Soort uitruk, bepaald uit de tekst van de melding. De eerste regel die past wint.
+RULES = [
+    ("Voertuigbrand", r"\bbr wegvervoer\b|voertuigbrand|autobrand"),
+    ("Storm/water", r"storm|wateroverlast"),
+    ("Ongeval", r"ongeval|aanrijding|\bhv\b"),
+    ("Gaslucht/stank", r"gaslucht|stank|hind\. lucht"),
+    ("Brandmelding (OMS)", r"\boms\b|brandmelding|automatisch"),
+    ("Assistentie", r"\bass\b|ass\.|tilassistentie|afhijsen|liftopsluiting|dier in problemen|dienstverlening|assistentie"),
+    ("Buitenbrand", r"\bbr (afval|buiten|natuur|gras|berm|heide|bos|container|stro|hooi)|buitenbrand|natuurbrand"),
+    ("Binnenbrand", r"\bbr\b|brand"),
+]
+
+
+def classify(text):
+    for naam, pat in RULES:
+        if re.search(pat, text):
+            return naam
+    return "Overig"
+
+
 def fetch():
     path = os.environ.get("FEED_FILE")
     if path:                                  # voor testen met een lokaal bestand
@@ -56,7 +76,7 @@ def parse(xml):
         text = re.sub(r"\s+", " ", text).strip(" .")
         ts = parsedate_to_datetime(pub).astimezone(timezone.utc)
         out.append({"ts": ts.strftime(FMT), "prio": int(pr.group(1)) if pr else 2,
-                    "tx": text, "loc": desc or text, "oms": text, "voertuigen": vs})
+                    "tx": text, "type": classify(text), "loc": desc or text, "oms": text, "voertuigen": vs})
     return out
 
 
@@ -98,6 +118,10 @@ def main():
         except Exception as e:
             print("data.json is leeg of onleesbaar, ik begin opnieuw:", e)
     changed = merge(data["incidents"], new)
+    for e in data["incidents"]:               # oudere alarmeringen zonder soort aanvullen
+        if not e.get("type"):                 # een soort die je zelf hebt aangepast blijft staan
+            e["type"] = classify(e.get("tx", ""))
+            changed = True
     if changed:
         data["incidents"].sort(key=lambda i: i["ts"], reverse=True)
         data["updated"] = datetime.now(timezone.utc).strftime(FMT)
