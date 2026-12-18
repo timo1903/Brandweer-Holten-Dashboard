@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T22:38:20Z",
+ "updated": "2026-12-18T22:48:12Z",
  "bron_tot": "2026-12-18T22:15:00Z",
  "indeling": 4,
  "soorten": {
@@ -528,7 +528,11 @@
     "05-5231",
     "05-5261"
    ],
-   "type": "Schoorsteenbrand"
+   "type": "Schoorsteenbrand",
+   "geo": [
+    52.2969,
+    6.4126
+   ]
   },
   {
    "id": "12a0ae09fe5e",
@@ -540,7 +544,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Stormschade"
+   "type": "Stormschade",
+   "geo": [
+    52.301,
+    6.3816
+   ]
   },
   {
    "id": "2a7f7e2494b4",
@@ -552,7 +560,11 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Voertuigbrand"
+   "type": "Voertuigbrand",
+   "geo": [
+    52.2436,
+    6.3301
+   ]
   },
   {
    "id": "337abe0ba704",
@@ -564,7 +576,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Voertuigbrand"
+   "type": "Voertuigbrand",
+   "geo": [
+    52.2436,
+    6.3301
+   ]
   },
   {
    "id": "792e5a2b7d68",
@@ -576,7 +592,11 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Industriebrand"
+   "type": "Industriebrand",
+   "geo": [
+    52.2249,
+    6.6968
+   ]
   },
   {
    "id": "331266bc573a",
@@ -588,7 +608,11 @@
    "voertuigen": [
     "05-5241"
    ],
-   "type": "Natuurbrand"
+   "type": "Natuurbrand",
+   "geo": [
+    52.2232,
+    6.3307
+   ]
   },
   {
    "id": "431b400249d1",
@@ -600,7 +624,11 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Woningbrand"
+   "type": "Woningbrand",
+   "geo": [
+    52.1918,
+    6.4778
+   ]
   },
   {
    "id": "f5521f3454bf",
@@ -612,7 +640,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Autom. gev. stof"
+   "type": "Autom. gev. stof",
+   "geo": [
+    52.2754,
+    6.3977
+   ]
   },
   {
    "id": "d993fb69d012",
@@ -624,7 +656,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Brandgerucht"
+   "type": "Brandgerucht",
+   "geo": [
+    52.2644,
+    6.4023
+   ]
   },
   {
    "id": "d403e96612e6",
@@ -636,7 +672,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Stormschade"
+   "type": "Stormschade",
+   "geo": [
+    52.2802,
+    6.4429
+   ]
   },
   {
    "id": "71fc6c5b6001",
@@ -648,7 +688,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Voertuigbrand"
+   "type": "Voertuigbrand",
+   "geo": [
+    52.279,
+    6.3834
+   ]
   },
   {
    "id": "feddb636216e",
@@ -660,7 +704,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Ongeval gev. stof"
+   "type": "Ongeval gev. stof",
+   "geo": [
+    52.2557,
+    6.4297
+   ]
   },
   {
    "id": "9bd9a3cc42e4",
@@ -672,7 +720,11 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Natuurbrand"
+   "type": "Natuurbrand",
+   "geo": [
+    52.2236,
+    6.334
+   ]
   },
   {
    "id": "f5c546ca0e62",
@@ -684,7 +736,11 @@
    "voertuigen": [
     "05-5241"
    ],
-   "type": "Natuurbrand"
+   "type": "Natuurbrand",
+   "geo": [
+    52.2236,
+    6.334
+   ]
   },
   {
    "id": "7e073cd23ffe",
@@ -696,7 +752,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Stormschade"
+   "type": "Stormschade",
+   "geo": [
+    52.2757,
+    6.4251
+   ]
   },
   {
    "id": "7fa74b0e8bbd",
@@ -708,7 +768,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Buitensluiting"
+   "type": "Buitensluiting",
+   "geo": [
+    52.2835,
+    6.4209
+   ]
   },
   {
    "id": "35727172d66a",
@@ -720,7 +784,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Stormschade"
+   "type": "Stormschade",
+   "geo": [
+    52.2674,
+    6.3909
+   ]
   },
   {
    "id": "b627eff318ed",
@@ -732,7 +800,11 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Buitenbrand"
+   "type": "Buitenbrand",
+   "geo": [
+    52.2232,
+    6.4613
+   ]
   },
   {
    "id": "e6786c136ac0",
@@ -744,7 +816,11 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Brand sportaccommodatie"
+   "type": "Brand sportaccommodatie",
+   "geo": [
+    52.295,
+    6.5106
+   ]
   },
   {
    "id": "2c5cc7f0f3d0",
@@ -756,7 +832,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Stormschade"
+   "type": "Stormschade",
+   "geo": [
+    52.2936,
+    6.3751
+   ]
   },
   {
    "id": "f74c873907d4",
@@ -768,7 +848,11 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Voertuigbrand"
+   "type": "Voertuigbrand",
+   "geo": [
+    52.2501,
+    6.4712
+   ]
   },
   {
    "id": "5324d4949421",
@@ -780,7 +864,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Stormschade"
+   "type": "Stormschade",
+   "geo": [
+    52.3089,
+    6.4151
+   ]
   },
   {
    "id": "f9c62871c4d0",
@@ -792,7 +880,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Ass. Ambulance"
+   "type": "Ass. Ambulance",
+   "geo": [
+    52.2583,
+    6.4839
+   ]
   },
   {
    "id": "6fe97fdfc915",
@@ -804,7 +896,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Stormschade"
+   "type": "Stormschade",
+   "geo": [
+    52.2625,
+    6.3278
+   ]
   },
   {
    "id": "395b6c5d28ab",
@@ -816,7 +912,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Stormschade"
+   "type": "Stormschade",
+   "geo": [
+    52.2625,
+    6.3278
+   ]
   },
   {
    "id": "e056528cefed",
@@ -828,7 +928,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Stormschade"
+   "type": "Stormschade",
+   "geo": [
+    52.2625,
+    6.3278
+   ]
   },
   {
    "id": "8caf97e5caf3",
@@ -840,7 +944,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Woningbrand"
+   "type": "Woningbrand",
+   "geo": [
+    52.3023,
+    6.4958
+   ]
   },
   {
    "id": "4f89c15a432f",
@@ -852,7 +960,11 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Buitenbrand"
+   "type": "Buitenbrand",
+   "geo": [
+    52.2977,
+    6.4837
+   ]
   },
   {
    "id": "78f42ab8202b",
@@ -864,7 +976,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Buitenbrand"
+   "type": "Buitenbrand",
+   "geo": [
+    52.2977,
+    6.4837
+   ]
   },
   {
    "id": "aaec93dfd717",
@@ -876,7 +992,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Luid/optisch alarm"
+   "type": "Luid/optisch alarm",
+   "geo": [
+    52.2791,
+    6.4175
+   ]
   },
   {
    "id": "434cdcadc870",
@@ -888,7 +1008,11 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Brand bijgebouw"
+   "type": "Brand bijgebouw",
+   "geo": [
+    52.3203,
+    6.4873
+   ]
   },
   {
    "id": "318ddc354ba6",
