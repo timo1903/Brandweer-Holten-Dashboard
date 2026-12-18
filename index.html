@@ -440,9 +440,9 @@ function render(){
     spark("s"+(i+2),vp[i].slice(0,mo+1),"var("+COL[i]+")");ring("r"+(i+2),YT?vc[i]/YT:0,"var("+COL[i]+")")});
   spark("s1",perM.slice(0,mo+1),"#fff");
   // de balk telt meldingen: alarmeringen van dezelfde melding (bijv. twee voertuigen na elkaar) tellen als één
-  var MT=meldTs(A),vandaag=dayKey(now),maandTerug=new Date(now);maandTerug.setMonth(maandTerug.getMonth()-1);
+  var MT=meldTs(A),vandaag=dayKey(now);
   var cn=function(f){return MT.filter(f).length};
-  $("gl").innerHTML=[["Vandaag",cn(function(t){return dayKey(t)===vandaag})],["7 dagen",cn(function(t){return t>=+now-6048e5})],["Laatste maand",cn(function(t){return t>=+maandTerug})]].map(function(x){return"<div><b>"+x[1]+"</b><span>"+x[0]+"</span></div>"}).join("");
+  $("gl").innerHTML=[["Vandaag",cn(function(t){return dayKey(t)===vandaag})],["7 dagen",cn(function(t){return t>=+now-6048e5})],[MAANDN[mo].charAt(0).toUpperCase()+MAANDN[mo].slice(1),cn(function(t){return yOf(t)===y&&mOf(t)===mo})]].map(function(x){return"<div><b>"+x[1]+"</b><span>"+x[0]+"</span></div>"}).join("");
   $("yr").textContent=y;
   if(feedOff&&feedOff.totaal!=null&&+feedOff.jaar!==y&&+feedOff.jaar!==y-1)warn.push("De startwaarden tellen niet mee, want \"jaar\" in data.json is niet "+y+".");
   $("wn").textContent=warn.length?"Let op: "+warn.join(" ")+" Controleer data.json.":"";
