@@ -1,0 +1,5 @@
+# Eigen indeling van soorten uitruk. Een regel per soort:  Soort = Categorie
+# Categorie is Brand, Ongeval, Dienstverlening, Leefmilieu of Alarm.
+# Wat hier staat wint altijd van de automatische indeling.
+# Voorbeeld (haal het # weg om het te gebruiken):
+# Waterlekkage = Leefmilieu
