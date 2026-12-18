@@ -253,6 +253,22 @@ var NLC={},NLF=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Amsterdam",year
 function nlp(ts){var k=+new Date(ts),c=NLC[k];if(c)return c;var o={};NLF.formatToParts(new Date(k)).forEach(function(p){if(p.type==="year"||p.type==="month")o[p.type]=+p.value});return NLC[k]=o}
 function yOf(ts){return nlp(ts).year}
 function mOf(ts){return nlp(ts).month-1}
+// P2000-tekst netjes weergeven: BON in hoofdletters, wegnummers (N344, A1) en kernwoorden als BR in hoofdletters,
+// en elk ander woord (incident, straat, plaats) met een hoofdletter. Klein blijven: li, re, ri, op, in, van, de ...
+var P_KLEIN={li:1,re:1,ri:1,op:1,in:1,van:1,aan:1,bij:1,en:1,ter:1,te:1,voor:1,met:1,naar:1,tot:1};
+var P_HOOFD={br:1,oms:1,ass:1,ao:1,hv:1,gev:1,rs:1,dia:1};
+function p2000(t){
+  if(!t)return"";
+  var first=true;
+  return String(t).replace(/\s+/g," ").trim().split(" ").map(function(w){
+    var l=w.toLowerCase(),out;
+    if(/^bon-?\d*$/.test(l))out=l.toUpperCase();
+    else if(/^[anse]\d{1,3}[a-z]?$/.test(l)||P_HOOFD[l])out=l.toUpperCase();
+    else if(!/[a-z]/.test(l))out=w;
+    else if(P_KLEIN[l]&&!first)out=l;
+    else out=l.split("-").map(function(x){return/^\d/.test(x)?x:x.charAt(0).toUpperCase()+x.slice(1)}).join("-");
+    first=false;return out}).join(" ");
+}
 function lab(t){t=LEG[t]||t;return t||"Dienstverlening"}
 var sumO=function(o){return Object.keys(o||{}).reduce(function(a,k){return a+(+o[k]||0)},0)};
 
@@ -359,7 +375,7 @@ function render(){
     var dk=dagTxt(i.ts);
     if(dk!==lastD){lastD=dk;var cnt=A.slice(0,60).filter(function(x){return dagTxt(x.ts)===dk}).length;rh+='<li class="dh" style="list-style:none"><span>'+esc(dk)+'</span><i>'+cnt+' alarmering'+(cnt===1?'':'en')+'</i></li>'}
     var nw=Date.now()-new Date(i.ts)<36e5,tm=new Date(i.ts).toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Amsterdam"});
-    rh+='<li class="a" style="--sc:'+tcol(nt(i.type))+';animation-delay:'+Math.min(n,12)*.04+'s"><div class="tm"><b>'+tm+'</b><span>'+agoShort(i.ts)+'</span></div><div class="m"><b>'+esc(i.loc)+(+i.prio===1?'<span class="p p1">PRIO 1</span>':'')+(nw?'<span class="p new">NIEUW</span>':'')+'</b>'+(i.oms?'<span class="d">'+esc(i.oms)+'</span>':'')+'<div class="cs">'+chips(i)+'</div></div></li>'});
+    rh+='<li class="a" style="--sc:'+tcol(nt(i.type))+';animation-delay:'+Math.min(n,12)*.04+'s"><div class="tm"><b>'+tm+'</b><span>'+agoShort(i.ts)+'</span></div><div class="m"><b>'+esc(i.loc)+(+i.prio===1?'<span class="p p1">PRIO 1</span>':'')+(nw?'<span class="p new">NIEUW</span>':'')+'</b>'+(i.oms?'<span class="d">'+esc(p2000(i.oms))+'</span>':'')+'<div class="cs">'+chips(i)+'</div></div></li>'});
   $("recent").innerHTML=rh;
   var L=A[0];$("last").textContent=L?(L.voertuigen.length?L.voertuigen.join(" + ")+" · ":"")+L.loc:"Voer een alarmering in via Beheer";
   tick();
