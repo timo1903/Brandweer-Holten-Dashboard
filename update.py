@@ -255,7 +255,9 @@ def straat_van(loc):
     if " in " in t:
         t, plaats = t.rsplit(" in ", 1)
     t, plaats = t.strip(), plaats.strip() or "Holten"
-    if not (2 <= len(t) <= 40) or re.search(r"\d{3,}|bon-", t, re.I):
+    t = re.sub(r"\b(?:Li|Re|Ri)\b\s*-?|\b\d+,\d+\b|\b(?:PKP|BST)\b|\bq\b", " ", t)   # hectometerpaal en wegrestaurant-afkortingen
+    t = " ".join(t.split()).strip(" -")
+    if not (2 <= len(t) <= 60) or re.search(r"\b\d{5,}\b|bon-", t, re.I):
         return None
     return t, plaats
 
@@ -324,6 +326,32 @@ def locaties(incidents):
     return veranderd
 
 
+KAART_ADRES = "Eg 15, Holten"      # het midden van de kaart (de kazerne); de kaart toont 20 km rondom dit adres
+
+
+def kaartmidden(data):
+    """Zoekt het adres van de kaart eenmalig op en bewaart het in data.json. Geeft True als er iets veranderde."""
+    k = data.get("kaart")
+    if isinstance(k, dict) and k.get("adres") == KAART_ADRES and isinstance(k.get("geo"), list):
+        return False
+    try:
+        mock = os.environ.get("GEO_MOCK")
+        if mock:
+            g = json.load(open(mock)).get(KAART_ADRES)
+        else:
+            docs = pdok({"q": KAART_ADRES.replace(",", ""), "rows": 1, "fq": ["type:adres"]})
+            g = punt(docs[0]) if docs else None
+    except Exception as ex:
+        print("Kaartmidden opzoeken lukt nu niet (%s: %s), volgende keer opnieuw" % (type(ex).__name__, ex))
+        return False
+    if not g:
+        print("Adres voor de kaart niet gevonden: " + KAART_ADRES)
+        return False
+    data["kaart"] = {"adres": KAART_ADRES, "geo": g, "straal_km": 20}
+    print("Kaartmidden: %s -> %s" % (KAART_ADRES, g))
+    return True
+
+
 def main():
     try:
         new = parse(fetch())
@@ -345,6 +373,8 @@ def main():
                      "of staat er een komma of accolade te veel. Er is niets aangepast." % e)
                 return 1
             data = d
+    if data.get("bron_tot"):                  # alles tot dit moment komt uit het incidentenoverzicht (PDF); de feed voegt alleen nieuwere toe
+        new = [n for n in new if n["ts"] > data["bron_tot"]]
     changed = merge(data["incidents"], new)
     soorten = data.get("soorten") if isinstance(data.get("soorten"), dict) else {}
     overrides = lees_indeling()
@@ -363,6 +393,8 @@ def main():
         if soorten.get(naam) != groep:
             soorten[naam] = groep
     if locaties(data["incidents"]):
+        changed = True
+    if kaartmidden(data):
         changed = True
     if herindelen:
         data["indeling"] = INDELING
