@@ -256,7 +256,7 @@ def main():
     maak_pdf(st, pad, stand, definitief, vorig)
     print("PDF gemaakt:", pad, "|", stand, "|", st["meldingen"], "meldingen,", st["alarmeringen"], "alarmeringen")
     if definitief and not a.niet_vastleggen:
-        jaren[str(jaar)] = dict({"meldingen": st["meldingen"], "alarmeringen": st["alarmeringen"]}, **st["auto"])
+        jaren[str(jaar)] = dict({"meldingen": st["meldingen"], "alarmeringen": st["alarmeringen"], "perMaand": st["per_maand"]}, **st["auto"])
         json.dump(jaren, open(JAREN, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print("Jaartotalen vastgelegd in", JAREN)
     return 0
