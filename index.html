@@ -51,12 +51,16 @@ svg text{fill:var(--mut);font-size:11px;font-family:inherit}
 .leg div{display:flex;align-items:center;gap:8px;padding:3px 0}
 .leg i{width:10px;height:10px;border-radius:3px;flex:none}.leg b{margin-left:auto}
 ul.rec{list-style:none;margin:0;padding:0}
-.rec li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);animation:up .5s both}
-.rec li:last-child{border:0}
-.rec .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:12px;flex:none}
-.rec .m{flex:1;min-width:0}.rec .m b{display:block;font-size:14px}
-.rec .m span{display:block;color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rec em{font-style:normal;color:var(--mut);font-size:12px;white-space:nowrap;text-align:right}
+.rec .dh{position:sticky;top:0;z-index:1;background:var(--card,#fff);padding:12px 4px 6px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);display:flex;justify-content:space-between}
+.rec .dh i{font-style:normal;font-weight:600;letter-spacing:0}
+.rec li.a{display:flex;gap:14px;align-items:flex-start;padding:11px 10px 11px 12px;margin:3px 0;border-radius:12px;border-left:4px solid var(--sc,#999);background:rgba(120,110,100,.05);animation:up .5s both}
+.rec .tm{flex:none;width:86px;text-align:left}
+.rec .tm b{display:block;font-size:17px;line-height:1.1;font-variant-numeric:tabular-nums}
+.rec .tm span{display:block;margin-top:3px;font-size:11px;color:var(--mut);white-space:nowrap}
+.rec .m{flex:1;min-width:0}
+.rec .m b{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:15px;line-height:1.25}
+.rec .m .d{display:block;margin-top:3px;color:var(--mut);font-size:12.5px;line-height:1.4}
+.rec .m .cs{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
 .p{font-size:10px;font-weight:700;padding:1px 6px;border-radius:5px;background:var(--line);color:var(--tx);margin-left:6px}
 .p1{background:#d4261c;color:#fff}
 .new{background:#2e9e62;color:#fff}
@@ -76,7 +80,7 @@ textarea{width:100%;font:inherit;font-size:13px;padding:8px;border-radius:9px;bo
 .glass b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.glass span{font-size:11px;opacity:.8}
 .legl{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:-4px 0 8px}
 .legl i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
-.rec li{border-radius:10px;padding-left:6px;padding-right:6px}.rec li:hover{background:rgba(212,38,28,.06)}
+.rec li.a:hover{background:rgba(212,38,28,.07)}
 .card{border-radius:18px}
 .gr{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}.gr span{font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--line)}.gr i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
 .ref{font-size:11px;opacity:.75;margin-top:3px}
@@ -344,16 +348,27 @@ function render(){
   drawTypes();
   // recent
   var chips=function(i){return'<span class="chip" style="background:'+tcol(nt(i.type))+'">'+esc(nt(i.type))+'</span>'+i.voertuigen.map(function(v){return'<span class="chip" style="background:var('+(VEH.indexOf(v)<0?"--c4":COL[VEH.indexOf(v)])+')">'+esc(v)+'</span>'}).join("")};
-  $("recent").innerHTML=A.length?A.slice(0,60).map(function(i,n){
-    var nw=Date.now()-new Date(i.ts)<36e5;
-    return'<li style="animation-delay:'+n*.05+'s"><div class="ic" style="background:var(--c1)">P'+esc(i.prio)+'</div><div class="m"><b>'+esc(i.loc)+(+i.prio===1?'<span class="p p1">PRIO 1</span>':'')+(nw?'<span class="p new">NIEUW</span>':'')+'</b><span>'+esc(i.oms||"")+'</span>'+chips(i)+'</div><em>'+agoShort(i.ts)+'<br>'+new Date(i.ts).toLocaleDateString("nl-NL",{day:"numeric",month:"short"})+' '+new Date(i.ts).toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"})+'</em></li>'}).join(""):'<div class="empty">Nog geen alarmeringen ingevoerd.</div>';
+  var dfmt=function(ts,o){o.timeZone="Europe/Amsterdam";return new Date(ts).toLocaleDateString("nl-NL",o)};
+  var dagTxt=function(ts){var k=dfmt(ts,{day:"numeric",month:"numeric",year:"numeric"}),n=Date.now();
+    if(k===dfmt(n,{day:"numeric",month:"numeric",year:"numeric"}))return"Vandaag";
+    if(k===dfmt(n-864e5,{day:"numeric",month:"numeric",year:"numeric"}))return"Gisteren";
+    return dfmt(ts,{weekday:"long",day:"numeric",month:"long"})};
+  var rh="",lastD="";
+  if(!A.length)rh='<div class="empty">Nog geen alarmeringen ingevoerd.</div>';
+  else A.slice(0,60).forEach(function(i,n){
+    var dk=dagTxt(i.ts);
+    if(dk!==lastD){lastD=dk;var cnt=A.slice(0,60).filter(function(x){return dagTxt(x.ts)===dk}).length;rh+='<li class="dh" style="list-style:none"><span>'+esc(dk)+'</span><i>'+cnt+' alarmering'+(cnt===1?'':'en')+'</i></li>'}
+    var nw=Date.now()-new Date(i.ts)<36e5,tm=new Date(i.ts).toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Amsterdam"});
+    rh+='<li class="a" style="--sc:'+tcol(nt(i.type))+';animation-delay:'+Math.min(n,12)*.04+'s"><div class="tm"><b>'+tm+'</b><span>'+agoShort(i.ts)+'</span></div><div class="m"><b>'+esc(i.loc)+(+i.prio===1?'<span class="p p1">PRIO 1</span>':'')+(nw?'<span class="p new">NIEUW</span>':'')+'</b>'+(i.oms?'<span class="d">'+esc(i.oms)+'</span>':'')+'<div class="cs">'+chips(i)+'</div></div></li>'});
+  $("recent").innerHTML=rh;
   var L=A[0];$("last").textContent=L?(L.voertuigen.length?L.voertuigen.join(" + ")+" · ":"")+L.loc:"Voer een alarmering in via Beheer";
   tick();
   $("demo").style.display=state.demo?"":"none";
   renderAdm(A);
 }
 function tick(){var A=all();$("since").textContent=A.length?ago(A[0].ts):"–";}
-setInterval(tick,1000);setInterval(function(){if(lastY&&yOf(Date.now())!==lastY)render()},15000);   // om middernacht op 1 januari begint alles opnieuwsetInterval(function(){$("upd").textContent="Live · "+new Date().toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"})},1000);
+setInterval(tick,1000);setInterval(function(){if(lastY&&yOf(Date.now())!==lastY)render()},15000);
+setInterval(function(){$("upd").textContent="Live · "+new Date().toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"})},1000);
 
 // ----- Beheer -----
 function msg(t){$("msg").textContent=t}
