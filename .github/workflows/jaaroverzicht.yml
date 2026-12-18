@@ -1,0 +1,54 @@
+name: Jaaroverzicht PDF
+
+# Tijden staan in UTC (winter: Nederlandse tijd min 1 uur).
+# GitHub start geplande taken soms een paar minuten te laat. Daarom draait het script drie keer:
+#  - 31 dec 23:59 NL  : tussenstand met alles tot dan toe
+#  - 1 jan 00:15 NL   : definitieve PDF, jaartotalen worden vastgelegd in jaren.json
+#  - 1 jan 09:30 NL   : controle, mocht een van de eerdere keren zijn overgeslagen
+on:
+  schedule:
+    - cron: "59 22 31 12 *"
+    - cron: "15 23 31 12 *"
+    - cron: "30 8 1 1 *"
+  workflow_dispatch:
+    inputs:
+      jaar:
+        description: "Jaar (leeg laten = automatisch)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency: jaaroverzicht
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Nieuwste alarmeringen ophalen
+        run: python update.py
+      - name: PDF maken
+        run: |
+          pip install reportlab
+          if [ -n "${{ github.event.inputs.jaar }}" ]; then
+            python jaaroverzicht.py --jaar "${{ github.event.inputs.jaar }}"
+          else
+            python jaaroverzicht.py
+          fi
+      - name: Opslaan
+        run: |
+          git config user.name "dashboard-bot"
+          git config user.email "dashboard-bot@users.noreply.github.com"
+          git checkout -- data.json
+          git add jaaroverzicht jaren.json
+          if ! git diff --staged --quiet; then
+            git commit -m "Jaaroverzicht"
+            for i in 1 2 3; do
+              git pull --rebase -q && git push && break
+              sleep 5
+            done
+          fi
