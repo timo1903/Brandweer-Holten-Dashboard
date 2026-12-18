@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T22:48:12Z",
+ "updated": "2026-12-18T22:52:11Z",
  "bron_tot": "2026-12-18T22:15:00Z",
  "indeling": 4,
  "soorten": {
@@ -1024,7 +1024,11 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Natuurbrand"
+   "type": "Natuurbrand",
+   "geo": [
+    52.2684,
+    6.5008
+   ]
   },
   {
    "id": "fbfde2d4ab0b",
@@ -1036,7 +1040,11 @@
    "voertuigen": [
     "05-5241"
    ],
-   "type": "Natuurbrand"
+   "type": "Natuurbrand",
+   "geo": [
+    52.2684,
+    6.5008
+   ]
   },
   {
    "id": "905ad0c3c295",
@@ -1048,7 +1056,11 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Natuurbrand"
+   "type": "Natuurbrand",
+   "geo": [
+    52.3521,
+    6.3833
+   ]
   },
   {
    "id": "1cd6705d2cc1",
@@ -1060,7 +1072,11 @@
    "voertuigen": [
     "05-5241"
    ],
-   "type": "Natuurbrand"
+   "type": "Natuurbrand",
+   "geo": [
+    52.3521,
+    6.3833
+   ]
   },
   {
    "id": "761af2485d3a",
@@ -1072,7 +1088,11 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Natuurbrand"
+   "type": "Natuurbrand",
+   "geo": [
+    52.3459,
+    6.4046
+   ]
   },
   {
    "id": "75cb4ea43c7c",
@@ -1084,7 +1104,11 @@
    "voertuigen": [
     "05-5241"
    ],
-   "type": "Natuurbrand"
+   "type": "Natuurbrand",
+   "geo": [
+    52.3459,
+    6.4046
+   ]
   },
   {
    "id": "e3ca71936487",
@@ -1096,7 +1120,11 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Brand spoorvervoer"
+   "type": "Brand spoorvervoer",
+   "geo": [
+    52.3126,
+    6.5227
+   ]
   },
   {
    "id": "7593d8208688",
@@ -1108,7 +1136,11 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Brand agrarisch"
+   "type": "Brand agrarisch",
+   "geo": [
+    52.3484,
+    6.5152
+   ]
   },
   {
    "id": "20a0eaec047e",
@@ -1120,7 +1152,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Brandgerucht"
+   "type": "Brandgerucht",
+   "geo": [
+    52.3306,
+    6.2972
+   ]
   },
   {
    "id": "ed41b28d6c4f",
@@ -1132,7 +1168,11 @@
    "voertuigen": [
     "05-5241"
    ],
-   "type": "Natuurbrand"
+   "type": "Natuurbrand",
+   "geo": [
+    52.3482,
+    6.4293
+   ]
   },
   {
    "id": "36584c0eb6aa",
@@ -1144,7 +1184,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Natuurbrand"
+   "type": "Natuurbrand",
+   "geo": [
+    52.2644,
+    6.4023
+   ]
   },
   {
    "id": "e4732f7bfd4c",
@@ -1156,7 +1200,11 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Afvalbrand"
+   "type": "Afvalbrand",
+   "geo": [
+    52.2763,
+    6.4762
+   ]
   },
   {
    "id": "8fd6879757d5",
@@ -1168,7 +1216,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Afvalbrand"
+   "type": "Afvalbrand",
+   "geo": [
+    52.2763,
+    6.4762
+   ]
   },
   {
    "id": "08e0dcbccdd5",
@@ -1180,7 +1232,11 @@
    "voertuigen": [
     "05-5241"
    ],
-   "type": "Natuurbrand"
+   "type": "Natuurbrand",
+   "geo": [
+    52.1902,
+    6.9032
+   ]
   },
   {
    "id": "8adfc3045428",
@@ -1192,7 +1248,11 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Natuurbrand"
+   "type": "Natuurbrand",
+   "geo": [
+    52.2874,
+    6.3671
+   ]
   },
   {
    "id": "a74a4520df5e",
@@ -1204,7 +1264,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Natuurbrand"
+   "type": "Natuurbrand",
+   "geo": [
+    52.2874,
+    6.3671
+   ]
   },
   {
    "id": "e5933537c0a9",
@@ -1216,7 +1280,11 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Natuurbrand"
+   "type": "Natuurbrand",
+   "geo": [
+    52.3697,
+    6.3935
+   ]
   },
   {
    "id": "fb060a613578",
@@ -1228,7 +1296,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Woningbrand"
+   "type": "Woningbrand",
+   "geo": [
+    52.3112,
+    6.4919
+   ]
   },
   {
    "id": "8802930a7bc4",
@@ -1240,7 +1312,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "OMS brandmelding"
+   "type": "OMS brandmelding",
+   "geo": [
+    52.2823,
+    6.4252
+   ]
   },
   {
    "id": "4f229db356a4",
@@ -1252,7 +1328,11 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Voertuigbrand"
+   "type": "Voertuigbrand",
+   "geo": [
+    52.2724,
+    5.1941
+   ]
   },
   {
    "id": "183518d5f88e",
@@ -1264,7 +1344,11 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Brand bijgebouw"
+   "type": "Brand bijgebouw",
+   "geo": [
+    52.3476,
+    6.3108
+   ]
   },
   {
    "id": "fbd35edadfac",
@@ -1276,7 +1360,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Brand bijeenkomst"
+   "type": "Brand bijeenkomst",
+   "geo": [
+    52.2501,
+    6.4712
+   ]
   },
   {
    "id": "33491d4ca5bd",
@@ -1288,7 +1376,11 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Brand bijeenkomst"
+   "type": "Brand bijeenkomst",
+   "geo": [
+    52.2501,
+    6.4712
+   ]
   },
   {
    "id": "52c689aa3d8e",
@@ -1300,7 +1392,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Dier in problemen"
+   "type": "Dier in problemen",
+   "geo": [
+    52.279,
+    6.3834
+   ]
   },
   {
    "id": "1b1e446f12ef",
@@ -1312,7 +1408,11 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Natuurbrand"
+   "type": "Natuurbrand",
+   "geo": [
+    52.3708,
+    6.5025
+   ]
   },
   {
    "id": "d16615ccc118",
@@ -1324,7 +1424,11 @@
    "voertuigen": [
     "05-5241"
    ],
-   "type": "Natuurbrand"
+   "type": "Natuurbrand",
+   "geo": [
+    51.9597,
+    6.5407
+   ]
   },
   {
    "id": "00e186624425",
@@ -1336,7 +1440,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Ongeval wegvervoer"
+   "type": "Ongeval wegvervoer",
+   "geo": [
+    52.2436,
+    6.3301
+   ]
   },
   {
    "id": "345ea072dcad",
@@ -1348,7 +1456,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Dier in problemen"
+   "type": "Dier in problemen",
+   "geo": [
+    52.2777,
+    6.4075
+   ]
   },
   {
    "id": "7e6fa01585e7",
@@ -1360,7 +1472,11 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Brand bijgebouw"
+   "type": "Brand bijgebouw",
+   "geo": [
+    52.3609,
+    6.4771
+   ]
   },
   {
    "id": "661d8e4d44fc",
@@ -1372,7 +1488,11 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Natuurbrand"
+   "type": "Natuurbrand",
+   "geo": [
+    52.3587,
+    6.4454
+   ]
   },
   {
    "id": "a9c07866b15b",
@@ -1384,7 +1504,11 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Brand bijgebouw"
+   "type": "Brand bijgebouw",
+   "geo": [
+    52.2009,
+    6.5509
+   ]
   },
   {
    "id": "69a0e8e3358f",
@@ -1396,7 +1520,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Ongeval wegvervoer"
+   "type": "Ongeval wegvervoer",
+   "geo": [
+    52.2859,
+    6.4065
+   ]
   },
   {
    "id": "b4228de041b0",
@@ -1408,7 +1536,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Afvalbrand"
+   "type": "Afvalbrand",
+   "geo": [
+    52.2757,
+    6.4251
+   ]
   },
   {
    "id": "9eaed1d677fc",
@@ -1420,7 +1552,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Ongeval wegvervoer"
+   "type": "Ongeval wegvervoer",
+   "geo": [
+    52.2883,
+    6.4451
+   ]
   },
   {
    "id": "648c8f54885e",
@@ -1432,7 +1568,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Containerbrand"
+   "type": "Containerbrand",
+   "geo": [
+    52.2802,
+    6.4429
+   ]
   },
   {
    "id": "46bd41f66f8a",
