@@ -1,312 +1,1411 @@
 {
- "startwaarden": {
-  "jaar": 2026,
-  "tot": "2026-12-17T11:40:00Z",
-  "totaal": 100,
-  "05-5231": 70,
-  "05-5241": 9,
-  "05-5261": 40,
-  "types": {
-   "Brand": 75,
-   "Ongeval": 14,
-   "Dienstverlening": 11,
-   "Leefmilieu": 15,
-   "Alarm": 4
-  },
-  "perMaand": {
-   "totaal": [
-    18,
-    2,
-    8,
-    16,
-    10,
-    13,
-    9,
-    11,
-    10,
-    9,
-    6,
-    7
-   ],
-   "05-5231": [
-    12,
-    2,
-    5,
-    7,
-    1,
-    9,
-    6,
-    6,
-    6,
-    7,
-    4,
-    5
-   ],
-   "05-5241": [
-    0,
-    0,
-    0,
-    2,
-    4,
-    0,
-    1,
-    1,
-    1,
-    0,
-    0,
-    0
-   ],
-   "05-5261": [
-    6,
-    0,
-    3,
-    7,
-    5,
-    4,
-    2,
-    4,
-    3,
-    2,
-    2,
-    2
-   ]
-  }
+ "updated": "2026-12-18T22:23:11Z",
+ "bron_tot": "2026-12-18T22:15:00Z",
+ "indeling": 4,
+ "soorten": {
+  "Afvalbrand": "Brand",
+  "Ass. Ambulance": "Dienstverlening",
+  "Autom. gev. stof": "Alarm",
+  "Brand agrarisch": "Brand",
+  "Brand bijeenkomst": "Brand",
+  "Brand bijgebouw": "Brand",
+  "Brand spoorvervoer": "Brand",
+  "Brand sportaccommodatie": "Brand",
+  "Brandgerucht": "Brand",
+  "Buitenbrand": "Brand",
+  "Buitensluiting": "Dienstverlening",
+  "CO-melder": "Alarm",
+  "Containerbrand": "Brand",
+  "Dienstverlening": "Dienstverlening",
+  "Dier in problemen": "Dienstverlening",
+  "Industriebrand": "Brand",
+  "Liftopsluiting": "Dienstverlening",
+  "Luid/optisch alarm": "Alarm",
+  "Natuurbrand": "Brand",
+  "OMS brandmelding": "Alarm",
+  "Ongeval": "Ongeval",
+  "Ongeval gev. stof": "Leefmilieu",
+  "Ongeval spoor": "Ongeval",
+  "Rookmelder": "Alarm",
+  "Schoorsteenbrand": "Brand",
+  "Stank/hind. lucht": "Leefmilieu",
+  "Stormschade": "Dienstverlening",
+  "Voertuigbrand": "Brand",
+  "Woningbrand": "Brand"
  },
- "updated": "2026-12-18T21:54:21Z",
  "incidents": [
   {
-   "ts": "2026-12-16T16:20:39Z",
+   "id": "ea4f4309c4fb",
+   "ts": "2026-12-16T16:20:00Z",
    "prio": 1,
-   "tx": "bon-02 ongeval wegvervoer n344 - deventerweg holten",
-   "loc": "Ongeval op Deventerweg in Holten",
+   "tx": "ongeval wegvervoer n344 - deventerweg holten",
+   "loc": "Ongeval op N344 - Deventerweg in Holten",
    "oms": "bon-02 ongeval wegvervoer n344 - deventerweg holten",
    "voertuigen": [
     "05-5231"
    ],
-   "id": "9947e270ba31",
-   "type": "Ongeval",
-   "geo": [
-    52.279,
-    6.3834
-   ]
+   "type": "Ongeval"
   },
   {
-   "ts": "2026-12-12T11:02:39Z",
+   "id": "d7990159e7aa",
+   "ts": "2026-12-12T11:10:00Z",
    "prio": 1,
-   "tx": "bon-04 br wegvervoer auto oude stationsweg holten",
+   "tx": "br wegvervoer (auto) oude stationsweg holten",
    "loc": "Voertuigbrand op Oude Stationsweg in Holten",
-   "oms": "bon-04 br wegvervoer auto oude stationsweg holten",
+   "oms": "bon-04 br wegvervoer (auto) oude stationsweg holten",
    "voertuigen": [
-    "05-5231"
+    "05-5261"
    ],
-   "id": "17d2124b72c3",
-   "type": "Voertuigbrand",
-   "geo": [
-    52.2602,
-    6.3761
-   ]
+   "type": "Voertuigbrand"
   },
   {
-   "ts": "2026-12-09T17:56:05Z",
+   "id": "924524e6a62a",
+   "ts": "2026-12-12T11:02:00Z",
    "prio": 1,
-   "tx": "bon-02 br wegvervoer auto a1 li 120,4 holten",
-   "loc": "Voertuigbrand op A1 in Holten",
-   "oms": "bon-02 br wegvervoer auto a1 li 120,4 holten",
-   "voertuigen": [
-    "05-5261",
-    "05-5231"
-   ],
-   "id": "51236a1cc52f",
-   "type": "Voertuigbrand",
-   "geo": [
-    52.2724,
-    5.1941
-   ]
-  },
-  {
-   "ts": "2026-12-06T09:16:09Z",
-   "prio": 1,
-   "tx": "bon-06 ass. ambu afhijsen, tilassistentie haarstraat holten",
-   "loc": "Assistentie ambulance op Haarstraat in Holten",
-   "oms": "bon-06 ass. ambu afhijsen, tilassistentie haarstraat holten",
+   "tx": "br wegvervoer (auto) oude stationsweg holten",
+   "loc": "Voertuigbrand op Oude Stationsweg in Holten",
+   "oms": "bon-04 br wegvervoer (auto) oude stationsweg holten",
    "voertuigen": [
     "05-5231"
    ],
-   "id": "0dc41523d8f7",
-   "type": "Ass. Ambulance",
-   "geo": [
-    52.2808,
-    6.4191
-   ]
+   "type": "Voertuigbrand"
   },
   {
-   "ts": "2026-11-20T16:47:01Z",
+   "id": "871a0a181848",
+   "ts": "2026-12-10T18:48:00Z",
    "prio": 2,
-   "tx": "bon-11 dier in problemen tolweg holten",
+   "tx": "stormschade oude hellendoornseweg holten",
+   "loc": "Stormschade op Oude Hellendoornseweg in Holten",
+   "oms": "bon-105 stormschade oude hellendoornseweg holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Stormschade"
+  },
+  {
+   "id": "34433e0b385b",
+   "ts": "2026-12-09T17:55:00Z",
+   "prio": 1,
+   "tx": "br wegvervoer (auto) a1 li 120,4 holten",
+   "loc": "Voertuigbrand op A1 Li 120,4 in Holten",
+   "oms": "bon-02 br wegvervoer (auto) a1 li 120,4 holten",
+   "voertuigen": [
+    "05-5261"
+   ],
+   "type": "Voertuigbrand"
+  },
+  {
+   "id": "018d01dd3d8f",
+   "ts": "2026-12-09T17:51:00Z",
+   "prio": 1,
+   "tx": "br wegvervoer (auto) a1 li 120,4 holten",
+   "loc": "Voertuigbrand op A1 Li 120,4 in Holten",
+   "oms": "bon-02 br wegvervoer (auto) a1 li 120,4 holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Voertuigbrand"
+  },
+  {
+   "id": "065d73ca0e96",
+   "ts": "2026-12-06T09:15:00Z",
+   "prio": 1,
+   "tx": "ass. ambu (afhijsen, tilassistentie) haarstraat holten",
+   "loc": "Ass. Ambulance op Haarstraat in Holten",
+   "oms": "bon-06 ass. ambu (afhijsen, tilassistentie) haarstraat holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Ass. Ambulance"
+  },
+  {
+   "id": "c3625bc7620a",
+   "ts": "2026-11-20T16:46:00Z",
+   "prio": 2,
+   "tx": "dier in problemen tolweg holten",
    "loc": "Dier in problemen op Tolweg in Holten",
    "oms": "bon-11 dier in problemen tolweg holten",
    "voertuigen": [
     "05-5231"
    ],
-   "id": "bee36a5601ac",
-   "type": "Dier in problemen",
-   "geo": [
-    52.2491,
-    6.4036
-   ]
+   "type": "Dier in problemen"
   },
   {
-   "ts": "2026-11-16T13:05:56Z",
+   "id": "12fd6894d41d",
+   "ts": "2026-11-16T13:05:00Z",
    "prio": 2,
-   "tx": "bon-04 ass. ambu afhijsen, tilassistentie smidsbelt holten",
-   "loc": "Assistentie ambulance op Smidsbelt in Holten",
-   "oms": "bon-04 ass. ambu afhijsen, tilassistentie smidsbelt holten",
+   "tx": "ass. ambu (afhijsen, tilassistentie) smidsbelt holten",
+   "loc": "Ass. Ambulance op Smidsbelt in Holten",
+   "oms": "bon-04 ass. ambu (afhijsen, tilassistentie) smidsbelt holten",
    "voertuigen": [
     "05-5231"
    ],
-   "id": "29bcfe862cd4",
-   "type": "Ass. Ambulance",
-   "geo": [
-    52.2814,
-    6.4215
-   ]
+   "type": "Ass. Ambulance"
   },
   {
-   "ts": "2026-11-12T22:49:13Z",
+   "id": "2f6afc609608",
+   "ts": "2026-11-12T22:49:00Z",
    "prio": 1,
-   "tx": "bon-01 kleine br br woning schoorsteen winkelbergweg holten",
-   "loc": "Woningbrand op Winkelbergweg in Holten",
-   "oms": "bon-01 kleine br br woning schoorsteen winkelbergweg holten",
+   "tx": "br woning (schoorsteen) winkelbergweg holten",
+   "loc": "Schoorsteenbrand op Winkelbergweg in Holten",
+   "oms": "bon-01 (kleine br) br woning (schoorsteen) winkelbergweg holten",
    "voertuigen": [
-    "05-5261",
-    "05-5231"
+    "05-5231",
+    "05-5261"
    ],
-   "id": "7c1ddcad8102",
-   "type": "Woningbrand",
-   "geo": [
-    52.2732,
-    6.4584
-   ]
+   "type": "Schoorsteenbrand"
   },
   {
-   "ts": "2026-10-23T20:02:44Z",
+   "id": "0aa8edac5654",
+   "ts": "2026-11-01T19:29:00Z",
+   "prio": 1,
+   "tx": "br wegvervoer (auto) borkeld rijssen",
+   "loc": "Voertuigbrand op Borkeld in Rijssen",
+   "oms": "bon-01 br wegvervoer (auto) borkeld rijssen",
+   "voertuigen": [
+    "05-5261"
+   ],
+   "type": "Voertuigbrand"
+  },
+  {
+   "id": "62b87a85bcec",
+   "ts": "2026-11-01T19:25:00Z",
+   "prio": 1,
+   "tx": "br wegvervoer (auto) borkeld rijssen",
+   "loc": "Voertuigbrand op Borkeld in Rijssen",
+   "oms": "bon-01 br wegvervoer (auto) borkeld rijssen",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Voertuigbrand"
+  },
+  {
+   "id": "7c934bc1a573",
+   "ts": "2026-10-23T20:02:00Z",
    "prio": 2,
-   "tx": "bon-105 stormschade raalterweg holten",
+   "tx": "stormschade raalterweg holten",
    "loc": "Stormschade op Raalterweg in Holten",
    "oms": "bon-105 stormschade raalterweg holten",
    "voertuigen": [
     "05-5231"
    ],
-   "id": "e156e0ddf088",
-   "type": "Stormschade",
-   "geo": [
-    52.301,
-    6.3816
-   ]
+   "type": "Stormschade"
   },
   {
-   "ts": "2026-10-23T18:40:14Z",
+   "id": "3b20f0ca020c",
+   "ts": "2026-10-23T18:40:00Z",
    "prio": 2,
-   "tx": "bon-105 stormschade n350 - rijssenseweg 5,3 holten",
-   "loc": "Stormschade op Rijssenseweg in Holten",
+   "tx": "stormschade n350 - rijssenseweg 5,3 holten",
+   "loc": "Stormschade op N350 - Rijssenseweg 5,3 in Holten",
    "oms": "bon-105 stormschade n350 - rijssenseweg 5,3 holten",
    "voertuigen": [
     "05-5231"
    ],
-   "id": "45a6afd0cc60",
-   "type": "Stormschade",
-   "geo": [
-    52.2883,
-    6.4451
-   ]
+   "type": "Stormschade"
   },
   {
-   "ts": "2026-10-12T07:10:35Z",
+   "id": "54c6355bbc97",
+   "ts": "2026-10-12T07:10:00Z",
    "prio": 2,
-   "tx": "bon-02 br afval dorperdijk holten",
+   "tx": "br afval dorperdijk holten",
    "loc": "Afvalbrand op Dorperdijk in Holten",
    "oms": "bon-02 br afval dorperdijk holten",
    "voertuigen": [
-    "05-5261",
-    "05-5231"
+    "05-5231",
+    "05-5261"
    ],
-   "id": "24b6a9c267c2",
-   "type": "Afvalbrand",
-   "geo": [
-    52.2674,
-    6.3909
-   ]
+   "type": "Afvalbrand"
   },
   {
-   "ts": "2026-10-09T13:15:12Z",
+   "id": "0fc2d9be2f0f",
+   "ts": "2026-10-09T13:15:00Z",
    "prio": 2,
-   "tx": "bon-08 stormschade tolweg holten",
+   "tx": "stormschade tolweg holten",
    "loc": "Stormschade op Tolweg in Holten",
    "oms": "bon-08 stormschade tolweg holten",
    "voertuigen": [
     "05-5231"
    ],
-   "id": "b3c6824cd408",
-   "type": "Stormschade",
-   "geo": [
-    52.2491,
-    6.4036
-   ]
+   "type": "Stormschade"
   },
   {
-   "ts": "2026-10-02T16:40:48Z",
+   "id": "9673f2101b5b",
+   "ts": "2026-10-09T01:15:00Z",
    "prio": 1,
-   "tx": "bon-03 stank/hind. lucht gaslucht binnen lageweg holten",
-   "loc": "Gaslucht op Lageweg in Holten",
-   "oms": "bon-03 stank/hind. lucht gaslucht binnen lageweg holten",
+   "tx": "ongeval wegvervoer (met brand) a1 li 110,0 deventer",
+   "loc": "Ongeval op A1 Li 110,0 in Deventer",
+   "oms": "bon-12 ongeval wegvervoer (met brand) a1 li 110,0 deventer",
+   "voertuigen": [
+    "05-5261"
+   ],
+   "type": "Ongeval"
+  },
+  {
+   "id": "84f653674d82",
+   "ts": "2026-10-02T18:19:00Z",
+   "prio": 2,
+   "tx": "ongeval wegvervoer (met brand) nijverdalsebergweg nijverdal",
+   "loc": "Ongeval op Nijverdalsebergweg in Nijverdal",
+   "oms": "bon-02 ongeval wegvervoer (met brand) nijverdalsebergweg nijverdal",
    "voertuigen": [
     "05-5231"
    ],
-   "id": "a1fefb6f60ba",
-   "type": "Stank/hind. lucht",
-   "geo": [
-    52.2844,
-    6.4317
-   ]
+   "type": "Ongeval"
   },
   {
-   "ts": "2026-10-02T15:34:39Z",
+   "id": "e02a12a7ad72",
+   "ts": "2026-10-02T16:40:00Z",
+   "prio": 1,
+   "tx": "stank/hind. lucht (gaslucht) (binnen) lageweg holten",
+   "loc": "Stank/hind. lucht op Lageweg in Holten",
+   "oms": "bon-03 stank/hind. lucht (gaslucht) (binnen) lageweg holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Stank/hind. lucht"
+  },
+  {
+   "id": "7dad7b7dfc3a",
+   "ts": "2026-10-02T15:34:00Z",
    "prio": 2,
-   "tx": "bon-04 liftopsluiting diessenplas carinova zorg vrijheidslaan holten",
-   "loc": "Assistentie bij liftopsluiting op Vrijheidslaan in Holten",
+   "tx": "liftopsluiting diessenplas carinova zorg vrijheidslaan holten",
+   "loc": "Liftopsluiting op Diessenplas Carinova Zorg Vrijheidslaan in Holten",
    "oms": "bon-04 liftopsluiting diessenplas carinova zorg vrijheidslaan holten",
    "voertuigen": [
     "05-5231"
    ],
-   "id": "c7c841179410",
-   "type": "Liftopsluiting",
-   "geo": [
-    52.2796,
-    6.4142
-   ]
+   "type": "Liftopsluiting"
   },
   {
-   "ts": "2026-09-20T12:06:05Z",
+   "id": "12592a658777",
+   "ts": "2026-09-20T11:18:00Z",
    "prio": 1,
-   "tx": "bon-02 br woning dak holterberg de camping reebokkenweg holten",
-   "loc": "Woningbrand op Reebokkenweg in Holten",
-   "oms": "bon-02 br woning dak holterberg de camping reebokkenweg holten",
+   "tx": "br woning (dak) holterberg de camping reebokkenweg holten",
+   "loc": "Woningbrand op Holterberg de Camping Reebokkenweg in Holten",
+   "oms": "bon-02 br woning (dak) holterberg de camping reebokkenweg holten",
    "voertuigen": [
-    "05-5261",
+    "05-5231",
+    "05-5261"
+   ],
+   "type": "Woningbrand"
+  },
+  {
+   "id": "92a3db74b39d",
+   "ts": "2026-09-18T16:41:00Z",
+   "prio": 1,
+   "tx": "ongeval spoor ns station holten stationsstraat holten",
+   "loc": "Ongeval spoor op NS Station Holten Stationsstraat in Holten",
+   "oms": "bon-06 ongeval spoor ns station holten stationsstraat holten",
+   "voertuigen": [
     "05-5231"
    ],
-   "id": "0b976782d26b",
-   "type": "Woningbrand",
-   "geo": [
-    52.2907,
-    6.4351
-   ]
+   "type": "Ongeval spoor"
+  },
+  {
+   "id": "cdd34de0630c",
+   "ts": "2026-09-17T10:34:00Z",
+   "prio": 2,
+   "tx": "buitensluiting (deur openen) hockeyclub holten aaltinksweg holten",
+   "loc": "Buitensluiting op Hockeyclub Holten Aaltinksweg in Holten",
+   "oms": "bon-04 buitensluiting (deur openen) hockeyclub holten aaltinksweg holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Buitensluiting"
+  },
+  {
+   "id": "91dfa0a77e9b",
+   "ts": "2026-09-15T10:12:00Z",
+   "prio": 2,
+   "tx": "br berm/bosschage petersweg markelo",
+   "loc": "Natuurbrand op Petersweg in Markelo",
+   "oms": "bon-105 br berm/bosschage petersweg markelo",
+   "voertuigen": [
+    "05-5241"
+   ],
+   "type": "Natuurbrand"
+  },
+  {
+   "id": "7dc204aab361",
+   "ts": "2026-09-10T20:32:00Z",
+   "prio": 1,
+   "tx": "br bijgebouw (loods/grote schuur) rietdijk markelo",
+   "loc": "Brand bijgebouw op Rietdijk in Markelo",
+   "oms": "bon-02 br bijgebouw (loods/grote schuur) rietdijk markelo",
+   "voertuigen": [
+    "05-5261"
+   ],
+   "type": "Brand bijgebouw"
+  },
+  {
+   "id": "cecb4748c03b",
+   "ts": "2026-09-10T12:05:00Z",
+   "prio": 1,
+   "tx": "br wegvervoer (bestelbus) pkp a1 li bathmen",
+   "loc": "Voertuigbrand op PKP A1 Li in Bathmen",
+   "oms": "bon-01 br wegvervoer (bestelbus) pkp a1 li bathmen",
+   "voertuigen": [
+    "05-5261"
+   ],
+   "type": "Voertuigbrand"
+  },
+  {
+   "id": "4eac822825b6",
+   "ts": "2026-09-10T12:00:00Z",
+   "prio": 1,
+   "tx": "br wegvervoer (bestelbus) pkp a1 li bathmen",
+   "loc": "Voertuigbrand op PKP A1 Li in Bathmen",
+   "oms": "bon-01 br wegvervoer (bestelbus) pkp a1 li bathmen",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Voertuigbrand"
+  },
+  {
+   "id": "12574ec69a22",
+   "ts": "2026-09-05T14:46:00Z",
+   "prio": 1,
+   "tx": "br wegvervoer (auto) tuinstraat holten",
+   "loc": "Voertuigbrand op Tuinstraat in Holten",
+   "oms": "bon-13 br wegvervoer (auto) tuinstraat holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Voertuigbrand"
+  },
+  {
+   "id": "020dd0fd3498",
+   "ts": "2026-09-04T12:21:00Z",
+   "prio": 1,
+   "tx": "ongeval wegvervoer (vrachtauto) langstraat holten",
+   "loc": "Ongeval op Langstraat in Holten",
+   "oms": "bon-01 ongeval wegvervoer (vrachtauto) langstraat holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Ongeval"
+  },
+  {
+   "id": "786ac606af4b",
+   "ts": "2026-08-30T01:55:00Z",
+   "prio": 2,
+   "tx": "rookmelder korte diessenplasstraat holten",
+   "loc": "Rookmelder op Korte Diessenplasstraat in Holten",
+   "oms": "bon-02 rookmelder korte diessenplasstraat holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Rookmelder"
+  },
+  {
+   "id": "f3b530e980a4",
+   "ts": "2026-08-29T19:29:00Z",
+   "prio": 1,
+   "tx": "br woning (rietendak, schoorsteen) motieweg holten",
+   "loc": "Schoorsteenbrand op Motieweg in Holten",
+   "oms": "bon-02 (kleine br) br woning (rietendak, schoorsteen) motieweg holten",
+   "voertuigen": [
+    "05-5231",
+    "05-5261"
+   ],
+   "type": "Schoorsteenbrand"
+  },
+  {
+   "id": "12a0ae09fe5e",
+   "ts": "2026-08-22T13:34:00Z",
+   "prio": 2,
+   "tx": "stormschade raalterweg holten",
+   "loc": "Stormschade op Raalterweg in Holten",
+   "oms": "bon-07 stormschade raalterweg holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Stormschade"
+  },
+  {
+   "id": "2a7f7e2494b4",
+   "ts": "2026-08-19T19:58:00Z",
+   "prio": 1,
+   "tx": "br wegvervoer (auto) a1 li 117,5 bathmen",
+   "loc": "Voertuigbrand op A1 Li 117,5 in Bathmen",
+   "oms": "bon-01 br wegvervoer (auto) a1 li 117,5 bathmen",
+   "voertuigen": [
+    "05-5261"
+   ],
+   "type": "Voertuigbrand"
+  },
+  {
+   "id": "337abe0ba704",
+   "ts": "2026-08-19T19:54:00Z",
+   "prio": 1,
+   "tx": "br wegvervoer (auto) a1 li 117,5 bathmen",
+   "loc": "Voertuigbrand op A1 Li 117,5 in Bathmen",
+   "oms": "bon-01 br wegvervoer (auto) a1 li 117,5 bathmen",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Voertuigbrand"
+  },
+  {
+   "id": "792e5a2b7d68",
+   "ts": "2026-08-16T15:27:00Z",
+   "prio": 1,
+   "tx": "br industrie suetersweg bentelo",
+   "loc": "Industriebrand op Suetersweg in Bentelo",
+   "oms": "bon-03 (zeer gr. br) br industrie suetersweg bentelo",
+   "voertuigen": [
+    "05-5261"
+   ],
+   "type": "Industriebrand"
+  },
+  {
+   "id": "331266bc573a",
+   "ts": "2026-08-13T11:41:00Z",
+   "prio": 1,
+   "tx": "br bos (uitbr.: hoog) looweg kring van dorth",
+   "loc": "Natuurbrand op Looweg in Kring van Dorth",
+   "oms": "bon-13 br bos (uitbr.: hoog) looweg kring van dorth",
+   "voertuigen": [
+    "05-5241"
+   ],
+   "type": "Natuurbrand"
+  },
+  {
+   "id": "431b400249d1",
+   "ts": "2026-08-07T21:29:00Z",
+   "prio": 1,
+   "tx": "br woning (rietendak) stokkumerbroekweg markelo",
+   "loc": "Woningbrand op Stokkumerbroekweg in Markelo",
+   "oms": "bon-04 (middel br) br woning (rietendak) stokkumerbroekweg markelo",
+   "voertuigen": [
+    "05-5261"
+   ],
+   "type": "Woningbrand"
+  },
+  {
+   "id": "f5521f3454bf",
+   "ts": "2026-08-05T05:44:00Z",
+   "prio": 2,
+   "tx": "autom. gev. stof vivera bv brand handelsweg holten",
+   "loc": "Autom. gev. stof op Vivera BV Brand Handelsweg in Holten",
+   "oms": "bon-06 autom. gev. stof vivera bv brand handelsweg holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Autom. gev. stof"
+  },
+  {
+   "id": "d993fb69d012",
+   "ts": "2026-08-01T09:35:00Z",
+   "prio": 2,
+   "tx": "brandgerucht larenseweg holten",
+   "loc": "Brandgerucht op Larenseweg in Holten",
+   "oms": "bon-06 brandgerucht larenseweg holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Brandgerucht"
+  },
+  {
+   "id": "d403e96612e6",
+   "ts": "2026-07-30T01:50:00Z",
+   "prio": 2,
+   "tx": "stormschade landuwerweg holten",
+   "loc": "Stormschade op Landuwerweg in Holten",
+   "oms": "bon-01 stormschade landuwerweg holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Stormschade"
+  },
+  {
+   "id": "71fc6c5b6001",
+   "ts": "2026-07-25T19:14:00Z",
+   "prio": 1,
+   "tx": "br wegvervoer (auto) n344 - deventerweg holten",
+   "loc": "Voertuigbrand op N344 - Deventerweg in Holten",
+   "oms": "bon-01 br wegvervoer (auto) n344 - deventerweg holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Voertuigbrand"
+  },
+  {
+   "id": "feddb636216e",
+   "ts": "2026-07-22T11:17:00Z",
+   "prio": 2,
+   "tx": "ongeval gev. stof (buiten) bst a1 li - langstraat 121,9 q holten",
+   "loc": "Ongeval gev. stof op BST A1 Li - Langstraat 121,9 q in Holten",
+   "oms": "bon-06 ongeval gev. stof (buiten) bst a1 li - langstraat 121,9 q holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Ongeval gev. stof"
+  },
+  {
+   "id": "9bd9a3cc42e4",
+   "ts": "2026-07-14T17:16:00Z",
+   "prio": 1,
+   "tx": "br bos (uitbr.: hoog) kuipersdwarsweg kring van dorth",
+   "loc": "Natuurbrand op Kuipersdwarsweg in Kring van Dorth",
+   "oms": "bon-05 (pel. gw nbb 1) br bos (uitbr.: hoog) kuipersdwarsweg kring van dorth",
+   "voertuigen": [
+    "05-5261"
+   ],
+   "type": "Natuurbrand"
+  },
+  {
+   "id": "f5c546ca0e62",
+   "ts": "2026-07-14T17:16:00Z",
+   "prio": 1,
+   "tx": "br bos (uitbr.: hoog) kuipersdwarsweg kring van dorth",
+   "loc": "Natuurbrand op Kuipersdwarsweg in Kring van Dorth",
+   "oms": "bon-01 br bos (uitbr.: hoog) kuipersdwarsweg kring van dorth",
+   "voertuigen": [
+    "05-5241"
+   ],
+   "type": "Natuurbrand"
+  },
+  {
+   "id": "7e073cd23ffe",
+   "ts": "2026-07-12T07:00:00Z",
+   "prio": 2,
+   "tx": "stormschade aalpolsweg holten",
+   "loc": "Stormschade op Aalpolsweg in Holten",
+   "oms": "bon-03 stormschade aalpolsweg holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Stormschade"
+  },
+  {
+   "id": "7fa74b0e8bbd",
+   "ts": "2026-07-04T13:28:00Z",
+   "prio": 2,
+   "tx": "buitensluiting (deur openen) stationsstraat holten",
+   "loc": "Buitensluiting op Stationsstraat in Holten",
+   "oms": "bon-02 buitensluiting (deur openen) stationsstraat holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Buitensluiting"
+  },
+  {
+   "id": "35727172d66a",
+   "ts": "2026-07-02T15:00:00Z",
+   "prio": 2,
+   "tx": "stormschade dorperdijk holten",
+   "loc": "Stormschade op Dorperdijk in Holten",
+   "oms": "bon-03 stormschade dorperdijk holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Stormschade"
+  },
+  {
+   "id": "b627eff318ed",
+   "ts": "2026-07-02T01:28:00Z",
+   "prio": 1,
+   "tx": "br buiten enkelaarsweg markelo",
+   "loc": "Buitenbrand op Enkelaarsweg in Markelo",
+   "oms": "bon-01 br buiten enkelaarsweg markelo",
+   "voertuigen": [
+    "05-5261"
+   ],
+   "type": "Buitenbrand"
+  },
+  {
+   "id": "e6786c136ac0",
+   "ts": "2026-06-29T10:16:00Z",
+   "prio": 1,
+   "tx": "br sport brekeldlaan rijssen",
+   "loc": "Brand sportaccommodatie op Brekeldlaan in Rijssen",
+   "oms": "bon-05 br sport brekeldlaan rijssen",
+   "voertuigen": [
+    "05-5261"
+   ],
+   "type": "Brand sportaccommodatie"
+  },
+  {
+   "id": "2c5cc7f0f3d0",
+   "ts": "2026-06-28T06:49:00Z",
+   "prio": 2,
+   "tx": "stormschade vijfhuizenweg holten",
+   "loc": "Stormschade op Vijfhuizenweg in Holten",
+   "oms": "bon-105 stormschade vijfhuizenweg holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Stormschade"
+  },
+  {
+   "id": "f74c873907d4",
+   "ts": "2026-06-25T04:41:00Z",
+   "prio": 1,
+   "tx": "br wegvervoer (vrachtauto) poppe de cafe restaurant holterweg markelo",
+   "loc": "Voertuigbrand op Poppe de Cafe Restaurant Holterweg in Markelo",
+   "oms": "bon-11 br wegvervoer (vrachtauto) poppe de cafe restaurant holterweg markelo",
+   "voertuigen": [
+    "05-5261"
+   ],
+   "type": "Voertuigbrand"
+  },
+  {
+   "id": "5324d4949421",
+   "ts": "2026-06-21T10:52:00Z",
+   "prio": 2,
+   "tx": "stormschade holterbergweg holten",
+   "loc": "Stormschade op Holterbergweg in Holten",
+   "oms": "bon-01 stormschade holterbergweg holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Stormschade"
+  },
+  {
+   "id": "f9c62871c4d0",
+   "ts": "2026-06-20T07:08:00Z",
+   "prio": 2,
+   "tx": "ass. ambu (tilassistentie) hochtweg markelo",
+   "loc": "Ass. Ambulance op Hochtweg in Markelo",
+   "oms": "bon-01 ass. ambu (tilassistentie) hochtweg markelo",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Ass. Ambulance"
+  },
+  {
+   "id": "6fe97fdfc915",
+   "ts": "2026-06-19T23:19:00Z",
+   "prio": 2,
+   "tx": "stormschade paalmansweg bathmen",
+   "loc": "Stormschade op Paalmansweg in Bathmen",
+   "oms": "bon-104 stormschade paalmansweg bathmen",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Stormschade"
+  },
+  {
+   "id": "395b6c5d28ab",
+   "ts": "2026-06-19T22:04:00Z",
+   "prio": 2,
+   "tx": "stormschade paalmansweg haalmansweg bathmen",
+   "loc": "Stormschade op Paalmansweg Haalmansweg in Bathmen",
+   "oms": "bon-104 stormschade paalmansweg haalmansweg bathmen",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Stormschade"
+  },
+  {
+   "id": "e056528cefed",
+   "ts": "2026-06-19T18:53:00Z",
+   "prio": 2,
+   "tx": "stormschade paalmansweg looweg bathmen",
+   "loc": "Stormschade op Paalmansweg Looweg in Bathmen",
+   "oms": "bon-01 stormschade paalmansweg looweg bathmen",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Stormschade"
+  },
+  {
+   "id": "8caf97e5caf3",
+   "ts": "2026-06-18T15:38:00Z",
+   "prio": 1,
+   "tx": "br woning (zolder) braakmansdijk rijssen",
+   "loc": "Woningbrand op Braakmansdijk in Rijssen",
+   "oms": "bon-02 br woning (zolder) braakmansdijk rijssen",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Woningbrand"
+  },
+  {
+   "id": "4f89c15a432f",
+   "ts": "2026-06-09T09:20:00Z",
+   "prio": 1,
+   "tx": "br buiten keizersdijk rijssen",
+   "loc": "Buitenbrand op industrie Keizersdijk in Rijssen",
+   "oms": "bon-02 br buiten industrie keizersdijk rijssen",
+   "voertuigen": [
+    "05-5261"
+   ],
+   "type": "Buitenbrand"
+  },
+  {
+   "id": "78f42ab8202b",
+   "ts": "2026-06-09T09:15:00Z",
+   "prio": 1,
+   "tx": "br buiten keizersdijk rijssen",
+   "loc": "Buitenbrand op Keizersdijk in Rijssen",
+   "oms": "bon-02 br buiten keizersdijk rijssen",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Buitenbrand"
+  },
+  {
+   "id": "aaec93dfd717",
+   "ts": "2026-06-04T14:44:00Z",
+   "prio": 2,
+   "tx": "luid/optisch alarm diessenplasstraat holten",
+   "loc": "Luid/optisch alarm op Diessenplasstraat in Holten",
+   "oms": "bon-08 luid/optisch alarm diessenplasstraat holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Luid/optisch alarm"
+  },
+  {
+   "id": "434cdcadc870",
+   "ts": "2026-06-03T11:51:00Z",
+   "prio": 1,
+   "tx": "br bijgebouw ploegweg rijssen",
+   "loc": "Brand bijgebouw op Ploegweg in Rijssen",
+   "oms": "bon-01 br bijgebouw ploegweg rijssen",
+   "voertuigen": [
+    "05-5261"
+   ],
+   "type": "Brand bijgebouw"
+  },
+  {
+   "id": "318ddc354ba6",
+   "ts": "2026-05-28T17:28:00Z",
+   "prio": 1,
+   "tx": "br heide (uitbr.: hoog) groningeresweg markelo",
+   "loc": "Natuurbrand op Groningeresweg in Markelo",
+   "oms": "bon-05 (pel. gw nbb 1) br heide (uitbr.: hoog) groningeresweg markelo",
+   "voertuigen": [
+    "05-5261"
+   ],
+   "type": "Natuurbrand"
+  },
+  {
+   "id": "fbfde2d4ab0b",
+   "ts": "2026-05-28T17:28:00Z",
+   "prio": 1,
+   "tx": "br heide (uitbr.: hoog) groningeresweg markelo",
+   "loc": "Natuurbrand op Groningeresweg in Markelo",
+   "oms": "bon-04 br heide (uitbr.: hoog) groningeresweg markelo",
+   "voertuigen": [
+    "05-5241"
+   ],
+   "type": "Natuurbrand"
+  },
+  {
+   "id": "905ad0c3c295",
+   "ts": "2026-05-28T15:28:00Z",
+   "prio": 1,
+   "tx": "br heide (uitbr.: hoog) oude deventerweg haarle",
+   "loc": "Natuurbrand op Oude Deventerweg in Haarle",
+   "oms": "bon-09 (pel. gw nbb 1) br heide (uitbr.: hoog) oude deventerweg haarle",
+   "voertuigen": [
+    "05-5261"
+   ],
+   "type": "Natuurbrand"
+  },
+  {
+   "id": "1cd6705d2cc1",
+   "ts": "2026-05-28T15:27:00Z",
+   "prio": 1,
+   "tx": "br heide (uitbr.: hoog) oude deventerweg haarle",
+   "loc": "Natuurbrand op Oude Deventerweg in Haarle",
+   "oms": "bon-08 br heide (uitbr.: hoog) oude deventerweg haarle",
+   "voertuigen": [
+    "05-5241"
+   ],
+   "type": "Natuurbrand"
+  },
+  {
+   "id": "761af2485d3a",
+   "ts": "2026-05-28T11:32:00Z",
+   "prio": 1,
+   "tx": "br heide (uitbr.: hoog) bergweg haarle haarle",
+   "loc": "Natuurbrand op Bergweg Haarle in Haarle",
+   "oms": "bon-15 (pel. gw nbb 1) br heide (uitbr.: hoog) bergweg haarle haarle",
+   "voertuigen": [
+    "05-5261"
+   ],
+   "type": "Natuurbrand"
+  },
+  {
+   "id": "75cb4ea43c7c",
+   "ts": "2026-05-28T11:32:00Z",
+   "prio": 1,
+   "tx": "br heide (uitbr.: hoog) bergweg haarle haarle",
+   "loc": "Natuurbrand op Bergweg Haarle in Haarle",
+   "oms": "bon-10 br heide (uitbr.: hoog) bergweg haarle haarle",
+   "voertuigen": [
+    "05-5241"
+   ],
+   "type": "Natuurbrand"
+  },
+  {
+   "id": "e3ca71936487",
+   "ts": "2026-05-20T15:15:00Z",
+   "prio": 1,
+   "tx": "br spoorvervoer ns station rijssen stationsdwarsweg rijssen",
+   "loc": "Brand spoorvervoer op NS Station Rijssen Stationsdwarsweg in Rijssen",
+   "oms": "bon-05 br spoorvervoer ns station rijssen stationsdwarsweg rijssen",
+   "voertuigen": [
+    "05-5261"
+   ],
+   "type": "Brand spoorvervoer"
+  },
+  {
+   "id": "7593d8208688",
+   "ts": "2026-05-19T15:02:00Z",
+   "prio": 1,
+   "tx": "br agrarisch blokdijk notter",
+   "loc": "Brand agrarisch op Blokdijk in Notter",
+   "oms": "bon-01 br agrarisch blokdijk notter",
+   "voertuigen": [
+    "05-5261"
+   ],
+   "type": "Brand agrarisch"
+  },
+  {
+   "id": "20a0eaec047e",
+   "ts": "2026-05-09T23:58:00Z",
+   "prio": 2,
+   "tx": "brandgerucht n332 - holterweg 9,5 nieuw heeten",
+   "loc": "Brandgerucht op N332 - Holterweg 9,5 in Nieuw Heeten",
+   "oms": "bon-03 brandgerucht n332 - holterweg 9,5 nieuw heeten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Brandgerucht"
+  },
+  {
+   "id": "ed41b28d6c4f",
+   "ts": "2026-05-01T20:02:00Z",
+   "prio": 2,
+   "tx": "br bos (uitbr.: laag) nijverdalsebergweg nijverdal",
+   "loc": "Natuurbrand op Nijverdalsebergweg in Nijverdal",
+   "oms": "bon-06 br bos (uitbr.: laag) nijverdalsebergweg nijverdal",
+   "voertuigen": [
+    "05-5241"
+   ],
+   "type": "Natuurbrand"
+  },
+  {
+   "id": "36584c0eb6aa",
+   "ts": "2026-04-30T19:18:00Z",
+   "prio": 2,
+   "tx": "br berm/bosschage larenseweg holten",
+   "loc": "Natuurbrand op Larenseweg in Holten",
+   "oms": "bon-01 br berm/bosschage larenseweg holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Natuurbrand"
+  },
+  {
+   "id": "e4732f7bfd4c",
+   "ts": "2026-04-29T15:52:00Z",
+   "prio": 1,
+   "tx": "br afval de oplegger rijssen",
+   "loc": "Afvalbrand op De Oplegger in Rijssen",
+   "oms": "bon-04 br afval de oplegger rijssen",
+   "voertuigen": [
+    "05-5261"
+   ],
+   "type": "Afvalbrand"
+  },
+  {
+   "id": "8fd6879757d5",
+   "ts": "2026-04-29T15:48:00Z",
+   "prio": 2,
+   "tx": "br afval de oplegger rijssen",
+   "loc": "Afvalbrand op De Oplegger in Rijssen",
+   "oms": "bon-04 br afval de oplegger rijssen",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Afvalbrand"
+  },
+  {
+   "id": "08e0dcbccdd5",
+   "ts": "2026-04-29T14:29:00Z",
+   "prio": 1,
+   "tx": "br bos (uitbr.: hoog) knalhutteweg enschede",
+   "loc": "Natuurbrand op Knalhutteweg in Enschede",
+   "oms": "bon-04 br bos (uitbr.: hoog) knalhutteweg enschede",
+   "voertuigen": [
+    "05-5241"
+   ],
+   "type": "Natuurbrand"
+  },
+  {
+   "id": "8adfc3045428",
+   "ts": "2026-04-27T19:29:00Z",
+   "prio": 2,
+   "tx": "br berm/bosschage maneschijnsweg holten",
+   "loc": "Natuurbrand op Maneschijnsweg in Holten",
+   "oms": "bon-04 br berm/bosschage maneschijnsweg holten",
+   "voertuigen": [
+    "05-5261"
+   ],
+   "type": "Natuurbrand"
+  },
+  {
+   "id": "a74a4520df5e",
+   "ts": "2026-04-27T19:14:00Z",
+   "prio": 2,
+   "tx": "br berm/bosschage maneschijnsweg holten",
+   "loc": "Natuurbrand op Maneschijnsweg in Holten",
+   "oms": "bon-04 br berm/bosschage maneschijnsweg holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Natuurbrand"
+  },
+  {
+   "id": "e5933537c0a9",
+   "ts": "2026-04-25T14:21:00Z",
+   "prio": 1,
+   "tx": "br bos (uitbr.: hoog) n35 - almeloseweg haarle",
+   "loc": "Natuurbrand op N35 - Almeloseweg in Haarle",
+   "oms": "bon-15 (pel. gw nbb 1) br bos (uitbr.: hoog) n35 - almeloseweg haarle",
+   "voertuigen": [
+    "05-5261"
+   ],
+   "type": "Natuurbrand"
+  },
+  {
+   "id": "fb060a613578",
+   "ts": "2026-04-22T12:37:00Z",
+   "prio": 1,
+   "tx": "br woning (zolder) laan oud- indiegangers rijssen",
+   "loc": "Woningbrand op Laan oud- Indiegangers in Rijssen",
+   "oms": "bon-03 br woning (zolder) laan oud- indiegangers rijssen",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Woningbrand"
+  },
+  {
+   "id": "8802930a7bc4",
+   "ts": "2026-04-21T11:18:00Z",
+   "prio": 2,
+   "tx": "oms brandmelding zorgwoningen stg. zozijn de kol pannenbakkersstraa holten",
+   "loc": "OMS brandmelding op Zorgwoningen Stg. Zozijn De Kol Pannenbakkersstraa in Holten",
+   "oms": "bon-02 oms brandmelding zorgwoningen stg. zozijn de kol pannenbakkersstraa holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "OMS brandmelding"
+  },
+  {
+   "id": "4f229db356a4",
+   "ts": "2026-04-20T03:17:00Z",
+   "prio": 1,
+   "tx": "br wegvervoer (vrachtauto) a1 re 130,0 rijssen",
+   "loc": "Voertuigbrand op A1 Re 130,0 in Rijssen",
+   "oms": "bon-01 br wegvervoer (vrachtauto) a1 re 130,0 rijssen",
+   "voertuigen": [
+    "05-5261"
+   ],
+   "type": "Voertuigbrand"
+  },
+  {
+   "id": "183518d5f88e",
+   "ts": "2026-04-11T01:07:00Z",
+   "prio": 1,
+   "tx": "br bijgebouw portlanderdijk nieuw heeten",
+   "loc": "Brand bijgebouw op Portlanderdijk in Nieuw Heeten",
+   "oms": "bon-02 br bijgebouw portlanderdijk nieuw heeten",
+   "voertuigen": [
+    "05-5261"
+   ],
+   "type": "Brand bijgebouw"
+  },
+  {
+   "id": "fbd35edadfac",
+   "ts": "2026-04-09T10:28:00Z",
+   "prio": 1,
+   "tx": "br bijeenkomst (rietendak) holterweg markelo",
+   "loc": "Brand bijeenkomst op Holterweg in Markelo",
+   "oms": "bon-01 (grote br) br bijeenkomst (rietendak) holterweg markelo",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Brand bijeenkomst"
+  },
+  {
+   "id": "33491d4ca5bd",
+   "ts": "2026-04-09T10:22:00Z",
+   "prio": 1,
+   "tx": "br bijeenkomst (rietendak) holterweg markelo",
+   "loc": "Brand bijeenkomst op Holterweg in Markelo",
+   "oms": "bon-01 (middel br) br bijeenkomst (rietendak) holterweg markelo",
+   "voertuigen": [
+    "05-5261"
+   ],
+   "type": "Brand bijeenkomst"
+  },
+  {
+   "id": "52c689aa3d8e",
+   "ts": "2026-04-08T08:47:00Z",
+   "prio": 2,
+   "tx": "dier in problemen n344 - deventerweg holten",
+   "loc": "Dier in problemen op N344 - Deventerweg in Holten",
+   "oms": "bon-03 dier in problemen n344 - deventerweg holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Dier in problemen"
+  },
+  {
+   "id": "1b1e446f12ef",
+   "ts": "2026-04-04T19:21:00Z",
+   "prio": 1,
+   "tx": "br veen (uitbr.: hoog) prinsendijk",
+   "loc": "Natuurbrand op Prinsendijk in Wierden",
+   "oms": "bon-01 (grote br) br veen (uitbr.: hoog) prinsendijk wierden",
+   "voertuigen": [
+    "05-5261"
+   ],
+   "type": "Natuurbrand"
+  },
+  {
+   "id": "d16615ccc118",
+   "ts": "2026-04-04T19:13:00Z",
+   "prio": 1,
+   "tx": "br veen (uitbr.: hoog) prinsendijk",
+   "loc": "Natuurbrand op Prinsendijk in Nijverdal",
+   "oms": "bon-01 (grote br) br veen (uitbr.: hoog) prinsendijk nijverdal",
+   "voertuigen": [
+    "05-5241"
+   ],
+   "type": "Natuurbrand"
+  },
+  {
+   "id": "00e186624425",
+   "ts": "2026-03-31T07:39:00Z",
+   "prio": 1,
+   "tx": "ongeval wegvervoer a1 li 117,8 bathmen",
+   "loc": "Ongeval op A1 Li 117,8 in Bathmen",
+   "oms": "bon-04 ongeval wegvervoer a1 li 117,8 bathmen",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Ongeval"
+  },
+  {
+   "id": "345ea072dcad",
+   "ts": "2026-03-28T16:54:00Z",
+   "prio": 2,
+   "tx": "dier in problemen aaltinksweg holten",
+   "loc": "Dier in problemen op Aaltinksweg in Holten",
+   "oms": "bon-01 dier in problemen aaltinksweg holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Dier in problemen"
+  },
+  {
+   "id": "7e6fa01585e7",
+   "ts": "2026-03-24T14:05:00Z",
+   "prio": 1,
+   "tx": "br bijgebouw (loods/grote schuur) kerkstraat nijverdal",
+   "loc": "Brand bijgebouw op Kerkstraat in Nijverdal",
+   "oms": "bon-01 (grote br) br bijgebouw (loods/grote schuur) kerkstraat nijverdal",
+   "voertuigen": [
+    "05-5261"
+   ],
+   "type": "Brand bijgebouw"
+  },
+  {
+   "id": "661d8e4d44fc",
+   "ts": "2026-03-20T12:56:00Z",
+   "prio": 1,
+   "tx": "br bos (uitbr.: normaal) bonteweg nijverdal",
+   "loc": "Natuurbrand op Bonteweg in Nijverdal",
+   "oms": "bon-05 (pel. gw nbb 1) (zeer gr. br) br bos (uitbr.: normaal) bonteweg nijverdal",
+   "voertuigen": [
+    "05-5261"
+   ],
+   "type": "Natuurbrand"
+  },
+  {
+   "id": "a9c07866b15b",
+   "ts": "2026-03-19T14:47:00Z",
+   "prio": 1,
+   "tx": "br bijgebouw middenstraat diepenheim",
+   "loc": "Brand bijgebouw op Middenstraat in Diepenheim",
+   "oms": "bon-01 (middel br) br bijgebouw middenstraat diepenheim",
+   "voertuigen": [
+    "05-5261"
+   ],
+   "type": "Brand bijgebouw"
+  },
+  {
+   "id": "69a0e8e3358f",
+   "ts": "2026-03-17T16:07:00Z",
+   "prio": 1,
+   "tx": "ongeval wegvervoer jeurlinksweg holten",
+   "loc": "Ongeval op Jeurlinksweg in Holten",
+   "oms": "bon-04 ongeval wegvervoer jeurlinksweg holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Ongeval"
+  },
+  {
+   "id": "b4228de041b0",
+   "ts": "2026-03-05T16:34:00Z",
+   "prio": 2,
+   "tx": "br afval rijssen - holten holten",
+   "loc": "Afvalbrand op Rijssen - Holten in Holten",
+   "oms": "bon-07 br afval rijssen - holten holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Afvalbrand"
+  },
+  {
+   "id": "9eaed1d677fc",
+   "ts": "2026-03-03T08:16:00Z",
+   "prio": 1,
+   "tx": "ongeval wegvervoer rijssenseweg holten",
+   "loc": "Ongeval op Rijssenseweg in Holten",
+   "oms": "bon-01 ongeval wegvervoer rijssenseweg holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Ongeval"
+  },
+  {
+   "id": "648c8f54885e",
+   "ts": "2026-02-20T07:45:00Z",
+   "prio": 2,
+   "tx": "br container landal twenhaarsveld landuwerweg holten",
+   "loc": "Containerbrand op Landal Twenhaarsveld Landuwerweg in Holten",
+   "oms": "bon-02 br container landal twenhaarsveld landuwerweg holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Containerbrand"
+  },
+  {
+   "id": "46bd41f66f8a",
+   "ts": "2026-02-13T16:30:00Z",
+   "prio": 2,
+   "tx": "co-melder postweg holten",
+   "loc": "CO-melder op Postweg in Holten",
+   "oms": "bon-01 co-melder postweg holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "CO-melder"
+  },
+  {
+   "id": "b0ea62ba40d0",
+   "ts": "2026-01-26T08:44:00Z",
+   "prio": 1,
+   "tx": "br bijeenkomst lucky & co discotheek morsweg rijssen",
+   "loc": "Brand bijeenkomst op Lucky & Co Discotheek Morsweg in Rijssen",
+   "oms": "bon-01 br bijeenkomst lucky & co discotheek morsweg rijssen",
+   "voertuigen": [
+    "05-5261"
+   ],
+   "type": "Brand bijeenkomst"
+  },
+  {
+   "id": "6be02e11ce63",
+   "ts": "2026-01-25T19:12:00Z",
+   "prio": 2,
+   "tx": "br container pkp a1 li - de hop bathmen",
+   "loc": "Containerbrand op PKP A1 Li - De Hop in Bathmen",
+   "oms": "bon-04 br container pkp a1 li - de hop bathmen",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Containerbrand"
+  },
+  {
+   "id": "0b2a60a456b7",
+   "ts": "2026-01-24T15:04:00Z",
+   "prio": 2,
+   "tx": "stank/hind. lucht (gaslucht) (buiten) lageweg holten",
+   "loc": "Stank/hind. lucht op Lageweg in Holten",
+   "oms": "bon-04 stank/hind. lucht (gaslucht) (buiten) lageweg holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Stank/hind. lucht"
+  },
+  {
+   "id": "802404b23e10",
+   "ts": "2026-01-21T06:24:00Z",
+   "prio": 1,
+   "tx": "br agrarisch (stal) visschersdijk markelo",
+   "loc": "Brand agrarisch op Visschersdijk in Markelo",
+   "oms": "bon-03 br agrarisch (stal) visschersdijk markelo",
+   "voertuigen": [
+    "05-5261"
+   ],
+   "type": "Brand agrarisch"
+  },
+  {
+   "id": "db7b5d0aecdf",
+   "ts": "2026-01-17T03:56:00Z",
+   "prio": 1,
+   "tx": "br woning diessenplasstraat holten",
+   "loc": "Woningbrand op Diessenplasstraat in Holten",
+   "oms": "bon-01 br woning diessenplasstraat holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Woningbrand"
+  },
+  {
+   "id": "8baf3a0975d4",
+   "ts": "2026-01-16T18:13:00Z",
+   "prio": 1,
+   "tx": "ongeval wegvervoer a1 li 116,1 bathmen",
+   "loc": "Ongeval op A1 Li 116,1 in Bathmen",
+   "oms": "bon-05 ongeval wegvervoer a1 li 116,1 bathmen",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Ongeval"
+  },
+  {
+   "id": "243039c11017",
+   "ts": "2026-01-16T04:55:00Z",
+   "prio": 1,
+   "tx": "br industrie (fabricage/opslaggeb.) cate ten g van der muelenweg",
+   "loc": "Industriebrand op Cate ten G van der Muelenweg in Nijverdal",
+   "oms": "bon-01 (grote br) br industrie (fabricage/opslaggeb.) cate ten g van der muelenweg",
+   "voertuigen": [
+    "05-5261"
+   ],
+   "type": "Industriebrand"
+  },
+  {
+   "id": "e9e5e5246c83",
+   "ts": "2026-01-14T19:28:00Z",
+   "prio": 1,
+   "tx": "br wegvervoer (auto) schoonhetenseweg heeten",
+   "loc": "Voertuigbrand op Schoonhetenseweg in Heeten",
+   "oms": "bon-04 br wegvervoer (auto) schoonhetenseweg heeten",
+   "voertuigen": [
+    "05-5261"
+   ],
+   "type": "Voertuigbrand"
+  },
+  {
+   "id": "dff0e3b29d24",
+   "ts": "2026-01-14T07:33:00Z",
+   "prio": 1,
+   "tx": "br woning (schoorsteen) diessenplasstraat holten",
+   "loc": "Schoorsteenbrand op Diessenplasstraat in Holten",
+   "oms": "bon-04 (kleine br) br woning (schoorsteen) diessenplasstraat holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Schoorsteenbrand"
+  },
+  {
+   "id": "42a4c95dfc34",
+   "ts": "2026-01-13T10:48:00Z",
+   "prio": 1,
+   "tx": "br industrie aebi schmidt handelsweg holten",
+   "loc": "Industriebrand op Aebi Schmidt Handelsweg in Holten",
+   "oms": "bon-02 br industrie aebi schmidt handelsweg holten",
+   "voertuigen": [
+    "05-5231",
+    "05-5261"
+   ],
+   "type": "Industriebrand"
+  },
+  {
+   "id": "507d6a1406ed",
+   "ts": "2026-01-12T13:23:00Z",
+   "prio": 1,
+   "tx": "ongeval gev. stof (gaslekkage) (binnen) industriestraat holten",
+   "loc": "Ongeval gev. stof op Industriestraat in Holten",
+   "oms": "bon-02 ongeval gev. stof (gaslekkage) (binnen) industriestraat holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Ongeval gev. stof"
+  },
+  {
+   "id": "0a769e6e7690",
+   "ts": "2026-01-11T15:16:00Z",
+   "prio": 2,
+   "tx": "liftopsluiting abraham berg-hof holten",
+   "loc": "Liftopsluiting op Abraham Berg-hof in Holten",
+   "oms": "bon-02 liftopsluiting abraham berg-hof holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Liftopsluiting"
+  },
+  {
+   "id": "0572e33442d1",
+   "ts": "2026-01-07T15:33:00Z",
+   "prio": 2,
+   "tx": "dienstverlening kollingserf holten",
+   "loc": "Dienstverlening op Kollingserf in Holten",
+   "oms": "bon-05 dienstverlening kollingserf holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Dienstverlening"
+  },
+  {
+   "id": "96c6907e9e83",
+   "ts": "2026-01-06T13:55:00Z",
+   "prio": 1,
+   "tx": "ongeval wegvervoer tolweg holten",
+   "loc": "Ongeval op Tolweg in Holten",
+   "oms": "bon-01 ongeval wegvervoer tolweg holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Ongeval"
+  },
+  {
+   "id": "ffce41789367",
+   "ts": "2026-01-06T09:23:00Z",
+   "prio": 1,
+   "tx": "br industrie cate ten g van der muelenweg nijverdal",
+   "loc": "Industriebrand op Cate ten G van der Muelenweg in Nijverdal",
+   "oms": "bon-04 br industrie cate ten g van der muelenweg nijverdal",
+   "voertuigen": [
+    "05-5261"
+   ],
+   "type": "Industriebrand"
+  },
+  {
+   "id": "7e5db6c831a4",
+   "ts": "2026-01-05T18:39:00Z",
+   "prio": 1,
+   "tx": "br woning gaardenstraat haarstraat holten",
+   "loc": "Woningbrand op Gaardenstraat Haarstraat in Holten",
+   "oms": "bon-04 br woning gaardenstraat haarstraat holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Woningbrand"
+  },
+  {
+   "id": "91074f6fc112",
+   "ts": "2026-01-05T15:18:00Z",
+   "prio": 1,
+   "tx": "stank/hind. lucht (gaslucht) (binnen) zorgwoningen stg. zozijn de kol pannenbakkersstraa holten",
+   "loc": "Stank/hind. lucht op Zorgwoningen Stg. Zozijn De Kol Pannenbakkersstraa in Holten",
+   "oms": "bon-03 stank/hind. lucht (gaslucht) (binnen) zorgwoningen stg. zozijn de kol pannenbakkersstraa holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "type": "Stank/hind. lucht"
   }
- ],
- "indeling": 4,
- "soorten": {
-  "Afvalbrand": "Brand",
-  "Voertuigbrand": "Brand",
-  "Woningbrand": "Brand"
- }
+ ]
 }
