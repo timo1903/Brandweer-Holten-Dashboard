@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Haalt de Alarmeringen.nl-feed voor Holten op en bewaart alarmeringen met een 05-52..-voertuig in data.json.
 
+Elke alarmering krijgt een soort en een groep; nieuwe soorten leert het script zelf (zie "Indeling in soorten").
+
 - Meldingen zonder 05-52..-voertuig (ander korps, ambulance, politie) worden overgeslagen.
 - Regels van dezelfde alarmering (zelfde tekst, binnen 10 minuten) worden samengevoegd tot 1 alarmering;
   de voertuigen worden bij elkaar opgeteld.
@@ -19,9 +21,22 @@ FMT = "%Y-%m-%dT%H:%M:%SZ"
 WINDOW = 600                                  # seconden: regels binnen 10 min met dezelfde tekst = 1 alarm
 
 
-# Soort uitruk, bepaald uit de tekst van de melding. De eerste regel die past wint,
-# dus de specifieke soorten staan bovenaan. Wat nergens bij past, valt onder Dienstverlening.
-RULES = [
+# ---------------------------------------------------------------------------------------------
+# Indeling in soorten en groepen
+#
+# Elke alarmering krijgt een SOORT (bijv. "Woningbrand") en elke soort hoort bij een GROEP
+# (Brand, Ongeval, Dienstverlening, Leefmilieu of Alarm). Het script leert zelf nieuwe soorten:
+#   1. Soorten die jij zelf hebt opgegeven (Stormschade, Ass. Ambulance, ...) herkent het aan vaste regels.
+#   2. Bij de rest haalt het de soort uit de omschrijving van de melding ("Woningbrand op Dorpsstraat in
+#      Holten" wordt "Woningbrand").
+#   3. De groep van een nieuwe soort bepaalt het zo: eerst je eigen keuze in indeling.txt, dan wat het al
+#      eerder heeft geleerd (staat in data.json onder "soorten"), dan de zoekwoorden, dan de gelijkenis met
+#      soorten die het al kent. Lukt dat niet, dan wordt het Dienstverlening.
+#   4. Elke keuze wordt onthouden. Pas je in indeling.txt een groep aan, dan geldt dat voortaan voor alle
+#      alarmeringen van die soort, ook de oude.
+# ---------------------------------------------------------------------------------------------
+GROEPEN = ["Brand", "Ongeval", "Dienstverlening", "Leefmilieu", "Alarm"]
+RULES = [   # de eerste regel die past wint, dus de specifieke soorten staan bovenaan
     ("Ongeval gev. stof", r"ongeval gev\.? ?stof|gev\.? ?stof ongeval|ongeval.*gevaarlijke stof"),
     ("Autom. gev. stof", r"autom\.? ?gev\.? ?stof|automatisch.*gev\.? ?stof"),
     ("Luid/optisch alarm", r"luid ?/ ?optisch|optisch alarm|luid alarm"),
@@ -39,19 +54,127 @@ RULES = [
     ("Alarm", r"\balarm\b"),
     ("Brand", r"\bbr\b|brand|rookontwikkeling"),
 ]
-TYPES = [naam for naam, _ in RULES] + ["Dienstverlening"]
-INDELING = 3          # verhoog dit getal als de indeling verandert: alle alarmeringen worden dan opnieuw ingedeeld
-# Namen uit eerdere versies worden omgezet naar de huidige.
-LEGACY = {"Binnenbrand": "Brand", "Buitenbrand": "Brand", "Voertuigbrand": "Brand",
-          "Storm/water": "Stormschade", "Assistentie": "Dienstverlening", "Gaslucht/stank": "Stank/hind. lucht",
-          "Brandmelding (OMS)": "OMS brandmelding", "Overig": "Dienstverlening"}
+# De soorten die je zelf hebt opgegeven en de groep waar ze bij horen.
+GROEP_VAN_TYPE = {
+    "Brand": "Brand", "Brandgerucht": "Brand", "Ongeval": "Ongeval",
+    "Dienstverlening": "Dienstverlening", "Stormschade": "Dienstverlening", "Ass. Ambulance": "Dienstverlening",
+    "Dier in problemen": "Dienstverlening", "Liftopsluiting": "Dienstverlening", "Buitensluiting": "Dienstverlening",
+    "Leefmilieu": "Leefmilieu", "Stank/hind. lucht": "Leefmilieu", "Ongeval gev. stof": "Leefmilieu",
+    "Alarm": "Alarm", "OMS brandmelding": "Alarm", "Rookmelder": "Alarm", "Luid/optisch alarm": "Alarm",
+    "Autom. gev. stof": "Alarm"}
+INDELING = 4          # verhoog dit getal als de indeling verandert: alle alarmeringen worden dan opnieuw ingedeeld
+INDELING_BESTAND = "indeling.txt"
+MIN_GELIJKENIS = 0.34
+LABEL_MAX = 40
 
 
-def classify(text):
+def classify_x(text):
+    """Geeft de soort volgens de vaste regels, of None als geen enkele regel past."""
     for naam, pat in RULES:
         if re.search(pat, text):
             return naam
-    return "Dienstverlening"
+    return None
+
+
+def classify(text):
+    return classify_x(text) or "Dienstverlening"
+
+
+def detail_label(desc, tx=""):
+    """Haalt de soort uit de omschrijving: 'Woningbrand op Reebokkenweg in Holten' -> 'Woningbrand'."""
+    d = (desc or "").strip()
+    d = re.sub(r"\s+(in|te)\s+holten\s*$", "", d, flags=re.I)
+    if re.search(r"\sop\s", d):
+        d = d.rsplit(" op ", 1)[0] if " op " in d else re.split(r"\sop\s", d)[0]
+    d = d.strip(" .,;:-")
+    if not (3 <= len(d) <= LABEL_MAX):
+        return None
+    if re.match(r"(brandweer|politie|ambulance|ambu)\b", d, re.I):
+        return None                           # algemene tekst zonder soort
+    if re.search(r"\bbon-\d|\d{4,}", d.lower()) or d.lower() == (tx or "").lower():
+        return None
+    return d[0].upper() + d[1:]
+
+
+def _trigrammen(s):
+    s = " " + re.sub(r"[^a-z0-9]+", " ", s.lower()).strip() + " "
+    return {s[i:i + 3] for i in range(len(s) - 2)}
+
+
+def gelijkenis(a, b):
+    x, y = _trigrammen(a), _trigrammen(b)
+    return len(x & y) / len(x | y) if x and y else 0.0
+
+
+def groep_van(label, regel_soort, soorten, overrides):
+    """Bepaalt de groep van een soort. Geeft (groep, hoe) terug."""
+    if label in overrides:
+        return overrides[label], "jouw keuze"
+    if label in soorten:
+        return soorten[label], "eerder geleerd"
+    if label in GROEP_VAN_TYPE:
+        return GROEP_VAN_TYPE[label], "vast"
+    if regel_soort:                           # de vaste regels herkenden de melding
+        return GROEP_VAN_TYPE[regel_soort], "zoekwoord"
+    k = classify_x(label.lower())
+    if k:
+        return GROEP_VAN_TYPE[k], "zoekwoord"
+    bekend = dict(GROEP_VAN_TYPE)
+    bekend.update(soorten)
+    beste, score = None, 0.0
+    for naam, groep in bekend.items():
+        if naam == label or naam in GROEPEN:
+            continue
+        sc = gelijkenis(label, naam)
+        if sc > score:
+            beste, score = naam, sc
+    if beste and score >= MIN_GELIJKENIS:
+        return bekend[beste], "gelijkenis met " + beste
+    return "Dienstverlening", "standaard"
+
+
+def bepaal_type(tx, desc, soorten, overrides, nieuw):
+    """Geeft de soort van een alarmering. Leert de groep van nieuwe soorten en zet die in 'soorten'."""
+    regel = classify_x(tx)
+    if regel and regel not in GROEPEN:
+        label = regel                         # een soort die jij zelf hebt opgegeven
+    else:
+        label = detail_label(desc, tx) or regel or "Dienstverlening"
+    if label not in GROEP_VAN_TYPE or label in overrides:
+        groep, hoe = groep_van(label, regel, soorten, overrides)
+        if soorten.get(label) != groep:
+            if label not in soorten:
+                nieuw.append((label, groep, hoe))
+            soorten[label] = groep
+    return label
+
+
+def lees_indeling():
+    """Leest indeling.txt: regels als 'Woningbrand = Brand'. Zo corrigeer je een indeling."""
+    out = {}
+    if not os.path.exists(INDELING_BESTAND):
+        return out
+    for n, regel in enumerate(open(INDELING_BESTAND, encoding="utf-8-sig"), 1):
+        regel = regel.strip()
+        if not regel or regel.startswith("#"):
+            continue
+        if "=" not in regel:
+            print("::warning title=indeling.txt::Regel %d overgeslagen (geen '='): %s" % (n, regel))
+            continue
+        naam, groep = [x.strip() for x in regel.split("=", 1)]
+        gevonden = [g for g in GROEPEN if g.lower() == groep.lower()]
+        if not naam or not gevonden:
+            print("::warning title=indeling.txt::Regel %d overgeslagen, de groep moet een van %s zijn: %s" % (n, ", ".join(GROEPEN), regel))
+            continue
+        out[naam[0].upper() + naam[1:]] = gevonden[0]
+    return out
+
+
+def fail(titel, bericht):
+    """Meldt de fout zo dat GitHub hem in het rode kader bovenaan de run toont."""
+    bericht = " ".join(str(bericht).split())
+    print("::error title=%s::%s" % (titel, bericht))
+    print("FOUT:", bericht, file=sys.stderr)
 
 
 def fetch():
@@ -91,7 +214,7 @@ def parse(xml):
         text = re.sub(r"\s+", " ", text).strip(" .")
         ts = parsedate_to_datetime(pub).astimezone(timezone.utc)
         out.append({"ts": ts.strftime(FMT), "prio": int(pr.group(1)) if pr else 2,
-                    "tx": text, "type": classify(text), "loc": desc or text, "oms": text, "voertuigen": vs})
+                    "tx": text, "loc": desc or text, "oms": text, "voertuigen": vs})
     return out
 
 
@@ -120,33 +243,47 @@ def main():
     try:
         new = parse(fetch())
     except Exception as e:
-        print("Feed ophalen/lezen mislukt:", type(e).__name__, "-", e, file=sys.stderr)
+        fail("Feed ophalen mislukt", "%s - %s" % (type(e).__name__, e))
         return 1
     data = {"updated": None, "incidents": []}
     if os.path.exists(OUT):
         raw = open(OUT, encoding="utf-8-sig").read()
         if raw.strip():                       # een helemaal leeg bestand mag opnieuw beginnen
+            # gekrulde aanhalingstekens (komen vaak mee bij plakken) worden rechte
+            raw = raw.replace("\u201c", '"').replace("\u201d", '"').replace("\u2018", "'").replace("\u2019", "'")
             try:
                 d = json.loads(raw)
                 if not (isinstance(d, dict) and isinstance(d.get("incidents"), list)):
                     raise ValueError('"incidents" ontbreekt of is geen lijst')
             except Exception as e:
-                print("FOUT: data.json is niet in orde (%s). Ik pas niets aan, zodat er niets verloren gaat. "
-                      "Herstel het bestand (zie de bewerkgeschiedenis op GitHub) en draai opnieuw." % e, file=sys.stderr)
+                fail("data.json is niet in orde", "%s. Controleer op data.json de plek van de fout: meestal ontbreekt er een komma "
+                     "of staat er een komma of accolade te veel. Er is niets aangepast." % e)
                 return 1
             data = d
     changed = merge(data["incidents"], new)
-    if data.get("indeling") != INDELING:      # eenmalig: alles opnieuw indelen na een nieuwe indeling
-        for e in data["incidents"]:
-            e["type"] = classify(e.get("tx", ""))
+    soorten = data.get("soorten") if isinstance(data.get("soorten"), dict) else {}
+    overrides = lees_indeling()
+    vroeger = dict(soorten)
+    nieuw = []
+    herindelen = data.get("indeling") != INDELING
+    for e in data["incidents"]:               # soort bepalen: nieuwe alarmeringen, of alles opnieuw na een nieuwe indeling
+        if herindelen or not e.get("type"):
+            e["type"] = bepaal_type(e.get("tx", ""), e.get("loc", ""), soorten, overrides, nieuw)
+        elif e["type"] not in GROEP_VAN_TYPE and e["type"] not in soorten:
+            # een soort die jij zelf in data.json hebt gezet: groep leren
+            groep, hoe = groep_van(e["type"], classify_x(e.get("tx", "")), soorten, overrides)
+            soorten[e["type"]] = groep
+            nieuw.append((e["type"], groep, hoe))
+    for naam, groep in overrides.items():     # jouw keuzes uit indeling.txt gaan altijd voor
+        if soorten.get(naam) != groep:
+            soorten[naam] = groep
+    if herindelen:
         data["indeling"] = INDELING
+    data["soorten"] = {k: soorten[k] for k in sorted(soorten)}
+    if soorten != vroeger or herindelen:
         changed = True
-    else:
-        for e in data["incidents"]:           # aanvullen of omzetten; een geldige soort die je zelf koos blijft staan
-            t = e.get("type")
-            if t not in TYPES:
-                e["type"] = LEGACY.get(t) or classify(e.get("tx", ""))
-                changed = True
+    for label, groep, hoe in nieuw:
+        print("Nieuwe soort geleerd: %s -> %s (%s)" % (label, groep, hoe))
     if changed:
         data["incidents"].sort(key=lambda i: i["ts"], reverse=True)
         data["updated"] = datetime.now(timezone.utc).strftime(FMT)
