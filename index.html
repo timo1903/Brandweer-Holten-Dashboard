@@ -130,7 +130,7 @@ footer{text-align:center;font-size:11px;color:var(--mut);margin-top:6px}
 </section>
 
 <div class="grid">
-  <div class="card kc tot"><div class="k">Totaal meldingen</div><div class="v" id="k1">0</div><div class="tr" id="t1"></div><div class="ref" id="f1"></div><div class="spark" id="s1"></div></div>
+  <div class="card kc tot"><div class="k">Totaal aantal meldingen</div><div class="v" id="k1">0</div><div class="tr" id="t1"></div><div class="ref" id="f1"></div><div class="spark" id="s1"></div></div>
   <div class="card kc"><div class="ring" id="r2"></div><div class="k">Auto 05-5231</div><div class="v" id="k2">0</div><div class="tr fl" id="t2"></div><div class="ref" id="f2"></div><div class="spark" id="s2"></div></div>
   <div class="card kc"><div class="ring" id="r3"></div><div class="k">Auto 05-5241</div><div class="v" id="k3">0</div><div class="tr fl" id="t3"></div><div class="ref" id="f3"></div><div class="spark" id="s3"></div></div>
   <div class="card kc"><div class="ring" id="r4"></div><div class="k">Auto 05-5261</div><div class="v" id="k4">0</div><div class="tr fl" id="t4"></div><div class="ref" id="f4"></div><div class="spark" id="s4"></div></div>
@@ -328,7 +328,7 @@ function render(){
   // referentie: het jaar daarvoor (vastgelegd in jaren.json, anders berekend uit de gegevens)
   var prev=jaren&&jaren[y-1]?jaren[y-1]:null;
   if(!prev){var P=statsFor(A,y-1);if(P.YT>0){prev={meldingen:P.YT,alarmeringen:P.sT};VEH.forEach(function(v,k){prev[v]=P.vc[k]})}}
-  setV("k1",YT);$("t1").textContent=sT>YT?(sT+" alarmeringen, voertuigen na elkaar tellen apart"):(off.totaal?("startwaarde "+off.totaal+" + "+grp+" geteld"):(perM[mo]+" deze maand"));
+  setV("k1",YT);$("t1").textContent=sT>YT?(sT+" alarmeringen"):(off.totaal?("startwaarde "+off.totaal+" + "+grp+" geteld"):(perM[mo]+" deze maand"));
   $("f1").textContent=prev&&prev.meldingen!=null?(y-1)+": "+prev.meldingen+" meldingen":"";
   VEH.forEach(function(v,i){setV("k"+(i+2),vc[i]);$("t"+(i+2)).textContent=vm[i]+" deze maand";
     $("f"+(i+2)).textContent=prev&&prev[v]!=null?(y-1)+": "+prev[v]:"";
@@ -382,7 +382,7 @@ function render(){
   $("demo").style.display=state.demo?"":"none";
   renderAdm(A);
 }
-function tick(){var A=all();$("since").textContent=A.length?ago(A[0].ts):"–";}
+function tick(){var A=all();$("since").textContent=A.length?ago(A[0].ts)+" geleden":"–";}
 setInterval(tick,1000);setInterval(function(){if(lastY&&yOf(Date.now())!==lastY)render()},15000);
 setInterval(function(){$("upd").textContent="Live · "+new Date().toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"})},1000);
 
