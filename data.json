@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T22:23:11Z",
+ "updated": "2026-12-18T22:38:20Z",
  "bron_tot": "2026-12-18T22:15:00Z",
  "indeling": 4,
  "soorten": {
@@ -44,7 +44,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Ongeval wegvervoer"
+   "type": "Ongeval wegvervoer",
+   "geo": [
+    52.279,
+    6.3834
+   ]
   },
   {
    "id": "d7990159e7aa",
@@ -56,7 +60,11 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Voertuigbrand"
+   "type": "Voertuigbrand",
+   "geo": [
+    52.2602,
+    6.3761
+   ]
   },
   {
    "id": "924524e6a62a",
@@ -68,7 +76,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Voertuigbrand"
+   "type": "Voertuigbrand",
+   "geo": [
+    52.2602,
+    6.3761
+   ]
   },
   {
    "id": "871a0a181848",
@@ -80,7 +92,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Stormschade"
+   "type": "Stormschade",
+   "geo": [
+    52.3039,
+    6.4231
+   ]
   },
   {
    "id": "34433e0b385b",
@@ -92,7 +108,11 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Voertuigbrand"
+   "type": "Voertuigbrand",
+   "geo": [
+    52.2724,
+    5.1941
+   ]
   },
   {
    "id": "018d01dd3d8f",
@@ -104,7 +124,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Voertuigbrand"
+   "type": "Voertuigbrand",
+   "geo": [
+    52.2724,
+    5.1941
+   ]
   },
   {
    "id": "065d73ca0e96",
@@ -116,7 +140,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Ass. Ambulance"
+   "type": "Ass. Ambulance",
+   "geo": [
+    52.2808,
+    6.4191
+   ]
   },
   {
    "id": "c3625bc7620a",
@@ -128,7 +156,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Dier in problemen"
+   "type": "Dier in problemen",
+   "geo": [
+    52.2491,
+    6.4036
+   ]
   },
   {
    "id": "12fd6894d41d",
@@ -140,7 +172,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Ass. Ambulance"
+   "type": "Ass. Ambulance",
+   "geo": [
+    52.2814,
+    6.4215
+   ]
   },
   {
    "id": "2f6afc609608",
@@ -153,7 +189,11 @@
     "05-5231",
     "05-5261"
    ],
-   "type": "Schoorsteenbrand"
+   "type": "Schoorsteenbrand",
+   "geo": [
+    52.2732,
+    6.4584
+   ]
   },
   {
    "id": "0aa8edac5654",
@@ -165,7 +205,11 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Voertuigbrand"
+   "type": "Voertuigbrand",
+   "geo": [
+    52.2806,
+    6.4788
+   ]
   },
   {
    "id": "62b87a85bcec",
@@ -177,7 +221,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Voertuigbrand"
+   "type": "Voertuigbrand",
+   "geo": [
+    52.2806,
+    6.4788
+   ]
   },
   {
    "id": "7c934bc1a573",
@@ -189,7 +237,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Stormschade"
+   "type": "Stormschade",
+   "geo": [
+    52.301,
+    6.3816
+   ]
   },
   {
    "id": "3b20f0ca020c",
@@ -201,7 +253,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Stormschade"
+   "type": "Stormschade",
+   "geo": [
+    52.2883,
+    6.4451
+   ]
   },
   {
    "id": "54c6355bbc97",
@@ -214,7 +270,11 @@
     "05-5231",
     "05-5261"
    ],
-   "type": "Afvalbrand"
+   "type": "Afvalbrand",
+   "geo": [
+    52.2674,
+    6.3909
+   ]
   },
   {
    "id": "0fc2d9be2f0f",
@@ -226,7 +286,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Stormschade"
+   "type": "Stormschade",
+   "geo": [
+    52.2491,
+    6.4036
+   ]
   },
   {
    "id": "9673f2101b5b",
@@ -238,7 +302,11 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Ongeval wegvervoer"
+   "type": "Ongeval wegvervoer",
+   "geo": [
+    52.2362,
+    6.2108
+   ]
   },
   {
    "id": "84f653674d82",
@@ -250,7 +318,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Ongeval wegvervoer"
+   "type": "Ongeval wegvervoer",
+   "geo": [
+    52.3482,
+    6.4293
+   ]
   },
   {
    "id": "e02a12a7ad72",
@@ -262,7 +334,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Stank/hind. lucht"
+   "type": "Stank/hind. lucht",
+   "geo": [
+    52.2844,
+    6.4317
+   ]
   },
   {
    "id": "7dad7b7dfc3a",
@@ -274,7 +350,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Liftopsluiting"
+   "type": "Liftopsluiting",
+   "geo": [
+    52.2796,
+    6.4142
+   ]
   },
   {
    "id": "12592a658777",
@@ -287,7 +367,11 @@
     "05-5231",
     "05-5261"
    ],
-   "type": "Woningbrand"
+   "type": "Woningbrand",
+   "geo": [
+    52.2907,
+    6.4351
+   ]
   },
   {
    "id": "92a3db74b39d",
@@ -299,7 +383,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Ongeval spoor"
+   "type": "Ongeval spoor",
+   "geo": [
+    52.2835,
+    6.4209
+   ]
   },
   {
    "id": "cdd34de0630c",
@@ -311,7 +399,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Buitensluiting"
+   "type": "Buitensluiting",
+   "geo": [
+    52.2777,
+    6.4075
+   ]
   },
   {
    "id": "91dfa0a77e9b",
@@ -323,7 +415,11 @@
    "voertuigen": [
     "05-5241"
    ],
-   "type": "Natuurbrand"
+   "type": "Natuurbrand",
+   "geo": [
+    52.2096,
+    6.5158
+   ]
   },
   {
    "id": "7dc204aab361",
@@ -335,7 +431,11 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Brand bijgebouw"
+   "type": "Brand bijgebouw",
+   "geo": [
+    52.2377,
+    6.427
+   ]
   },
   {
    "id": "cecb4748c03b",
@@ -347,7 +447,11 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Voertuigbrand"
+   "type": "Voertuigbrand",
+   "geo": [
+    52.2436,
+    6.3301
+   ]
   },
   {
    "id": "4eac822825b6",
@@ -359,7 +463,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Voertuigbrand"
+   "type": "Voertuigbrand",
+   "geo": [
+    52.2436,
+    6.3301
+   ]
   },
   {
    "id": "12574ec69a22",
@@ -371,7 +479,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Voertuigbrand"
+   "type": "Voertuigbrand",
+   "geo": [
+    52.2803,
+    6.4226
+   ]
   },
   {
    "id": "020dd0fd3498",
@@ -383,7 +495,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Ongeval wegvervoer"
+   "type": "Ongeval wegvervoer",
+   "geo": [
+    52.2557,
+    6.4297
+   ]
   },
   {
    "id": "786ac606af4b",
@@ -395,7 +511,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Rookmelder"
+   "type": "Rookmelder",
+   "geo": [
+    52.2793,
+    6.4185
+   ]
   },
   {
    "id": "f3b530e980a4",
@@ -1407,5 +1527,13 @@
    ],
    "type": "Stank/hind. lucht"
   }
- ]
+ ],
+ "kaart": {
+  "adres": "Eg 15, Holten",
+  "geo": [
+   52.2845,
+   6.4263
+  ],
+  "straal_km": 20
+ }
 }
