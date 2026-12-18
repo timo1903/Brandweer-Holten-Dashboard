@@ -117,9 +117,14 @@ footer{text-align:center;font-size:11px;color:var(--mut);margin-top:6px}
 .rt span{display:block;font-size:12px;color:var(--mut);line-height:1.35}
 .rt .lp{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;background:var(--red);color:#fff;font-size:10px;font-weight:700;vertical-align:middle}
 .rnote{margin-top:12px;font-size:11.5px;color:var(--mut)}
-.map{position:relative;height:380px;border-radius:14px;overflow:hidden;background:#e9e5df;border:1px solid var(--line)}
+.map{position:relative;height:460px;border-radius:14px;overflow:hidden;background:#e9e5df;border:1px solid var(--line)}
 .map img{position:absolute;width:256px;height:256px;max-width:none;user-select:none;-webkit-user-drag:none}
 .map .mk{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4);display:grid;place-items:center;color:#fff;font-size:11px;font-weight:700;opacity:.92}
+.map svg.rng{position:absolute;left:0;top:0;pointer-events:none}
+.map .kz{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.55))}
+.map .kz img{position:static;width:34px;height:34px}
+.map .sc{position:absolute;left:10px;bottom:8px;font-size:11px;font-weight:600;color:#222;background:rgba(255,255,255,.85);padding:3px 8px 4px;border-radius:6px}
+.map .sc i{display:block;height:5px;margin-top:3px;border:2px solid #222;border-top:0}
 .map .at{position:absolute;right:6px;bottom:4px;font-size:10px;background:rgba(255,255,255,.8);color:#333;padding:1px 6px;border-radius:6px}
 .map .no{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:13px;text-align:center;padding:20px}
 .brand .logo{width:58px;height:58px;flex:none;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
@@ -373,37 +378,51 @@ function drawRecords(A,y,S,now){
 }
 
 // ----- Kaart (kaartlaag: BRT Achtergrondkaart van het Kadaster via PDOK) -----
-var MAPD=null,MAP_CTR=[52.2886,6.4135];
+var MAPD=null,MAP_CTR=[52.2827,6.4222],MAP_R=20,MAP_ADR="Eg 15, Holten",kaartCfg=null;   // noodwaarde: midden van Holten, tot update.py het adres heeft opgezocht
 function mx_(lon,z){return(lon+180)/360*Math.pow(2,z)*256}
 function my_(lat,z){var r=lat*Math.PI/180;return(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*Math.pow(2,z)*256}
+function kmTot(a,b){var R=6371,d=Math.PI/180,x=(b[0]-a[0])*d,y=(b[1]-a[1])*d,q=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a[0]*d)*Math.cos(b[0]*d)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(q))}
+function mapMid(){return kaartCfg&&kaartCfg.geo&&kaartCfg.geo.length===2?kaartCfg.geo:MAP_CTR}
 function drawMap(){
   var el=$("map");if(!el||!MAPD)return;
-  var P=MAPD,w=el.clientWidth||600,h=el.clientHeight||380;
-  if(!P.length){el.innerHTML='<div class="no">Nog geen locaties dit jaar.<br>Nieuwe alarmeringen verschijnen hier vanzelf.</div>';return}
-  var la=P.map(function(p){return p.g[0]}).concat([MAP_CTR[0]-.02,MAP_CTR[0]+.02]),lo=P.map(function(p){return p.g[1]}).concat([MAP_CTR[1]-.03,MAP_CTR[1]+.03]);
-  var a=Math.min.apply(null,la),b=Math.max.apply(null,la),c=Math.min.apply(null,lo),d=Math.max.apply(null,lo),z=14;
-  for(;z>8;z--){if(Math.abs(mx_(d,z)-mx_(c,z))<w-70&&Math.abs(my_(a,z)-my_(b,z))<h-70)break}
-  var cx=(mx_(c,z)+mx_(d,z))/2,cy=(my_(a,z)+my_(b,z))/2,x0=cx-w/2,y0=cy-h/2,html="",n=Math.pow(2,z);
+  var P=MAPD,w=el.clientWidth||600,h=el.clientHeight||460,C=mapMid();
+  var mpp=function(zz){return 156543.03*Math.cos(C[0]*Math.PI/180)/Math.pow(2,zz)};
+  // schaal: zo dat de dichtstbijzijnde 80% van de alarmeringen in beeld past, rondom de kazerne (min. 3 km)
+  var ds=[];P.forEach(function(p){for(var k=0;k<p.n;k++)ds.push(p.d)});ds.sort(function(a,b){return a-b});
+  var rk=ds.length?Math.max(3,ds[Math.min(ds.length-1,Math.ceil(ds.length*.8)-1)]*1.2):5;
+  var z=14;for(;z>7;z--){if(rk*1000/mpp(z)<=Math.min(w,h)/2-26)break}
+  var cx=mx_(C[1],z),cy=my_(C[0],z),x0=cx-w/2,y0=cy-h/2,html="",n=Math.pow(2,z);
   for(var ty=Math.floor(y0/256);ty<=Math.floor((y0+h)/256);ty++)for(var tx=Math.floor(x0/256);tx<=Math.floor((x0+w)/256);tx++){
     if(ty<0||ty>=n)continue;var txx=((tx%n)+n)%n;
     html+='<img alt="" loading="lazy" style="left:'+Math.round(tx*256-x0)+'px;top:'+Math.round(ty*256-y0)+'px" onerror="this.style.display=\'none\'" src="https://service.pdok.nl/brt/achtergrondkaart/wmts/v2_0/standaard/EPSG:3857/'+z+'/'+txx+'/'+ty+'.png">'}
+  var lg=document.querySelector(".brand .logo");
+  html+='<div class="kz" style="left:'+(w/2)+'px;top:'+(h/2)+'px" title="'+esc(MAP_ADR)+'">'+(lg?'<img alt="" src="'+lg.src+'">':'K')+'</div>';
+  var buiten=0;
   P.slice().sort(function(p,q){return q.n-p.n}).forEach(function(p){
-    var sz=Math.min(40,16+p.n*5),px=mx_(p.g[1],z)-x0,py=my_(p.g[0],z)-y0;
+    var px=mx_(p.g[1],z)-x0,py=my_(p.g[0],z)-y0;
+    if(px<0||py<0||px>w||py>h){buiten+=p.n;return}
+    var sz=Math.min(40,16+p.n*5);
     html+='<div class="mk" style="left:'+px.toFixed(1)+'px;top:'+py.toFixed(1)+'px;width:'+sz+'px;height:'+sz+'px;background:'+p.c+'" title="'+esc(p.t)+'">'+(p.n>1?p.n:"")+'</div>'});
+  // schaalbalk met een mooie lengte (1, 2, 5, 10, 20 km ...)
+  var want=mpp(z)*110/1000,nice=[.2,.5,1,2,5,10,20,50].filter(function(v){return v<=want}).pop()||.2,bw=nice*1000/mpp(z);
+  html+='<div class="sc">'+(nice<1?nice*1000+" m":nice+" km")+'<i style="width:'+Math.round(bw)+'px"></i></div>';
   el.innerHTML=html+'<div class="at">Kaart © Kadaster / PDOK</div>';
+  var t=$("mapT"),base=t.getAttribute("data-b")||"";t.textContent=base+(buiten?" ("+buiten+" buiten beeld)":"");
 }
 var _rz=0;window.addEventListener("resize",function(){clearTimeout(_rz);_rz=setTimeout(drawMap,150)});
 function prepMap(A,y){
-  var by={},tot=0,met=0;
+  var by={},tot=0,met=0,buiten=0,C=mapMid(),R=(kaartCfg&&kaartCfg.straal_km)||MAP_R;
   A.filter(function(i){return yOf(i.ts)===y}).forEach(function(i){tot++;
-    if(!(i.geo&&i.geo.length===2))return;met++;
-    var k=i.geo[0]+","+i.geo[1],o=by[k]||(by[k]={g:i.geo,n:0,gr:{},ls:[]});o.n++;var gr=groepVan(nt(i.type));o.gr[gr]=(o.gr[gr]||0)+1;
+    if(!(i.geo&&i.geo.length===2))return;
+    if(kmTot(C,i.geo)>R){buiten++;return}
+    met++;
+    var k=i.geo[0]+","+i.geo[1],o=by[k]||(by[k]={g:i.geo,d:kmTot(C,i.geo),n:0,gr:{},ls:[]});o.n++;var gr=groepVan(nt(i.type));o.gr[gr]=(o.gr[gr]||0)+1;
     if(o.ls.length<4)o.ls.push(i.loc)});
   MAPD=Object.keys(by).map(function(k){var o=by[k],g=Object.keys(o.gr).sort(function(p,q){return o.gr[q]-o.gr[p]})[0];
-    return{g:o.g,n:o.n,c:GCOL[g]||"#999",t:o.n+" alarmering"+(o.n>1?"en":"")+": "+o.ls.join(", ")+(o.n>o.ls.length?" …":""),gr:g}});
+    return{g:o.g,d:o.d,n:o.n,c:GCOL[g]||"#999",t:o.n+" alarmering"+(o.n>1?"en":"")+": "+o.ls.join(", ")+(o.n>o.ls.length?" …":""),gr:g}});
   var used={};MAPD.forEach(function(p){used[p.gr]=1});
-  $("mapL").innerHTML=Object.keys(GCOL).filter(function(g){return used[g]}).map(function(g){return'<span><i style="background:'+GCOL[g]+'"></i>'+g+'</span>'}).join("");
-  $("mapT").textContent=tot?met+" van "+tot+" alarmeringen":"";
+  $("mapL").innerHTML='<span>Kazerne '+esc(MAP_ADR)+'</span>'+Object.keys(GCOL).filter(function(g){return used[g]}).map(function(g){return'<span><i style="background:'+GCOL[g]+'"></i>'+g+'</span>'}).join("");
+  $("mapT").setAttribute("data-b",tot?met+" van "+tot+" alarmeringen"+(buiten?" ("+buiten+" buiten "+R+" km)":""):"");
   drawMap();
 }
 function render(){
@@ -530,7 +549,7 @@ $("admBtn").onclick=function(){$("adm").classList.toggle("open");if($("adm").cla
 (async function(){try{var u=await claude.use("user");if(u&&await u.canEdit()){canEdit=true;$("admBtn").style.display=""}}catch(e){}})();
 
 function load(){if(!DATA_URL)return;
-  fetch(DATA_URL+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){feed=d.incidents||[];feedOff=d.startwaarden||{};soorten=d.soorten||{};render()}).catch(function(){});
+  fetch(DATA_URL+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){feed=d.incidents||[];feedOff=d.startwaarden||{};kaartCfg=d.kaart||null;soorten=d.soorten||{};render()}).catch(function(){});
   fetch(DATA_URL.replace(/[^\/]*$/,"")+"jaren.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():{}}).then(function(j){j=j||{};if(JSON.stringify(j)!==JSON.stringify(jaren)){jaren=j;render()}}).catch(function(){});
 }
 render();if(DATA_URL){load();setInterval(load,REFRESH_MS)}
