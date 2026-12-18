@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T22:28:40Z",
+ "updated": "2026-12-18T22:23:11Z",
  "bron_tot": "2026-12-18T22:15:00Z",
  "indeling": 4,
  "soorten": {
@@ -23,9 +23,9 @@
   "Luid/optisch alarm": "Alarm",
   "Natuurbrand": "Brand",
   "OMS brandmelding": "Alarm",
-  "Ongeval": "Ongeval",
   "Ongeval gev. stof": "Leefmilieu",
   "Ongeval spoor": "Ongeval",
+  "Ongeval wegvervoer": "Ongeval",
   "Rookmelder": "Alarm",
   "Schoorsteenbrand": "Brand",
   "Stank/hind. lucht": "Leefmilieu",
@@ -39,16 +39,12 @@
    "ts": "2026-12-16T16:20:00Z",
    "prio": 1,
    "tx": "ongeval wegvervoer n344 - deventerweg holten",
-   "loc": "Ongeval op N344 - Deventerweg in Holten",
+   "loc": "Ongeval wegvervoer op N344 - Deventerweg in Holten",
    "oms": "bon-02 ongeval wegvervoer n344 - deventerweg holten",
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Ongeval",
-   "geo": [
-    52.279,
-    6.3834
-   ]
+   "type": "Ongeval wegvervoer"
   },
   {
    "id": "d7990159e7aa",
@@ -60,11 +56,7 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Voertuigbrand",
-   "geo": [
-    52.2602,
-    6.3761
-   ]
+   "type": "Voertuigbrand"
   },
   {
    "id": "924524e6a62a",
@@ -76,11 +68,7 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Voertuigbrand",
-   "geo": [
-    52.2602,
-    6.3761
-   ]
+   "type": "Voertuigbrand"
   },
   {
    "id": "871a0a181848",
@@ -92,11 +80,7 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Stormschade",
-   "geo": [
-    52.3039,
-    6.4231
-   ]
+   "type": "Stormschade"
   },
   {
    "id": "34433e0b385b",
@@ -108,11 +92,7 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Voertuigbrand",
-   "geo": [
-    52.2724,
-    5.1941
-   ]
+   "type": "Voertuigbrand"
   },
   {
    "id": "018d01dd3d8f",
@@ -124,11 +104,7 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Voertuigbrand",
-   "geo": [
-    52.2724,
-    5.1941
-   ]
+   "type": "Voertuigbrand"
   },
   {
    "id": "065d73ca0e96",
@@ -140,11 +116,7 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Ass. Ambulance",
-   "geo": [
-    52.2808,
-    6.4191
-   ]
+   "type": "Ass. Ambulance"
   },
   {
    "id": "c3625bc7620a",
@@ -156,11 +128,7 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Dier in problemen",
-   "geo": [
-    52.2491,
-    6.4036
-   ]
+   "type": "Dier in problemen"
   },
   {
    "id": "12fd6894d41d",
@@ -172,11 +140,7 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Ass. Ambulance",
-   "geo": [
-    52.2814,
-    6.4215
-   ]
+   "type": "Ass. Ambulance"
   },
   {
    "id": "2f6afc609608",
@@ -189,11 +153,7 @@
     "05-5231",
     "05-5261"
    ],
-   "type": "Schoorsteenbrand",
-   "geo": [
-    52.2732,
-    6.4584
-   ]
+   "type": "Schoorsteenbrand"
   },
   {
    "id": "0aa8edac5654",
@@ -205,11 +165,7 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Voertuigbrand",
-   "geo": [
-    52.2806,
-    6.4788
-   ]
+   "type": "Voertuigbrand"
   },
   {
    "id": "62b87a85bcec",
@@ -221,11 +177,7 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Voertuigbrand",
-   "geo": [
-    52.2806,
-    6.4788
-   ]
+   "type": "Voertuigbrand"
   },
   {
    "id": "7c934bc1a573",
@@ -237,11 +189,7 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Stormschade",
-   "geo": [
-    52.301,
-    6.3816
-   ]
+   "type": "Stormschade"
   },
   {
    "id": "3b20f0ca020c",
@@ -253,11 +201,7 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Stormschade",
-   "geo": [
-    52.2883,
-    6.4451
-   ]
+   "type": "Stormschade"
   },
   {
    "id": "54c6355bbc97",
@@ -270,11 +214,7 @@
     "05-5231",
     "05-5261"
    ],
-   "type": "Afvalbrand",
-   "geo": [
-    52.2674,
-    6.3909
-   ]
+   "type": "Afvalbrand"
   },
   {
    "id": "0fc2d9be2f0f",
@@ -286,43 +226,31 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Stormschade",
-   "geo": [
-    52.2491,
-    6.4036
-   ]
+   "type": "Stormschade"
   },
   {
    "id": "9673f2101b5b",
    "ts": "2026-10-09T01:15:00Z",
    "prio": 1,
    "tx": "ongeval wegvervoer (met brand) a1 li 110,0 deventer",
-   "loc": "Ongeval op A1 Li 110,0 in Deventer",
+   "loc": "Ongeval wegvervoer op A1 Li 110,0 in Deventer",
    "oms": "bon-12 ongeval wegvervoer (met brand) a1 li 110,0 deventer",
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Ongeval",
-   "geo": [
-    52.2362,
-    6.2108
-   ]
+   "type": "Ongeval wegvervoer"
   },
   {
    "id": "84f653674d82",
    "ts": "2026-10-02T18:19:00Z",
    "prio": 2,
    "tx": "ongeval wegvervoer (met brand) nijverdalsebergweg nijverdal",
-   "loc": "Ongeval op Nijverdalsebergweg in Nijverdal",
+   "loc": "Ongeval wegvervoer op Nijverdalsebergweg in Nijverdal",
    "oms": "bon-02 ongeval wegvervoer (met brand) nijverdalsebergweg nijverdal",
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Ongeval",
-   "geo": [
-    52.3482,
-    6.4293
-   ]
+   "type": "Ongeval wegvervoer"
   },
   {
    "id": "e02a12a7ad72",
@@ -334,11 +262,7 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Stank/hind. lucht",
-   "geo": [
-    52.2844,
-    6.4317
-   ]
+   "type": "Stank/hind. lucht"
   },
   {
    "id": "7dad7b7dfc3a",
@@ -350,11 +274,7 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Liftopsluiting",
-   "geo": [
-    52.2796,
-    6.4142
-   ]
+   "type": "Liftopsluiting"
   },
   {
    "id": "12592a658777",
@@ -367,11 +287,7 @@
     "05-5231",
     "05-5261"
    ],
-   "type": "Woningbrand",
-   "geo": [
-    52.2907,
-    6.4351
-   ]
+   "type": "Woningbrand"
   },
   {
    "id": "92a3db74b39d",
@@ -383,11 +299,7 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Ongeval spoor",
-   "geo": [
-    52.2835,
-    6.4209
-   ]
+   "type": "Ongeval spoor"
   },
   {
    "id": "cdd34de0630c",
@@ -399,11 +311,7 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Buitensluiting",
-   "geo": [
-    52.2777,
-    6.4075
-   ]
+   "type": "Buitensluiting"
   },
   {
    "id": "91dfa0a77e9b",
@@ -415,11 +323,7 @@
    "voertuigen": [
     "05-5241"
    ],
-   "type": "Natuurbrand",
-   "geo": [
-    52.2096,
-    6.5158
-   ]
+   "type": "Natuurbrand"
   },
   {
    "id": "7dc204aab361",
@@ -431,11 +335,7 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Brand bijgebouw",
-   "geo": [
-    52.2377,
-    6.427
-   ]
+   "type": "Brand bijgebouw"
   },
   {
    "id": "cecb4748c03b",
@@ -447,11 +347,7 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Voertuigbrand",
-   "geo": [
-    52.2436,
-    6.3301
-   ]
+   "type": "Voertuigbrand"
   },
   {
    "id": "4eac822825b6",
@@ -463,11 +359,7 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Voertuigbrand",
-   "geo": [
-    52.2436,
-    6.3301
-   ]
+   "type": "Voertuigbrand"
   },
   {
    "id": "12574ec69a22",
@@ -479,27 +371,19 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Voertuigbrand",
-   "geo": [
-    52.2803,
-    6.4226
-   ]
+   "type": "Voertuigbrand"
   },
   {
    "id": "020dd0fd3498",
    "ts": "2026-09-04T12:21:00Z",
    "prio": 1,
    "tx": "ongeval wegvervoer (vrachtauto) langstraat holten",
-   "loc": "Ongeval op Langstraat in Holten",
+   "loc": "Ongeval wegvervoer op Langstraat in Holten",
    "oms": "bon-01 ongeval wegvervoer (vrachtauto) langstraat holten",
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Ongeval",
-   "geo": [
-    52.2557,
-    6.4297
-   ]
+   "type": "Ongeval wegvervoer"
   },
   {
    "id": "786ac606af4b",
@@ -511,11 +395,7 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Rookmelder",
-   "geo": [
-    52.2793,
-    6.4185
-   ]
+   "type": "Rookmelder"
   },
   {
    "id": "f3b530e980a4",
@@ -1207,12 +1087,12 @@
    "ts": "2026-03-31T07:39:00Z",
    "prio": 1,
    "tx": "ongeval wegvervoer a1 li 117,8 bathmen",
-   "loc": "Ongeval op A1 Li 117,8 in Bathmen",
+   "loc": "Ongeval wegvervoer op A1 Li 117,8 in Bathmen",
    "oms": "bon-04 ongeval wegvervoer a1 li 117,8 bathmen",
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Ongeval"
+   "type": "Ongeval wegvervoer"
   },
   {
    "id": "345ea072dcad",
@@ -1267,12 +1147,12 @@
    "ts": "2026-03-17T16:07:00Z",
    "prio": 1,
    "tx": "ongeval wegvervoer jeurlinksweg holten",
-   "loc": "Ongeval op Jeurlinksweg in Holten",
+   "loc": "Ongeval wegvervoer op Jeurlinksweg in Holten",
    "oms": "bon-04 ongeval wegvervoer jeurlinksweg holten",
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Ongeval"
+   "type": "Ongeval wegvervoer"
   },
   {
    "id": "b4228de041b0",
@@ -1291,12 +1171,12 @@
    "ts": "2026-03-03T08:16:00Z",
    "prio": 1,
    "tx": "ongeval wegvervoer rijssenseweg holten",
-   "loc": "Ongeval op Rijssenseweg in Holten",
+   "loc": "Ongeval wegvervoer op Rijssenseweg in Holten",
    "oms": "bon-01 ongeval wegvervoer rijssenseweg holten",
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Ongeval"
+   "type": "Ongeval wegvervoer"
   },
   {
    "id": "648c8f54885e",
@@ -1387,12 +1267,12 @@
    "ts": "2026-01-16T18:13:00Z",
    "prio": 1,
    "tx": "ongeval wegvervoer a1 li 116,1 bathmen",
-   "loc": "Ongeval op A1 Li 116,1 in Bathmen",
+   "loc": "Ongeval wegvervoer op A1 Li 116,1 in Bathmen",
    "oms": "bon-05 ongeval wegvervoer a1 li 116,1 bathmen",
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Ongeval"
+   "type": "Ongeval wegvervoer"
   },
   {
    "id": "243039c11017",
@@ -1484,12 +1364,12 @@
    "ts": "2026-01-06T13:55:00Z",
    "prio": 1,
    "tx": "ongeval wegvervoer tolweg holten",
-   "loc": "Ongeval op Tolweg in Holten",
+   "loc": "Ongeval wegvervoer op Tolweg in Holten",
    "oms": "bon-01 ongeval wegvervoer tolweg holten",
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Ongeval"
+   "type": "Ongeval wegvervoer"
   },
   {
    "id": "ffce41789367",
@@ -1527,13 +1407,5 @@
    ],
    "type": "Stank/hind. lucht"
   }
- ],
- "kaart": {
-  "adres": "Eg 15, Holten",
-  "geo": [
-   52.2845,
-   6.4263
-  ],
-  "straal_km": 20
- }
+ ]
 }
