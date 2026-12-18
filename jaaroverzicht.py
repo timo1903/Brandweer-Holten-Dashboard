@@ -213,8 +213,8 @@ def maak_pdf(st, pad, stand, definitief, vorig):
                            ("LINEABOVE", (0, -1), (-1, -1), 0.8, grijs)]))
     el.append(KeepTogether([Paragraph("Alarmeringen per maand", H2), d, t]))
 
-    bron = "Bron: eigen telling" + (" tot en met %s" % nl(st["startwaarden_tot"]).strftime("%d-%m-%Y")
-                                   if st["startwaarden_tot"] else "") + \
+    bron = ("Bron: eigen telling tot en met %s" % nl(st["startwaarden_tot"]).strftime("%d-%m-%Y") if st["startwaarden_tot"]
+            else "Bron: incidentenoverzicht uit Brandweerrooster") + \
            " aangevuld met alarmeringen van Alarmeringen.nl (CC BY-NC-ND 3.0). Alleen alarmeringen waarbij een 05-52-voertuig is gealarmeerd tellen mee."
     el += [Spacer(1, 10), Paragraph(bron, KLEIN)]
     if not definitief:
