@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T22:52:11Z",
+ "updated": "2026-12-18T23:00:59Z",
  "bron_tot": "2026-12-18T22:15:00Z",
  "indeling": 4,
  "soorten": {
@@ -1584,7 +1584,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "CO-melder"
+   "type": "CO-melder",
+   "geo": [
+    52.275,
+    6.4626
+   ]
   },
   {
    "id": "b0ea62ba40d0",
@@ -1596,7 +1600,11 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Brand bijeenkomst"
+   "type": "Brand bijeenkomst",
+   "geo": [
+    52.3175,
+    6.5116
+   ]
   },
   {
    "id": "6be02e11ce63",
@@ -1608,7 +1616,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Containerbrand"
+   "type": "Containerbrand",
+   "geo": [
+    52.2436,
+    6.3301
+   ]
   },
   {
    "id": "0b2a60a456b7",
@@ -1620,7 +1632,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Stank/hind. lucht"
+   "type": "Stank/hind. lucht",
+   "geo": [
+    52.2844,
+    6.4317
+   ]
   },
   {
    "id": "802404b23e10",
@@ -1632,7 +1648,11 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Brand agrarisch"
+   "type": "Brand agrarisch",
+   "geo": [
+    52.2063,
+    6.4695
+   ]
   },
   {
    "id": "db7b5d0aecdf",
@@ -1644,7 +1664,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Woningbrand"
+   "type": "Woningbrand",
+   "geo": [
+    52.2791,
+    6.4175
+   ]
   },
   {
    "id": "8baf3a0975d4",
@@ -1656,7 +1680,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Ongeval wegvervoer"
+   "type": "Ongeval wegvervoer",
+   "geo": [
+    52.2436,
+    6.3301
+   ]
   },
   {
    "id": "243039c11017",
@@ -1668,7 +1696,11 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Industriebrand"
+   "type": "Industriebrand",
+   "geo": [
+    52.3693,
+    6.4655
+   ]
   },
   {
    "id": "e9e5e5246c83",
@@ -1680,7 +1712,11 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Voertuigbrand"
+   "type": "Voertuigbrand",
+   "geo": [
+    52.3491,
+    6.3002
+   ]
   },
   {
    "id": "dff0e3b29d24",
@@ -1692,7 +1728,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Schoorsteenbrand"
+   "type": "Schoorsteenbrand",
+   "geo": [
+    52.2791,
+    6.4175
+   ]
   },
   {
    "id": "42a4c95dfc34",
@@ -1705,7 +1745,11 @@
     "05-5231",
     "05-5261"
    ],
-   "type": "Industriebrand"
+   "type": "Industriebrand",
+   "geo": [
+    52.2754,
+    6.3977
+   ]
   },
   {
    "id": "507d6a1406ed",
@@ -1717,7 +1761,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Ongeval gev. stof"
+   "type": "Ongeval gev. stof",
+   "geo": [
+    52.2831,
+    6.4261
+   ]
   },
   {
    "id": "0a769e6e7690",
@@ -1729,7 +1777,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Liftopsluiting"
+   "type": "Liftopsluiting",
+   "geo": [
+    52.2823,
+    6.4192
+   ]
   },
   {
    "id": "0572e33442d1",
@@ -1741,7 +1793,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Dienstverlening"
+   "type": "Dienstverlening",
+   "geo": [
+    52.2815,
+    6.4136
+   ]
   },
   {
    "id": "96c6907e9e83",
@@ -1753,7 +1809,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Ongeval wegvervoer"
+   "type": "Ongeval wegvervoer",
+   "geo": [
+    52.2491,
+    6.4036
+   ]
   },
   {
    "id": "ffce41789367",
@@ -1765,7 +1825,11 @@
    "voertuigen": [
     "05-5261"
    ],
-   "type": "Industriebrand"
+   "type": "Industriebrand",
+   "geo": [
+    52.3693,
+    6.4655
+   ]
   },
   {
    "id": "7e5db6c831a4",
@@ -1777,7 +1841,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Woningbrand"
+   "type": "Woningbrand",
+   "geo": [
+    52.2815,
+    6.4185
+   ]
   },
   {
    "id": "91074f6fc112",
@@ -1789,7 +1857,11 @@
    "voertuigen": [
     "05-5231"
    ],
-   "type": "Stank/hind. lucht"
+   "type": "Stank/hind. lucht",
+   "geo": [
+    52.2823,
+    6.4252
+   ]
   }
  ],
  "kaart": {
