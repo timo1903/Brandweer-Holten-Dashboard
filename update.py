@@ -49,7 +49,7 @@ RULES = [   # de eerste regel die past wint, dus de specifieke soorten staan bov
     ("Stank/hind. lucht", r"stank|hind\.? lucht|gaslucht"),
     ("Liftopsluiting", r"liftopsluiting|opsluiting lift"),
     ("Buitensluiting", r"buitensluiting"),
-    ("Ongeval", r"ongeval|aanrijding|\bhv\b"),
+    ("Ongeval wegvervoer", r"ongeval|aanrijding|\bhv\b"),
     ("Leefmilieu", r"\bgas\b|olie|milieu|chemisch|gevaarlijke stof"),
     ("Alarm", r"\balarm\b"),
     ("Brand", r"\bbr\b|brand|rookontwikkeling"),
@@ -57,7 +57,7 @@ RULES = [   # de eerste regel die past wint, dus de specifieke soorten staan bov
 # De soorten die je zelf hebt opgegeven en de groep waar ze bij horen.
 GROEP_VAN_TYPE = {
     "Brand": "Brand", "Brandgerucht": "Brand", "Ongeval": "Ongeval",
-    "Dienstverlening": "Dienstverlening", "Stormschade": "Dienstverlening", "Ass. Ambulance": "Dienstverlening",
+    "Ongeval wegvervoer": "Ongeval", "Ongeval spoor": "Ongeval", "Dienstverlening": "Dienstverlening", "Stormschade": "Dienstverlening", "Ass. Ambulance": "Dienstverlening",
     "Dier in problemen": "Dienstverlening", "Liftopsluiting": "Dienstverlening", "Buitensluiting": "Dienstverlening",
     "Leefmilieu": "Leefmilieu", "Stank/hind. lucht": "Leefmilieu", "Ongeval gev. stof": "Leefmilieu",
     "Alarm": "Alarm", "OMS brandmelding": "Alarm", "Rookmelder": "Alarm", "Luid/optisch alarm": "Alarm",
