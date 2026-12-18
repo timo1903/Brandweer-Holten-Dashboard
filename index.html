@@ -50,9 +50,6 @@ svg text{fill:var(--mut);font-size:11px;font-family:inherit}
 .leg{flex:1;min-width:140px;font-size:13px}
 .leg div{display:flex;align-items:center;gap:8px;padding:3px 0}
 .leg i{width:10px;height:10px;border-radius:3px;flex:none}.leg b{margin-left:auto}
-.hm{display:grid;grid-template-columns:34px repeat(6,1fr);gap:4px;font-size:11px;color:var(--mut)}
-.hm .c{aspect-ratio:1.5;border-radius:6px;background:var(--red);transition:opacity .6s}
-.hm .h{text-align:center}
 ul.rec{list-style:none;margin:0;padding:0}
 .rec li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);animation:up .5s both}
 .rec li:last-child{border:0}
@@ -82,6 +79,19 @@ textarea{width:100%;font:inherit;font-size:13px;padding:8px;border-radius:9px;bo
 .rec li{border-radius:10px;padding-left:6px;padding-right:6px}.rec li:hover{background:rgba(212,38,28,.06)}
 .card{border-radius:18px}
 .gr{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}.gr span{font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--line)}.gr i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.ref{font-size:11px;opacity:.75;margin-top:3px}
+.gh{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;padding:9px 6px;border-radius:10px;cursor:pointer;font-size:14px;font-weight:600}
+.gh:hover{background:rgba(212,38,28,.06)}.gh:focus-visible{outline:2px solid var(--red)}
+.gh i{width:10px;height:10px;border-radius:3px;flex:none}.gh b{margin-left:auto;font-variant-numeric:tabular-nums}
+.gh .ch{font-style:normal;color:var(--mut);transition:transform .2s;width:14px;text-align:center}
+.gh[aria-expanded="true"] .ch{transform:rotate(180deg)}
+.gb{height:6px;background:var(--line);border-radius:3px;margin:0 6px 4px;overflow:hidden}.gb i{display:block;height:100%;border-radius:3px;transition:width .6s}
+.gi{margin:2px 6px 10px 22px;padding-left:10px;border-left:2px solid var(--line);animation:up .25s both}
+.gi .r{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:3px 0}
+.gi .r span{min-width:0}.gi .r b{font-variant-numeric:tabular-nums}
+.gi .r small{color:var(--mut);font-size:10px;font-weight:600;background:var(--line);padding:1px 6px;border-radius:5px;margin-left:6px;white-space:nowrap}
+.gi .gm{color:var(--mut);font-size:12px;padding:2px 0}
+.hint{font-size:11px;color:var(--mut);margin-top:10px}
 #adm{display:none}
 #adm.open{display:block}
 .f{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
@@ -116,10 +126,10 @@ footer{text-align:center;font-size:11px;color:var(--mut);margin-top:6px}
 </section>
 
 <div class="grid">
-  <div class="card kc tot"><div class="k">Totaal meldingen</div><div class="v" id="k1">0</div><div class="tr" id="t1"></div><div class="spark" id="s1"></div></div>
-  <div class="card kc"><div class="ring" id="r2"></div><div class="k">Auto 05-5231</div><div class="v" id="k2">0</div><div class="tr fl" id="t2"></div><div class="spark" id="s2"></div></div>
-  <div class="card kc"><div class="ring" id="r3"></div><div class="k">Auto 05-5241</div><div class="v" id="k3">0</div><div class="tr fl" id="t3"></div><div class="spark" id="s3"></div></div>
-  <div class="card kc"><div class="ring" id="r4"></div><div class="k">Auto 05-5261</div><div class="v" id="k4">0</div><div class="tr fl" id="t4"></div><div class="spark" id="s4"></div></div>
+  <div class="card kc tot"><div class="k">Totaal meldingen</div><div class="v" id="k1">0</div><div class="tr" id="t1"></div><div class="ref" id="f1"></div><div class="spark" id="s1"></div></div>
+  <div class="card kc"><div class="ring" id="r2"></div><div class="k">Auto 05-5231</div><div class="v" id="k2">0</div><div class="tr fl" id="t2"></div><div class="ref" id="f2"></div><div class="spark" id="s2"></div></div>
+  <div class="card kc"><div class="ring" id="r3"></div><div class="k">Auto 05-5241</div><div class="v" id="k3">0</div><div class="tr fl" id="t3"></div><div class="ref" id="f3"></div><div class="spark" id="s3"></div></div>
+  <div class="card kc"><div class="ring" id="r4"></div><div class="k">Auto 05-5261</div><div class="v" id="k4">0</div><div class="tr fl" id="t4"></div><div class="ref" id="f4"></div><div class="spark" id="s4"></div></div>
 </div>
 
 <div class="row">
@@ -129,7 +139,6 @@ footer{text-align:center;font-size:11px;color:var(--mut);margin-top:6px}
 <div class="row">
   <div class="card"><h2>Per voertuig <span>dit jaar</span></h2><div id="veh"></div></div>
   <div class="card"><h2>Soort uitruk <span id="tt"></span></h2><div id="typ"></div></div>
-  <div class="card"><h2>Drukste momenten <span>weekdag × tijdvak</span></h2><div class="hm" id="hm"></div></div>
 </div>
 <div class="row">
   <div class="card wide"><h2>Alarmeringen <span>nieuwste eerst</span></h2><ul class="rec" id="recent" style="max-height:460px;overflow:auto"></ul></div>
@@ -155,6 +164,7 @@ footer{text-align:center;font-size:11px;color:var(--mut);margin-top:6px}
   <textarea id="imp" rows="5" placeholder="Plak hier meldingen, één per regel, bijvoorbeeld:&#10;P 1 BON-04 BR wegvervoer (Auto) Oude Stationsweg Holten 055261"></textarea>
   <div class="bar"><label class="ck">Datum/tijd voor regels zonder datum <input type="datetime-local" id="imd" style="font:inherit;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--tx)"></label><button class="b2 b3" id="impb">Importeren</button></div>
 </div>
+<div id="pdfl" style="text-align:center;font-size:12px;margin:8px 0"></div>
 <div id="wn" style="text-align:center;font-size:12px;font-weight:600;color:var(--red);margin:8px 0"></div>
 <footer id="ft2">Alleen alarmeringen met een 05-52-voertuig · Bron: <a href="https://alarmeringen.nl" target="_blank" rel="noopener" style="color:inherit">Alarmeringen.nl</a> (CC BY-NC-ND 3.0)</footer>
 </div>
@@ -173,12 +183,14 @@ var TYPEDEF=[["Brand","Brand","#d4261c"],["Brandgerucht","Brand","#f4837a"],
 ["Leefmilieu","Leefmilieu","#2f9e8f"],["Stank/hind. lucht","Leefmilieu","#6fd0c3"],["Ongeval gev. stof","Leefmilieu","#1b6b61"],
 ["Alarm","Alarm","#8a5cf6"],["OMS brandmelding","Alarm","#5b34c4"],["Rookmelder","Alarm","#b79bfa"],["Luid/optisch alarm","Alarm","#a183f2"],["Autom. gev. stof","Alarm","#3f2390"]];
 var GROUPS=["Brand","Ongeval","Dienstverlening","Leefmilieu","Alarm"];
-var TYPES=TYPEDEF.map(function(x){return x[0]}),GRP={},TCOL=TYPEDEF.map(function(x){GRP[x[0]]=x[1];return x[2]});
-var LEG={"Binnenbrand":"Brand","Buitenbrand":"Brand","Voertuigbrand":"Brand","Storm/water":"Stormschade","Assistentie":"Dienstverlening","Gaslucht/stank":"Stank/hind. lucht","Brandmelding (OMS)":"OMS brandmelding","Overig":"Dienstverlening"};
-function nt(t){t=LEG[t]||t;return TYPES.indexOf(t)<0?"Dienstverlening":t}
-function tcol(t){var k=TYPES.indexOf(t);return k<0?"#9ca3af":TCOL[k]}
+var GRP0={};TYPEDEF.forEach(function(x){GRP0[x[0]]=x[1]});   // de soorten die jij zelf hebt opgegeven
+var GCOL={"Brand":"#d4261c","Ongeval":"#3b82f6","Dienstverlening":"#f08a24","Leefmilieu":"#2f9e8f","Alarm":"#8a5cf6"};
+var LEG={"Storm/water":"Stormschade","Gaslucht/stank":"Stank/hind. lucht","Brandmelding (OMS)":"OMS brandmelding","Overig":"Dienstverlening"};
+var soorten={},jaren={},openG={};     // soorten: door het script geleerde indeling (soort -> groep)
+function nt(t){return t||"Dienstverlening"}
+function groepVan(l){return soorten[l]||GRP0[l]||"Dienstverlening"}
+function tcol(t){return GCOL[groepVan(t)]||"#9ca3af"}
 var MON=["jan","feb","mrt","apr","mei","jun","jul","aug","sep","okt","nov","dec"];
-var DAY=["ma","di","wo","do","vr","za","zo"];
 var $=function(i){return document.getElementById(i)};
 var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
 var state;try{state=JSON.parse($("state").textContent)}catch(e){state={demo:false,incidents:[]}}
@@ -232,10 +244,18 @@ function spark(id,arr,col,w){
 function ring(id,sh,col){var C=2*Math.PI*18;
   $(id).innerHTML='<svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="18" fill="none" stroke="var(--line)" stroke-width="5"/><circle cx="23" cy="23" r="18" fill="none" stroke="'+col+'" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+(sh*C)+' '+C+'" transform="rotate(-90 23 23)"/><text x="23" y="26" text-anchor="middle" style="font-size:10px;font-weight:700;fill:var(--tx)">'+Math.round(sh*100)+'%</text></svg>';
 }
-function render(){
-  var A=all(),now=new Date(),y=now.getFullYear(),mo=now.getMonth();
-  var Y=A.filter(function(i){return new Date(i.ts).getFullYear()===y});
+// Jaar en maand worden in Nederlandse tijd bepaald, ook als iemand de widget vanuit een andere tijdzone bekijkt.
+var NLC={},NLF=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Amsterdam",year:"numeric",month:"numeric"});
+function nlp(ts){var k=+new Date(ts),c=NLC[k];if(c)return c;var o={};NLF.formatToParts(new Date(k)).forEach(function(p){if(p.type==="year"||p.type==="month")o[p.type]=+p.value});return NLC[k]=o}
+function yOf(ts){return nlp(ts).year}
+function mOf(ts){return nlp(ts).month-1}
+function lab(t){t=LEG[t]||t;return t||"Dienstverlening"}
+var sumO=function(o){return Object.keys(o||{}).reduce(function(a,k){return a+(+o[k]||0)},0)};
+
+// Alle cijfers van één jaar. Startwaarden gelden alleen voor het jaar waar ze bij horen.
+function statsFor(A,y){
   var off=(feedOff&&+feedOff.jaar===y)?feedOff:{};
+  var Y=A.filter(function(i){return yOf(i.ts)===y});
   // Startwaarden gelden tot het moment "tot": alleen alarmeringen daarna worden erbij geteld.
   var cut=off.tot?new Date(off.tot):null;
   var Yc=cut?Y.filter(function(i){return new Date(i.ts)>cut}):Y;
@@ -243,35 +263,63 @@ function render(){
   var last={},grp=0;
   Yc.slice().sort(function(p,q){return new Date(p.ts)-new Date(q.ts)}).forEach(function(i){
     var k=i.tx||i.id,t=new Date(i.ts).getTime();if(last[k]==null||t-last[k]>3*36e5)grp++;last[k]=t});
-  var perM=Array(12).fill(0);Yc.forEach(function(i){perM[new Date(i.ts).getMonth()]++});
+  var perM=Array(12).fill(0);Yc.forEach(function(i){perM[mOf(i.ts)]++});
   var vc=VEH.map(function(v){return Yc.filter(function(i){return i.voertuigen.indexOf(v)>-1}).length+(+off[v]||0)});
   var YT=grp+(+off.totaal||0);
-  var tc={};TYPES.forEach(function(t){tc[t]=0});
-  var ot=off.types||{};Object.keys(ot).forEach(function(k){tc[nt(k)]+=(+ot[k]||0)});
-  Yc.forEach(function(i){tc[nt(i.type)]+=1});
-  var sT=TYPES.reduce(function(a,t){return a+tc[t]},0);
-  var warn=[],sumO=function(o){return Object.keys(o||{}).reduce(function(a,k){return a+(+o[k]||0)},0)};
-  var pm=off.perMaand||{};
+  var tc={},ot=off.types||{};
+  Object.keys(ot).forEach(function(k){var t=lab(k);tc[t]=(tc[t]||0)+(+ot[k]||0)});
+  Yc.forEach(function(i){var t=lab(i.type);tc[t]=(tc[t]||0)+1});
+  var sT=sumO(tc),warn=[],pm=off.perMaand||{};
   if(off.totaal!=null){
     if(Object.keys(ot).length&&sumO(ot)<+off.totaal)warn.push("Startwaarden: de soorten ("+sumO(ot)+") zijn minder dan het aantal meldingen ("+off.totaal+").");
     if(pm.totaal&&Object.keys(ot).length&&sumO(pm.totaal)!==sumO(ot))warn.push("Startwaarden: de maanden tellen samen "+sumO(pm.totaal)+" maar de soorten "+sumO(ot)+".");
     VEH.forEach(function(v){if((+off[v]||0)>+off.totaal)warn.push("Startwaarden: "+v+" ("+off[v]+") is hoger dan het aantal meldingen ("+off.totaal+").")});
   }
-  if(YT>sT)tc["Niet gespecificeerd"]=YT-sT;
-  var vp=VEH.map(function(v){var q=[];for(var a=0;a<12;a++)q.push(Yc.filter(function(i){return new Date(i.ts).getMonth()===a&&i.voertuigen.indexOf(v)>-1}).length);return q});
+  var vp=VEH.map(function(v){var q=Array(12).fill(0);Yc.forEach(function(i){if(i.voertuigen.indexOf(v)>-1)q[mOf(i.ts)]++});return q});
   var addM=function(arr,src){if(src&&src.length)for(var a=0;a<12;a++)arr[a]+=(+src[a]||0)};
   addM(perM,pm.totaal);VEH.forEach(function(v,k){addM(vp[k],pm[v])});
+  return{off:off,grp:grp,perM:perM,vc:vc,YT:YT,tc:tc,sT:sT,warn:warn,vp:vp};
+}
+
+// Soort uitruk: groepen die je kunt openklappen om de soorten erin te zien.
+var TYD=null,lastY=0;
+function drawTypes(){
+  if(!TYD)return;
+  var gd=TYD.gd,names=GROUPS.filter(function(g){return gd[g].n>0}).sort(function(a,b){return gd[b].n-gd[a].n});
+  var mx=Math.max.apply(null,names.map(function(g){return gd[g].n}).concat([1]));
+  var h=names.map(function(g){
+    var o=!!openG[g],col=GCOL[g];
+    var r='<button type="button" class="gh" data-g="'+esc(g)+'" aria-expanded="'+o+'"><i style="background:'+col+'"></i><span>'+esc(g)+'</span><b>'+gd[g].n+'</b><em class="ch">▾</em></button><div class="gb"><i style="width:'+Math.round(gd[g].n/mx*100)+'%;background:'+col+'"></i></div>';
+    if(o){
+      var it=gd[g].it.slice().sort(function(a,b){var ga=a[0]===g,gb=b[0]===g;if(ga!==gb)return ga?1:-1;return b[1]-a[1]});
+      r+='<div class="gi">'+it.map(function(x){var gen=x[0]===g,auto=GRP0[x[0]]==null;
+        return'<div class="r"><span>'+(gen?'<span class="gm">Niet nader gespecificeerd</span>':esc(x[0])+(auto?'<small>automatisch</small>':''))+'</span><b>'+x[1]+'</b></div>'}).join("")+'</div>';
+    }
+    return r}).join("");
+  if(TYD.unspec)h+='<div class="hint">Niet gespecificeerd: '+TYD.unspec+'</div>';
+  $("typ").innerHTML=(h||'<div class="empty">Nog geen gegevens.</div>')+'<div class="hint">Klik op een categorie om te zien welke soorten daarin vallen. Nieuwe soorten worden automatisch ingedeeld.</div>';
+}
+$("typ").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-g]");if(!b)return;var g=b.getAttribute("data-g");openG[g]=!openG[g];drawTypes()});
+
+function render(){
+  var A=all(),now=new Date(),y=yOf(now),mo=mOf(now);lastY=y;
+  var S=statsFor(A,y),off=S.off,grp=S.grp,perM=S.perM,vc=S.vc,YT=S.YT,tc=S.tc,sT=S.sT,vp=S.vp,warn=S.warn.slice();
   var vm=VEH.map(function(v,k){return vp[k][mo]});
-  var prevY=A.filter(function(i){return new Date(i.ts).getFullYear()===y-1}).length;
-  setV("k1",YT);$("t1").textContent=sT>YT?(sT+" alarmeringen, voertuigen na elkaar tellen apart"):(off.totaal?("startwaarde "+off.totaal+" + "+grp+" geteld"):(perM[mo]+" deze maand"+(prevY?" · vorig jaar: "+prevY:"")));
+  // referentie: het jaar daarvoor (vastgelegd in jaren.json, anders berekend uit de gegevens)
+  var prev=jaren&&jaren[y-1]?jaren[y-1]:null;
+  if(!prev){var P=statsFor(A,y-1);if(P.YT>0){prev={meldingen:P.YT,alarmeringen:P.sT};VEH.forEach(function(v,k){prev[v]=P.vc[k]})}}
+  setV("k1",YT);$("t1").textContent=sT>YT?(sT+" alarmeringen, voertuigen na elkaar tellen apart"):(off.totaal?("startwaarde "+off.totaal+" + "+grp+" geteld"):(perM[mo]+" deze maand"));
+  $("f1").textContent=prev&&prev.meldingen!=null?(y-1)+": "+prev.meldingen+" meldingen":"";
   VEH.forEach(function(v,i){setV("k"+(i+2),vc[i]);$("t"+(i+2)).textContent=vm[i]+" deze maand";
+    $("f"+(i+2)).textContent=prev&&prev[v]!=null?(y-1)+": "+prev[v]:"";
     spark("s"+(i+2),vp[i].slice(0,mo+1),"var("+COL[i]+")");ring("r"+(i+2),YT?vc[i]/YT:0,"var("+COL[i]+")")});
   spark("s1",perM.slice(0,mo+1),"#fff");
   var t0=new Date();t0.setHours(0,0,0,0);var cn=function(ms){return A.filter(function(i){return new Date(i.ts)>=ms}).length};
   $("gl").innerHTML=[["Vandaag",cn(t0)],["7 dagen",cn(Date.now()-6048e5)],["30 dagen",cn(Date.now()-2592e6)]].map(function(x){return"<div><b>"+x[1]+"</b><span>"+x[0]+"</span></div>"}).join("");
   $("yr").textContent=y;
-  if(feedOff&&feedOff.totaal!=null&&+feedOff.jaar!==y)warn.push("De startwaarden tellen niet mee, want \"jaar\" in data.json is niet "+y+".");
+  if(feedOff&&feedOff.totaal!=null&&+feedOff.jaar!==y&&+feedOff.jaar!==y-1)warn.push("De startwaarden tellen niet mee, want \"jaar\" in data.json is niet "+y+".");
   $("wn").textContent=warn.length?"Let op: "+warn.join(" ")+" Controleer data.json.":"";
+  $("pdfl").innerHTML=jaren&&jaren[y-1]?'<a href="jaaroverzicht/Jaaroverzicht-'+(y-1)+'.pdf" target="_blank" rel="noopener" style="color:inherit">Jaaroverzicht '+(y-1)+' (PDF)</a>':"";
 
   // gebiedsgrafiek
   var W=640,H=190,pl=26,pb=22,mx=Math.max.apply(null,perM.concat([4])),n=Math.ceil(mx/4)*4;
@@ -289,19 +337,11 @@ function render(){
   var mxv=Math.max.apply(null,vc.concat([1]));
   $("veh").innerHTML=VEH.map(function(v,i){return'<div class="hb"><div class="hl"><span>Auto '+v+'</span><b>'+vc[i]+'</b></div><div class="ht"><i style="width:'+Math.round(vc[i]/mxv*100)+'%;background:var('+COL[i]+')"></i></div><small>'+(YT?Math.round(vc[i]/YT*100):0)+'% van alle meldingen</small></div>'}).join("");
   // soort uitruk
-  var tl=TYPES.concat(["Niet gespecificeerd"]).filter(function(t){return tc[t]>0}).sort(function(a,b){return tc[b]-tc[a]}),tm2=Math.max.apply(null,tl.map(function(t){return tc[t]}).concat([1]));
+  var gd={};GROUPS.forEach(function(g){gd[g]={n:0,it:[]}});
+  Object.keys(tc).forEach(function(t){var g=groepVan(t);if(!gd[g])g="Dienstverlening";gd[g].n+=tc[t];gd[g].it.push([t,tc[t]])});
+  TYD={gd:gd,unspec:YT>sT?YT-sT:0};
   $("tt").textContent=sT+" alarmeringen";
-  var gc={};GROUPS.forEach(function(g){gc[g]=0});TYPES.forEach(function(t){gc[GRP[t]]+=tc[t]});
-  var gh='<div class="gr">'+GROUPS.map(function(g){return'<span><i style="background:'+tcol(g)+'"></i>'+g+' '+gc[g]+'</span>'}).join("")+'</div>';
-  $("typ").innerHTML=gh+(tl.length?tl.map(function(t){return'<div class="hb"><div class="hl"><span>'+t+'</span><b>'+tc[t]+'</b></div><div class="ht"><i style="width:'+Math.round(tc[t]/tm2*100)+'%;background:'+tcol(t)+'"></i></div></div>'}).join("")+(tc["Niet gespecificeerd"]?'<small style="color:var(--mut)">Vul bij de startwaarden ook de soorten in om dit te verdelen.</small>':""):'<div class="empty">Nog geen gegevens.</div>');
-  // heatmap
-  var hm=[];for(var a=0;a<7;a++)hm.push(Array(6).fill(0));
-  Y.forEach(function(i){var d=new Date(i.ts);hm[(d.getDay()+6)%7][Math.floor(d.getHours()/4)]++});
-  var hx=Math.max.apply(null,[].concat.apply([],hm).concat([1]));
-  var h='<span></span>'+["0-4","4-8","8-12","12-16","16-20","20-24"].map(function(x){return'<span class="h">'+x+'</span>'}).join("");
-  hm.forEach(function(r,d){h+='<span style="align-self:center">'+DAY[d]+'</span>'+r.map(function(c){return'<div class="c" style="opacity:'+(c?(.15+.85*c/hx).toFixed(2):.06)+'" title="'+c+' alarmen"></div>'}).join("")});
-  $("hm").innerHTML=h;
-
+  drawTypes();
   // recent
   var chips=function(i){return'<span class="chip" style="background:'+tcol(nt(i.type))+'">'+esc(nt(i.type))+'</span>'+i.voertuigen.map(function(v){return'<span class="chip" style="background:var('+(VEH.indexOf(v)<0?"--c4":COL[VEH.indexOf(v)])+')">'+esc(v)+'</span>'}).join("")};
   $("recent").innerHTML=A.length?A.slice(0,60).map(function(i,n){
@@ -313,7 +353,7 @@ function render(){
   renderAdm(A);
 }
 function tick(){var A=all();$("since").textContent=A.length?ago(A[0].ts):"–";}
-setInterval(tick,1000);setInterval(function(){$("upd").textContent="Live · "+new Date().toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"})},1000);
+setInterval(tick,1000);setInterval(function(){if(lastY&&yOf(Date.now())!==lastY)render()},15000);   // om middernacht op 1 januari begint alles opnieuwsetInterval(function(){$("upd").textContent="Live · "+new Date().toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"})},1000);
 
 // ----- Beheer -----
 function msg(t){$("msg").textContent=t}
@@ -369,7 +409,10 @@ $("impb").onclick=function(){
 $("admBtn").onclick=function(){$("adm").classList.toggle("open");if($("adm").classList.contains("open"))$("adm").scrollIntoView({behavior:"smooth"})};
 (async function(){try{var u=await claude.use("user");if(u&&await u.canEdit()){canEdit=true;$("admBtn").style.display=""}}catch(e){}})();
 
-function load(){if(!DATA_URL)return;fetch(DATA_URL+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){feed=d.incidents||[];feedOff=d.startwaarden||{};render()}).catch(function(){})}
+function load(){if(!DATA_URL)return;
+  fetch(DATA_URL+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){feed=d.incidents||[];feedOff=d.startwaarden||{};soorten=d.soorten||{};render()}).catch(function(){});
+  fetch(DATA_URL.replace(/[^\/]*$/,"")+"jaren.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():{}}).then(function(j){j=j||{};if(JSON.stringify(j)!==JSON.stringify(jaren)){jaren=j;render()}}).catch(function(){});
+}
 render();if(DATA_URL){load();setInterval(load,REFRESH_MS)}
 </script>
 <!-- ===== AUTO-SCROLL: plak dit blok vlak voor </body> ===== -->
