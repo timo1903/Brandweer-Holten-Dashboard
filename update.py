@@ -8,7 +8,7 @@ Elke alarmering krijgt een soort en een groep; nieuwe soorten leert het script z
   de voertuigen worden bij elkaar opgeteld.
 - Bestaande gegevens in data.json blijven bewaard, zodat de historie groeit.
 """
-import json, os, re, sys, urllib.request, urllib.error
+import json, os, re, sys, urllib.request, urllib.error, urllib.parse
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
@@ -239,6 +239,91 @@ def merge(inc, new):
     return changed
 
 
+# ----- Locaties op de kaart -----
+GEO_URL = "https://api.pdok.nl/bzk/locatieserver/search/v3_1/free"   # gratis zoekdienst van het Kadaster (PDOK), geen sleutel nodig
+GEO_MAX = 25            # per run maximaal zoveel opzoekingen
+GEO_POGINGEN = 3        # na zoveel keer niets vinden geven we het voor die alarmering op
+
+
+def straat_van(loc):
+    """'Woningbrand op Reebokkenweg in Holten' -> ('Reebokkenweg', 'Holten'). Alleen de straat, nooit een huisnummer."""
+    t = (loc or "").strip()
+    if " op " not in t:
+        return None
+    t = t.rsplit(" op ", 1)[1]
+    plaats = "Holten"
+    if " in " in t:
+        t, plaats = t.rsplit(" in ", 1)
+    t, plaats = t.strip(), plaats.strip() or "Holten"
+    if not (2 <= len(t) <= 40) or re.search(r"\d{3,}|bon-", t, re.I):
+        return None
+    return t, plaats
+
+
+def pdok(params):
+    q = urllib.parse.urlencode(params, doseq=True)
+    req = urllib.request.Request(GEO_URL + "?" + q, headers={"User-Agent": "brandweer-holten-dashboard"})
+    with urllib.request.urlopen(req, timeout=10) as r:
+        return json.loads(r.read().decode("utf-8")).get("response", {}).get("docs", [])
+
+
+def punt(doc):
+    m = re.match(r"POINT\(([-\d.]+) ([-\d.]+)\)", doc.get("centroide_ll", ""))
+    return [round(float(m.group(2)), 4), round(float(m.group(1)), 4)] if m else None   # [breedtegraad, lengtegraad]
+
+
+def geocodeer(straat, plaats):
+    """Geeft [lat, lon] van het midden van de straat, of None als er niets gevonden is. Netwerkfouten geven een uitzondering."""
+    mock = os.environ.get("GEO_MOCK")
+    if mock:                                   # alleen voor tests
+        return json.load(open(mock)).get(straat) or None
+    pogingen = [{"q": straat, "rows": 1, "fq": ["type:weg", "woonplaatsnaam:" + plaats]}]
+    if re.match(r"^[AN]\d+", straat, re.I):    # snelwegen en provinciale wegen horen niet bij één woonplaats
+        pogingen.append({"q": straat, "rows": 1, "fq": ["type:weg"]})
+    pogingen.append({"q": straat + " " + plaats, "rows": 1, "fq": ["type:weg"]})
+    for p in pogingen:
+        docs = pdok(p)
+        if docs and punt(docs[0]):
+            return punt(docs[0])
+    return None
+
+
+def locaties(incidents):
+    """Zoekt bij elke alarmering de plek (midden van de straat) op en bewaart die in 'geo'. Geeft True als er iets veranderde."""
+    cache = {}
+    for e in incidents:
+        sp = straat_van(e.get("loc"))
+        if sp and isinstance(e.get("geo"), list):
+            cache[sp] = e["geo"]
+    gedaan, veranderd = 0, False
+    for e in sorted(incidents, key=lambda x: x["ts"], reverse=True):
+        if isinstance(e.get("geo"), list) or e.get("geo_try", 0) >= GEO_POGINGEN:
+            continue
+        sp = straat_van(e.get("loc"))
+        if not sp:
+            e["geo"], e["geo_try"], veranderd = None, GEO_POGINGEN, True
+            continue
+        if sp in cache:
+            e["geo"], veranderd = cache[sp], True
+            continue
+        if gedaan >= GEO_MAX:
+            break
+        gedaan += 1
+        try:
+            g = geocodeer(*sp)
+        except Exception as ex:
+            print("Locatie opzoeken lukt nu niet (%s: %s), volgende keer opnieuw" % (type(ex).__name__, ex))
+            break
+        if g:
+            e["geo"] = cache[sp] = g
+            print("Locatie gevonden: %s, %s -> %s" % (sp[0], sp[1], g))
+        else:
+            e["geo"], e["geo_try"] = None, e.get("geo_try", 0) + 1
+            print("Locatie niet gevonden: %s, %s" % sp)
+        veranderd = True
+    return veranderd
+
+
 def main():
     try:
         new = parse(fetch())
@@ -277,6 +362,8 @@ def main():
     for naam, groep in overrides.items():     # jouw keuzes uit indeling.txt gaan altijd voor
         if soorten.get(naam) != groep:
             soorten[naam] = groep
+    if locaties(data["incidents"]):
+        changed = True
     if herindelen:
         data["indeling"] = INDELING
     data["soorten"] = {k: soorten[k] for k in sorted(soorten)}
