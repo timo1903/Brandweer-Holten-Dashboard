@@ -374,7 +374,7 @@ function drawRecords(A,y,S,now){
   tile("Langste periode zonder alarm",best?dur(best.ms):"–",best?(best.lopend?"sinds "+fmtD(best.a)+" (loopt nog)":fmtD(best.a)+" tot "+fmtD(best.b)):"",best&&best.lopend?'<i class="lp">nu</i>':"");
   $("rec").innerHTML=tl.join("");
   $("recY").textContent=y;
-  $("recN").textContent=allT.length?"Dag- en periodegegevens gelden vanaf "+new Date(allT[0]).toLocaleDateString("nl-NL",{day:"numeric",month:"long",year:"numeric",timeZone:"Europe/Amsterdam"})+", de eerste alarmering die het dashboard zelf heeft vastgelegd. Gemiddelden en de drukste maand gebruiken het hele jaar.":"";
+  $("recN").textContent=allT.length&&S.off&&S.off.totaal!=null?"Dag- en periodegegevens gelden vanaf "+new Date(allT[0]).toLocaleDateString("nl-NL",{day:"numeric",month:"long",year:"numeric",timeZone:"Europe/Amsterdam"})+", de eerste alarmering die het dashboard zelf heeft vastgelegd. Gemiddelden en de drukste maand gebruiken het hele jaar.":"";
 }
 
 // ----- Kaart (kaartlaag: BRT Achtergrondkaart van het Kadaster via PDOK) -----
