@@ -439,8 +439,10 @@ function render(){
     $("f"+(i+2)).textContent=prev&&prev[v]!=null?(y-1)+": "+prev[v]:"";
     spark("s"+(i+2),vp[i].slice(0,mo+1),"var("+COL[i]+")");ring("r"+(i+2),YT?vc[i]/YT:0,"var("+COL[i]+")")});
   spark("s1",perM.slice(0,mo+1),"#fff");
-  var t0=new Date();t0.setHours(0,0,0,0);var cn=function(ms){return A.filter(function(i){return new Date(i.ts)>=ms}).length};
-  $("gl").innerHTML=[["Vandaag",cn(t0)],["7 dagen",cn(Date.now()-6048e5)],["30 dagen",cn(Date.now()-2592e6)]].map(function(x){return"<div><b>"+x[1]+"</b><span>"+x[0]+"</span></div>"}).join("");
+  // de balk telt meldingen: alarmeringen van dezelfde melding (bijv. twee voertuigen na elkaar) tellen als één
+  var MT=meldTs(A),vandaag=dayKey(now),maandTerug=new Date(now);maandTerug.setMonth(maandTerug.getMonth()-1);
+  var cn=function(f){return MT.filter(f).length};
+  $("gl").innerHTML=[["Vandaag",cn(function(t){return dayKey(t)===vandaag})],["7 dagen",cn(function(t){return t>=+now-6048e5})],["Laatste maand",cn(function(t){return t>=+maandTerug})]].map(function(x){return"<div><b>"+x[1]+"</b><span>"+x[0]+"</span></div>"}).join("");
   $("yr").textContent=y;
   if(feedOff&&feedOff.totaal!=null&&+feedOff.jaar!==y&&+feedOff.jaar!==y-1)warn.push("De startwaarden tellen niet mee, want \"jaar\" in data.json is niet "+y+".");
   $("wn").textContent=warn.length?"Let op: "+warn.join(" ")+" Controleer data.json.":"";
