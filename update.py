@@ -15,6 +15,14 @@ from email.utils import parsedate_to_datetime
 import hashlib
 
 FEED = "https://alarmeringen.nl/feeds/city/holten.rss"
+# Uitrukken buiten Holten (Rijssen, Markelo, Bathmen, ...) staan niet in de feed van Holten maar in die van de regio.
+# Deze regiofeeds worden er extra bij gehaald. Lukt er een niet, dan gaat het script gewoon door met de rest.
+# Er tellen alleen alarmeringen mee waarbij een 05-52-voertuig is gealarmeerd. Feeds kun je zelf toevoegen of weghalen.
+EXTRA_FEEDS = [
+    "https://alarmeringen.nl/feeds/region/twente.rss",
+    "https://alarmeringen.nl/feeds/region/ijsselland.rss",
+    "https://alarmeringen.nl/feeds/region/noord-en-oost-gelderland.rss",
+]
 OUT = "data.json"
 VEH = re.compile(r"\b05-?(52\d\d)\b")      # 05-52.. in de vorm 055231 of 05-5231
 FMT = "%Y-%m-%dT%H:%M:%SZ"
@@ -177,17 +185,18 @@ def fail(titel, bericht):
     print("FOUT:", bericht, file=sys.stderr)
 
 
-def fetch():
+def fetch(url=None):
+    url = url or FEED
     path = os.environ.get("FEED_FILE")
     if path:                                  # voor testen met een lokaal bestand
         return open(path, "rb").read()
-    req = urllib.request.Request(FEED, headers={
+    req = urllib.request.Request(url, headers={
         "User-Agent": "Mozilla/5.0 (compatible; BrandweerHoltenDashboard/1.0; niet-commercieel)",
         "Accept": "application/rss+xml, application/xml, text/xml, */*"})
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             body = r.read()
-            print("Feed opgehaald: HTTP", r.status, "-", len(body), "bytes")
+            print("Feed opgehaald (%s): HTTP %s - %d bytes" % (url.rsplit("/", 1)[-1], r.status, len(body)))
             return body
     except urllib.error.HTTPError as e:
         raise RuntimeError("De server van Alarmeringen.nl antwoordde met HTTP %s %s" % (e.code, e.reason))
@@ -358,6 +367,15 @@ def main():
     except Exception as e:
         fail("Feed ophalen mislukt", "%s - %s" % (type(e).__name__, e))
         return 1
+    if not os.environ.get("FEED_FILE"):
+        for url in EXTRA_FEEDS:              # extra feeds: een mislukte feed is geen reden om te stoppen
+            naam = url.rsplit("/", 1)[-1]
+            try:
+                extra = parse(fetch(url))
+                print("  %s: %d alarmeringen met een 05-52-voertuig" % (naam, len(extra)))
+                new += extra
+            except Exception as e:
+                print("Feed %s overgeslagen (%s: %s)" % (naam, type(e).__name__, e))
     data = {"updated": None, "incidents": []}
     if os.path.exists(OUT):
         raw = open(OUT, encoding="utf-8-sig").read()
