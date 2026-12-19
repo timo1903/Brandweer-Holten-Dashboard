@@ -134,16 +134,14 @@ body.kerst .xtag::before{margin-left:0}
 .rt span{display:block;font-size:12px;color:var(--mut);line-height:1.35}
 .rt .lp{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;background:var(--red);color:#fff;font-size:10px;font-weight:700;vertical-align:middle}
 .rnote{margin-top:12px;font-size:11.5px;color:var(--mut)}
-.map{position:relative;height:460px;border-radius:14px;overflow:hidden;background:#e9e5df;border:1px solid var(--line)}
-.map img{position:absolute;width:256px;height:256px;max-width:none;user-select:none;-webkit-user-drag:none}
-.map .mk{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4);display:grid;place-items:center;color:#fff;font-size:11px;font-weight:700;opacity:.92}
-.map svg.rng{position:absolute;left:0;top:0;pointer-events:none}
-.map .kz{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.55))}
-.map .kz img{position:static;width:34px;height:34px}
-.map .sc{position:absolute;left:10px;bottom:8px;font-size:11px;font-weight:600;color:#222;background:rgba(255,255,255,.85);padding:3px 8px 4px;border-radius:6px}
-.map .sc i{display:block;height:5px;margin-top:3px;border:2px solid #222;border-top:0}
-.map .at{position:absolute;right:6px;bottom:4px;font-size:10px;background:rgba(255,255,255,.8);color:#333;padding:1px 6px;border-radius:6px}
-.map .no{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:13px;text-align:center;padding:20px}
+.dpr{display:grid;grid-template-columns:130px 1fr 74px;gap:14px;align-items:center;padding:7px 0}
+.dpr .dpn b{display:block;font-size:14px}.dpr .dpn span,.dpr .dpv span{font-size:11.5px;color:var(--mut)}
+.dpr .dpb{height:14px;border-radius:99px;background:rgba(120,110,100,.1);overflow:hidden}.dpr .dpb i{display:block;height:100%;border-radius:99px;transition:width .6s}
+.dpr .dpv{text-align:right}.dpr .dpv b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.uh{margin:14px 0 6px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.uu{display:flex;align-items:flex-end;gap:3px;height:70px}.uu i{flex:1;border-radius:3px 3px 0 0;opacity:.9}
+.ul{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mut);margin-top:3px}
+@media (max-width:520px){.dpr{grid-template-columns:96px 1fr 60px;gap:10px}}
 .brand .logo{width:58px;height:58px;flex:none;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
 </style>
 </head>
@@ -179,7 +177,7 @@ body.kerst .xtag::before{margin-left:0}
   <div class="card wide"><h2>Gemiddelde en records <span id="recY"></span></h2><div class="rg" id="rec"></div><div class="rnote" id="recN"></div></div>
 </div>
 <div class="row">
-  <div class="card wide"><h2>Kaart <span id="mapT"></span></h2><div class="map" id="map"></div><div class="legl" id="mapL" style="margin-top:10px"></div><div class="rnote">De plek is het midden van de straat, geen huisnummer.</div></div>
+  <div class="card wide"><h2>Uitruktijd per dagdeel <span id="dpT"></span></h2><div id="dp"></div><div class="rnote" id="dpN"></div></div>
 </div>
 <div class="row">
   <div class="card"><h2>Per voertuig <span>dit jaar</span></h2><div id="veh"></div></div>
@@ -394,54 +392,23 @@ function drawRecords(A,y,S,now){
   $("recN").textContent=allT.length&&S.off&&S.off.totaal!=null?"Dag- en periodegegevens gelden vanaf "+new Date(allT[0]).toLocaleDateString("nl-NL",{day:"numeric",month:"long",year:"numeric",timeZone:"Europe/Amsterdam"})+", de eerste alarmering die het dashboard zelf heeft vastgelegd. Gemiddelden en de drukste maand gebruiken het hele jaar.":"";
 }
 
-// ----- Kaart (kaartlaag: BRT Achtergrondkaart van het Kadaster via PDOK) -----
-var MAPD=null,MAP_CTR=[52.2827,6.4222],MAP_R=20,MAP_ADR="Eg 15, Holten",kaartCfg=null;   // noodwaarde: midden van Holten, tot update.py het adres heeft opgezocht
-function mx_(lon,z){return(lon+180)/360*Math.pow(2,z)*256}
-function my_(lat,z){var r=lat*Math.PI/180;return(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*Math.pow(2,z)*256}
-function kmTot(a,b){var R=6371,d=Math.PI/180,x=(b[0]-a[0])*d,y=(b[1]-a[1])*d,q=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a[0]*d)*Math.cos(b[0]*d)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(q))}
-function mapMid(){return kaartCfg&&kaartCfg.geo&&kaartCfg.geo.length===2?kaartCfg.geo:MAP_CTR}
-function drawMap(){
-  var el=$("map");if(!el||!MAPD)return;
-  var P=MAPD,w=el.clientWidth||600,h=el.clientHeight||460,C=mapMid();
-  var mpp=function(zz){return 156543.03*Math.cos(C[0]*Math.PI/180)/Math.pow(2,zz)};
-  // schaal: zo dat de dichtstbijzijnde 80% van de alarmeringen in beeld past, rondom de kazerne (min. 3 km)
-  var ds=[];P.forEach(function(p){for(var k=0;k<p.n;k++)ds.push(p.d)});ds.sort(function(a,b){return a-b});
-  var rk=ds.length?Math.max(3,ds[Math.min(ds.length-1,Math.ceil(ds.length*.8)-1)]*1.2):5;
-  var z=14;for(;z>7;z--){if(rk*1000/mpp(z)<=Math.min(w,h)/2-26)break}
-  var cx=mx_(C[1],z),cy=my_(C[0],z),x0=cx-w/2,y0=cy-h/2,html="",n=Math.pow(2,z);
-  for(var ty=Math.floor(y0/256);ty<=Math.floor((y0+h)/256);ty++)for(var tx=Math.floor(x0/256);tx<=Math.floor((x0+w)/256);tx++){
-    if(ty<0||ty>=n)continue;var txx=((tx%n)+n)%n;
-    html+='<img alt="" loading="lazy" style="left:'+Math.round(tx*256-x0)+'px;top:'+Math.round(ty*256-y0)+'px" onerror="this.style.display=\'none\'" src="https://service.pdok.nl/brt/achtergrondkaart/wmts/v2_0/standaard/EPSG:3857/'+z+'/'+txx+'/'+ty+'.png">'}
-  var lg=document.querySelector(".brand .logo");
-  html+='<div class="kz" style="left:'+(w/2)+'px;top:'+(h/2)+'px" title="'+esc(MAP_ADR)+'">'+(lg?'<img alt="" src="'+lg.src+'">':'K')+'</div>';
-  var buiten=0;
-  P.slice().sort(function(p,q){return q.n-p.n}).forEach(function(p){
-    var px=mx_(p.g[1],z)-x0,py=my_(p.g[0],z)-y0;
-    if(px<0||py<0||px>w||py>h){buiten+=p.n;return}
-    var sz=Math.min(40,16+p.n*5);
-    html+='<div class="mk" style="left:'+px.toFixed(1)+'px;top:'+py.toFixed(1)+'px;width:'+sz+'px;height:'+sz+'px;background:'+p.c+'" title="'+esc(p.t)+'">'+(p.n>1?p.n:"")+'</div>'});
-  // schaalbalk met een mooie lengte (1, 2, 5, 10, 20 km ...)
-  var want=mpp(z)*110/1000,nice=[.2,.5,1,2,5,10,20,50].filter(function(v){return v<=want}).pop()||.2,bw=nice*1000/mpp(z);
-  html+='<div class="sc">'+(nice<1?nice*1000+" m":nice+" km")+'<i style="width:'+Math.round(bw)+'px"></i></div>';
-  el.innerHTML=html+'<div class="at">Kaart © Kadaster / PDOK</div>';
-  var t=$("mapT"),base=t.getAttribute("data-b")||"";t.textContent=base+(buiten?" ("+buiten+" buiten beeld)":"");
+// ----- Uitruktijd per dagdeel (Nederlandse tijd, per melding) -----
+var NLH=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Amsterdam",hour:"numeric",hour12:false,weekday:"short"});
+function nlhw(ts){var o={};NLH.formatToParts(new Date(ts)).forEach(function(p){if(p.type==="hour")o.h=+p.value%24;if(p.type==="weekday")o.wd=p.value});return o}
+var DELEN=[["Nacht","00:00 – 06:00",0,6,"#4b5fd6"],["Ochtend","06:00 – 12:00",6,12,"#f0b429"],["Middag","12:00 – 18:00",12,18,"#f08a24"],["Avond","18:00 – 24:00",18,24,"#8a5cf6"]];
+function drawDagdeel(A,y){
+  var T=meldTs(A.filter(function(i){return yOf(i.ts)===y})),n=T.length,u=Array(24).fill(0),we=0;
+  T.forEach(function(t){var o=nlhw(t);u[o.h]++;if(o.wd==="Sat"||o.wd==="Sun")we++});
+  if(!n){$("dp").innerHTML='<div class="empty">Nog geen meldingen dit jaar.</div>';$("dpT").textContent="";$("dpN").textContent="";return}
+  var tot=DELEN.map(function(d){var s=0;for(var k=d[2];k<d[3];k++)s+=u[k];return s}),mx=Math.max.apply(null,tot),top=tot.indexOf(mx);
+  var rows=DELEN.map(function(d,i){var p=Math.round(tot[i]/n*100);
+    return'<div class="dpr"><div class="dpn"><b>'+d[0]+'</b><span>'+d[1]+'</span></div><div class="dpb"><i style="width:'+Math.max(2,tot[i]/mx*100)+'%;background:'+d[4]+'"></i></div><div class="dpv"><b>'+tot[i]+'</b><span>'+p+'%</span></div></div>'}).join("");
+  var um=Math.max.apply(null,u.concat([1])),strip='<div class="uu">'+u.map(function(v,k){return'<i title="'+(k<10?"0":"")+k+':00 – '+(k<9?"0":"")+(k+1)+':00: '+v+' meldingen" style="height:'+Math.max(3,v/um*100)+'%;background:'+DELEN[Math.floor(k/6)][4]+'"></i>'}).join("")+'</div><div class="ul"><span>0</span><span>6</span><span>12</span><span>18</span><span>24 u</span></div>';
+  $("dp").innerHTML=rows+'<div class="uh">Per uur</div>'+strip;
+  $("dpT").textContent=n+" meldingen";
+  $("dpN").textContent="Drukste dagdeel: "+DELEN[top][0].toLowerCase()+" ("+tot[top]+"). Doordeweeks "+(n-we)+" ("+Math.round((n-we)/n*100)+"%), in het weekend "+we+" ("+Math.round(we/n*100)+"%).";
 }
-var _rz=0;window.addEventListener("resize",function(){clearTimeout(_rz);_rz=setTimeout(drawMap,150)});
-function prepMap(A,y){
-  var by={},tot=0,met=0,buiten=0,C=mapMid(),R=(kaartCfg&&kaartCfg.straal_km)||MAP_R;
-  A.filter(function(i){return yOf(i.ts)===y}).forEach(function(i){tot++;
-    if(!(i.geo&&i.geo.length===2))return;
-    if(kmTot(C,i.geo)>R){buiten++;return}
-    met++;
-    var k=i.geo[0]+","+i.geo[1],o=by[k]||(by[k]={g:i.geo,d:kmTot(C,i.geo),n:0,gr:{},ls:[]});o.n++;var gr=groepVan(nt(i.type));o.gr[gr]=(o.gr[gr]||0)+1;
-    if(o.ls.length<4)o.ls.push(i.loc)});
-  MAPD=Object.keys(by).map(function(k){var o=by[k],g=Object.keys(o.gr).sort(function(p,q){return o.gr[q]-o.gr[p]})[0];
-    return{g:o.g,d:o.d,n:o.n,c:GCOL[g]||"#999",t:o.n+" alarmering"+(o.n>1?"en":"")+": "+o.ls.join(", ")+(o.n>o.ls.length?" …":""),gr:g}});
-  var used={};MAPD.forEach(function(p){used[p.gr]=1});
-  $("mapL").innerHTML='<span>Kazerne '+esc(MAP_ADR)+'</span>'+Object.keys(GCOL).filter(function(g){return used[g]}).map(function(g){return'<span><i style="background:'+GCOL[g]+'"></i>'+g+'</span>'}).join("");
-  $("mapT").setAttribute("data-b",tot?met+" van "+tot+" alarmeringen"+(buiten?" ("+buiten+" buiten "+R+" km)":""):"");
-  drawMap();
-}
+
 function render(){
   var A=all(),now=new Date(),y=yOf(now),mo=mOf(now);lastY=y;
   var S=statsFor(A,y),off=S.off,grp=S.grp,perM=S.perM,vc=S.vc,YT=S.YT,tc=S.tc,sT=S.sT,vp=S.vp,warn=S.warn.slice();
@@ -503,7 +470,7 @@ function render(){
     var nw=Date.now()-new Date(i.ts)<36e5,tm=new Date(i.ts).toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Amsterdam"});
     rh+='<li class="a" style="--sc:'+tcol(nt(i.type))+';animation-delay:'+Math.min(n,12)*.04+'s"><div class="tm"><b>'+tm+'</b><span>'+agoShort(i.ts)+'</span></div><div class="m"><b>'+esc(i.loc)+(+i.prio===1?'<span class="p p1">PRIO 1</span>':'')+(nw?'<span class="p new">NIEUW</span>':'')+'</b>'+(i.oms?'<span class="d">'+esc(p2000(i.oms))+'</span>':'')+'<div class="cs">'+chips(i)+'</div></div></li>'});
   $("recent").innerHTML=rh;
-  drawRecords(A,y,S,now);prepMap(A,y);
+  drawRecords(A,y,S,now);drawDagdeel(A,y);
   var L=A[0];$("last").textContent=L?(L.voertuigen.length?L.voertuigen.join(" + ")+" · ":"")+L.loc:"Voer een alarmering in via Beheer";
   tick();
   $("demo").style.display=state.demo?"":"none";
@@ -581,7 +548,7 @@ $("admBtn").onclick=function(){$("adm").classList.toggle("open");if($("adm").cla
 (async function(){try{var u=await claude.use("user");if(u&&await u.canEdit()){canEdit=true;$("admBtn").style.display=""}}catch(e){}})();
 
 function load(){if(!DATA_URL)return;
-  fetch(DATA_URL+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){feed=d.incidents||[];feedOff=d.startwaarden||{};kaartCfg=d.kaart||null;soorten=d.soorten||{};render()}).catch(function(){});
+  fetch(DATA_URL+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){feed=d.incidents||[];feedOff=d.startwaarden||{};soorten=d.soorten||{};render()}).catch(function(){});
   fetch(DATA_URL.replace(/[^\/]*$/,"")+"jaren.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():{}}).then(function(j){j=j||{};if(JSON.stringify(j)!==JSON.stringify(jaren)){jaren=j;render()}}).catch(function(){});
 }
 render();if(DATA_URL){load();setInterval(load,REFRESH_MS)}
