@@ -62,7 +62,7 @@ ul.rec{list-style:none;margin:0;padding:0}
 .rec .m .d{display:block;margin-top:3px;color:var(--mut);font-size:12.5px;line-height:1.4}
 .rec .m .cs{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
 .p{font-size:10px;font-weight:700;padding:1px 6px;border-radius:5px;background:var(--line);color:var(--tx);margin-left:6px}
-.p1{background:#d4261c;color:#fff}
+.p1{background:#d4261c;color:#fff}.p2{background:#f08a24;color:#fff}.p3{background:#2f7fd8;color:#fff}
 .new{background:#2e9e62;color:#fff}
 .empty{color:var(--mut);padding:20px 0;text-align:center}
 .hb{margin-bottom:16px}.hb .hl{display:flex;justify-content:space-between;font-size:14px}.hb .ht{height:10px;background:var(--line);border-radius:5px;margin:6px 0 4px;overflow:hidden}.hb .ht i{display:block;height:100%;border-radius:5px;transition:width .8s}.hb small{color:var(--mut);font-size:11px}
@@ -252,6 +252,7 @@ var LEG={"Storm/water":"Stormschade","Gaslucht/stank":"Stank/hind. lucht","Brand
 var soorten={},jaren={},openG={};     // soorten: door het script geleerde indeling (soort -> groep)
 function nt(t){return t||"Dienstverlening"}
 function groepVan(l){return soorten[l]||GRP0[l]||"Dienstverlening"}
+var PCOL={1:"#d4261c",2:"#f08a24",3:"#2f7fd8"};   // kleur van de balk per prioriteit
 function tcol(t){return GCOL[groepVan(t)]||"#9ca3af"}
 var MON=["jan","feb","mrt","apr","mei","jun","jul","aug","sep","okt","nov","dec"];
 var $=function(i){return document.getElementById(i)};
@@ -488,7 +489,7 @@ function render(){
     var dk=dagTxt(i.ts);
     if(dk!==lastD){lastD=dk;var cnt=A.slice(0,60).filter(function(x){return dagTxt(x.ts)===dk}).length;rh+='<li class="dh" style="list-style:none"><span>'+esc(dk)+'</span><i>'+cnt+' alarmering'+(cnt===1?'':'en')+'</i></li>'}
     var nw=Date.now()-new Date(i.ts)<36e5,tm=new Date(i.ts).toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Amsterdam"});
-    rh+='<li class="a" style="--sc:'+tcol(nt(i.type))+';animation-delay:'+Math.min(n,12)*.04+'s"><div class="tm"><b>'+tm+'</b><span>'+agoShort(i.ts)+'</span></div><div class="m"><b>'+esc(i.loc)+(+i.prio===1?'<span class="p p1">PRIO 1</span>':'')+(nw?'<span class="p new">NIEUW</span>':'')+'</b>'+(i.oms?'<span class="d">'+esc(p2000(i.oms))+'</span>':'')+'<div class="cs">'+chips(i)+'</div></div></li>'});
+    rh+='<li class="a" style="--sc:'+PCOL[+i.prio]+';animation-delay:'+Math.min(n,12)*.04+'s"><div class="tm"><b>'+tm+'</b><span>'+agoShort(i.ts)+'</span></div><div class="m"><b>'+esc(i.loc)+'<span class="p p'+(PCOL[+i.prio]?+i.prio:2)+'">PRIO '+(PCOL[+i.prio]?+i.prio:2)+'</span>'+(nw?'<span class="p new">NIEUW</span>':'')+'</b>'+(i.oms?'<span class="d">'+esc(p2000(i.oms))+'</span>':'')+'<div class="cs">'+chips(i)+'</div></div></li>'});
   $("recent").innerHTML=rh;
   drawRecords(A,y,S,now);drawDagdeel(A,y);
   var L=A[0];$("last").textContent=L?(L.voertuigen.length?L.voertuigen.join(" + ")+" · ":"")+L.loc:"Voer een alarmering in via Beheer";
