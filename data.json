@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T16:32:09Z",
+ "updated": "2026-12-28T18:45:59Z",
  "bron_tot": "2026-12-18T22:15:00Z",
  "indeling": 4,
  "soorten": {
@@ -34,6 +34,18 @@
   "Woningbrand": "Brand"
  },
  "incidents": [
+  {
+   "ts": "2026-12-28T18:21:07Z",
+   "prio": 1,
+   "tx": "bon-03 middel br br bijgebouw oerdijk lettele",
+   "loc": "Brand in bijgebouw op Oerdijk in Lettele",
+   "oms": "bon-03 middel br br bijgebouw oerdijk lettele",
+   "voertuigen": [
+    "05-5261"
+   ],
+   "id": "a29caeee81b2",
+   "type": "Brand bijgebouw"
+  },
   {
    "ts": "2026-12-28T15:53:46Z",
    "prio": 2,
