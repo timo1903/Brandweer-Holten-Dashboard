@@ -60,11 +60,20 @@ RULES = [   # de eerste regel die past wint, dus de specifieke soorten staan bov
     ("Ongeval wegvervoer", r"ongeval|aanrijding|\bhv\b"),
     ("Leefmilieu", r"\bgas\b|olie|milieu|chemisch|gevaarlijke stof"),
     ("Alarm", r"\balarm\b"),
+    ("Brand bijgebouw", r"bijgebouw"),
+    ("Schoorsteenbrand", r"schoorsteen"),
+    ("Woningbrand", r"woningbrand|brand woning|\bbr woning"),
+    ("Voertuigbrand", r"voertuigbrand|brand voertuig|\bbr wegvervoer|\bbr voertuig"),
+    ("Natuurbrand", r"natuurbrand|brand natuur|\bbr natuur"),
+    ("Industriebrand", r"industriebrand|brand industrie|\bbr industrie"),
+    ("Containerbrand", r"containerbrand|brand container|\bbr container"),
+    ("Afvalbrand", r"afvalbrand|brand afval|\bbr afval"),
     ("Brand", r"\bbr\b|brand|rookontwikkeling"),
 ]
 # De soorten die je zelf hebt opgegeven en de groep waar ze bij horen.
 GROEP_VAN_TYPE = {
-    "Brand": "Brand", "Brandgerucht": "Brand", "Ongeval": "Ongeval",
+    "Brand": "Brand", "Brand bijgebouw": "Brand", "Schoorsteenbrand": "Brand", "Woningbrand": "Brand", "Voertuigbrand": "Brand",
+    "Natuurbrand": "Brand", "Industriebrand": "Brand", "Containerbrand": "Brand", "Afvalbrand": "Brand", "Brandgerucht": "Brand", "Ongeval": "Ongeval",
     "Ongeval wegvervoer": "Ongeval", "Ongeval spoor": "Ongeval", "Dienstverlening": "Dienstverlening", "Stormschade": "Dienstverlening", "Ass. Ambulance": "Dienstverlening",
     "Dier in problemen": "Dienstverlening", "Liftopsluiting": "Dienstverlening", "Buitensluiting": "Dienstverlening",
     "Leefmilieu": "Leefmilieu", "Stank/hind. lucht": "Leefmilieu", "Ongeval gev. stof": "Leefmilieu",
