@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T10:00:21Z",
+ "updated": "2026-12-28T16:32:09Z",
  "bron_tot": "2026-12-18T22:15:00Z",
  "indeling": 4,
  "soorten": {
@@ -34,6 +34,18 @@
   "Woningbrand": "Brand"
  },
  "incidents": [
+  {
+   "ts": "2026-12-28T15:53:46Z",
+   "prio": 2,
+   "tx": "bon-03 brandgerucht meutgeertsweg holten",
+   "loc": "Brandgerucht op Meutgeertsweg in Holten",
+   "oms": "bon-03 brandgerucht meutgeertsweg holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "id": "634c09804087",
+   "type": "Brandgerucht"
+  },
   {
    "ts": "2026-12-19T08:40:52Z",
    "prio": 1,
