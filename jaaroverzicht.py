@@ -44,11 +44,13 @@ def statistiek(data, jaar):
     jr = [i for i in data["incidents"] if nl(i["ts"]).year == jaar]
     nieuw = [i for i in jr if cut is None or utc(i["ts"]) > cut]
     # een melding = alarmeringen met dezelfde tekst binnen 3 uur
-    last, meld = {}, 0
+    last, meld, soort_m = {}, 0, {}
     for i in sorted(nieuw, key=lambda x: x["ts"]):
         k, t = i.get("tx") or i.get("id"), utc(i["ts"]).timestamp()
         if k not in last or t - last[k] > 3 * 3600:
             meld += 1
+            sk = LEG.get(i.get("type"), i.get("type")) or "Dienstverlening"
+            soort_m[sk] = soort_m.get(sk, 0) + 1   # soorten tellen per melding
         last[k] = t
     per_maand = [0] * 12
     per_auto_maand = {v: [0] * 12 for v in VEH}
@@ -68,16 +70,15 @@ def statistiek(data, jaar):
     for k, n in (off.get("types") or {}).items():
         k = LEG.get(k, k) or "Dienstverlening"
         soort[k] = soort.get(k, 0) + int(n or 0)
-    for i in nieuw:
-        k = LEG.get(i.get("type"), i.get("type")) or "Dienstverlening"
-        soort[k] = soort.get(k, 0) + 1
+    for k, n in soort_m.items():
+        soort[k] = soort.get(k, 0) + n
     groepen = {g: {"n": 0, "soorten": []} for g in GROEPEN}
     for k, n in soort.items():
         g = soorten.get(k) or GROEP_VAN_TYPE.get(k) or "Dienstverlening"
         g = g if g in groepen else "Dienstverlening"
         groepen[g]["n"] += n
         groepen[g]["soorten"].append((k, n))
-    return {"jaar": jaar, "meldingen": meld + int(off.get("totaal") or 0), "alarmeringen": sum(soort.values()),
+    return {"jaar": jaar, "meldingen": meld + int(off.get("totaal") or 0), "alarmeringen": len(nieuw) + sum(int(n or 0) for n in (off.get("types") or {}).values()),
             "auto": auto, "per_maand": per_maand, "per_auto_maand": per_auto_maand, "groepen": groepen,
             "startwaarden_tot": off.get("tot"), "met_startwaarden": bool(off)}
 
@@ -142,8 +143,8 @@ def maak_pdf(st, pad, stand, definitief, vorig):
                                ("BOTTOMPADDING", (0, 1), (-1, 1), 9)]))
     el.append(tabel)
     uitleg = ("<b>Meldingen</b> zijn unieke meldingen. <b>Alarmeringen</b> tellen ook mee als een voertuig na de eerste "
-              "alarmering apart alarm kreeg voor dezelfde melding. De aantallen per auto en per soort zijn alarmeringen "
-              "waarbij die auto of soort betrokken was.")
+              "alarmering apart alarm kreeg voor dezelfde melding. Het aantal per soort telt unieke meldingen en komt "
+              "samen uit op het totaal. Het aantal per auto telt alarmeringen: elke keer dat dat voertuig is uitgerukt.")
     el += [Spacer(1, 6), Paragraph(uitleg, KLEIN)]
     if vorig:
         el.append(Paragraph("Ter vergelijking, %d: %s meldingen en %s alarmeringen." % (
