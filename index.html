@@ -96,6 +96,20 @@ textarea{width:100%;font:inherit;font-size:13px;padding:8px;border-radius:9px;bo
 .gi .r small{color:var(--mut);font-size:10px;font-weight:600;background:var(--line);padding:1px 6px;border-radius:5px;margin-left:6px;white-space:nowrap}
 .gi .gm{color:var(--mut);font-size:12px;padding:2px 0}
 .hint{font-size:11px;color:var(--mut);margin-top:10px}
+.ybar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:16px 0 4px;font-size:13px}
+.ybar .yl{color:var(--mut);font-size:12px;font-weight:600;margin-right:2px}
+.ybar .yt{display:flex;gap:6px;flex-wrap:wrap}
+.ybar .yt button{all:unset;box-sizing:border-box;padding:6px 15px;border-radius:99px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:700;font-size:13px;font-variant-numeric:tabular-nums}
+.ybar .yt button:hover{border-color:var(--red)}
+.ybar .yt button.on{background:var(--red);border-color:var(--red);color:#fff}
+.ybar .yt button:focus-visible,.ybar select:focus-visible{outline:2px solid var(--red)}
+.ybar select{padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;font-weight:600}
+.ybar .yh{color:var(--mut);font-size:12px}
+.hb .ht,.gb,.dpr .dpb{position:relative}
+.cm{position:absolute;top:-2px;bottom:-2px;width:3px;margin-left:-1px;border-radius:2px;background:var(--tx);opacity:.75}
+.hb .ht i,.gb i,.dpr .dpb i{position:relative}
+.ct{font-style:normal;font-weight:500;color:var(--mut);font-size:.82em;margin-left:5px}
+.dpr .dpn .cmp{display:block;margin-top:1px;font-size:11px;color:var(--mut)}
 #adm{display:none}
 #adm.open{display:block}
 .f{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
@@ -154,7 +168,7 @@ body.fx-wolken .fx i{top:var(--y);left:-190px;width:var(--s);height:calc(var(--s
 .rt span{display:block;font-size:12px;color:var(--mut);line-height:1.35}
 .rt .lp{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;background:var(--red);color:#fff;font-size:10px;font-weight:700;vertical-align:middle}
 .rnote{margin-top:12px;font-size:11.5px;color:var(--mut)}
-.dpr{display:grid;grid-template-columns:130px 1fr 74px;gap:14px;align-items:center;padding:7px 0}
+.dpr{display:grid;grid-template-columns:130px 1fr 84px;gap:14px;align-items:center;padding:7px 0}
 .dpr .dpn b{display:block;font-size:14px}.dpr .dpn span,.dpr .dpv span{font-size:11.5px;color:var(--mut)}
 .dpr .dpb{height:14px;border-radius:99px;background:rgba(120,110,100,.1);overflow:hidden}.dpr .dpb i{display:block;height:100%;border-radius:99px;transition:width .6s}
 .dpr .dpv{text-align:right}.dpr .dpv b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
@@ -182,6 +196,7 @@ body.fx-wolken .fx i{top:var(--y);left:-190px;width:var(--s);height:calc(var(--s
   </div>
 </section>
 
+<div class="ybar" id="ybar"></div>
 <div class="grid">
   <div class="card kc tot"><div class="k">Totaal aantal meldingen</div><div class="v" id="k1">0</div><div class="tr" id="t1"></div><div class="ref" id="f1"></div><div class="spark" id="s1"></div></div>
   <div class="card kc"><div class="ring" id="r2"></div><div class="k">Auto 05-5231</div><div class="v" id="k2">0</div><div class="tr fl" id="t2"></div><div class="ref" id="f2"></div><div class="spark" id="s2"></div></div>
@@ -200,7 +215,7 @@ body.fx-wolken .fx i{top:var(--y);left:-190px;width:var(--s);height:calc(var(--s
   <div class="card wide"><h2>Uitruktijd per dagdeel <span id="dpT"></span></h2><div id="dp"></div><div class="rnote" id="dpN"></div></div>
 </div>
 <div class="row">
-  <div class="card"><h2>Per voertuig <span>dit jaar</span></h2><div id="veh"></div></div>
+  <div class="card"><h2>Per voertuig <span id="vT">dit jaar</span></h2><div id="veh"></div></div>
   <div class="card"><h2>Soort uitruk <span id="tt"></span></h2><div id="typ"></div></div>
 </div>
 <div class="row">
@@ -340,15 +355,15 @@ function statsFor(A,y){
   var cut=off.tot?new Date(off.tot):null;
   var Yc=cut?Y.filter(function(i){return new Date(i.ts)>cut}):Y;
   // Een melding = alarmeringen met dezelfde tekst binnen 3 uur (voertuigen die na elkaar alarm kregen).
-  var last={},grp=0;
+  var last={},grp=0,tcM={};   // tcM: soorten geteld per melding (niet per voertuig)
   Yc.slice().sort(function(p,q){return new Date(p.ts)-new Date(q.ts)}).forEach(function(i){
-    var k=i.tx||i.id,t=new Date(i.ts).getTime();if(last[k]==null||t-last[k]>3*36e5)grp++;last[k]=t});
+    var k=i.tx||i.id,t=new Date(i.ts).getTime();if(last[k]==null||t-last[k]>3*36e5){grp++;var lt=lab(i.type);tcM[lt]=(tcM[lt]||0)+1}last[k]=t});
   var perM=Array(12).fill(0);Yc.forEach(function(i){perM[mOf(i.ts)]++});
   var vc=VEH.map(function(v){return Yc.filter(function(i){return i.voertuigen.indexOf(v)>-1}).length+(+off[v]||0)});
   var YT=grp+(+off.totaal||0);
   var tc={},ot=off.types||{};
   Object.keys(ot).forEach(function(k){var t=lab(k);tc[t]=(tc[t]||0)+(+ot[k]||0)});
-  Yc.forEach(function(i){var t=lab(i.type);tc[t]=(tc[t]||0)+1});
+  Object.keys(tcM).forEach(function(t){tc[t]=(tc[t]||0)+tcM[t]});
   var sT=sumO(tc),warn=[],pm=off.perMaand||{};
   if(off.totaal!=null){
     if(Object.keys(ot).length&&sumO(ot)<+off.totaal)warn.push("Startwaarden: de soorten ("+sumO(ot)+") zijn minder dan het aantal meldingen ("+off.totaal+").");
@@ -365,19 +380,19 @@ function statsFor(A,y){
 var TYD=null,lastY=0;
 function drawTypes(){
   if(!TYD)return;
-  var gd=TYD.gd,names=GROUPS.filter(function(g){return gd[g].n>0}).sort(function(a,b){return gd[b].n-gd[a].n});
-  var mx=Math.max.apply(null,names.map(function(g){return gd[g].n}).concat([1]));
-  var h=names.map(function(g){
-    var o=!!openG[g],col=GCOL[g];
-    var r='<button type="button" class="gh" data-g="'+esc(g)+'" aria-expanded="'+o+'"><i style="background:'+col+'"></i><span>'+esc(g)+'</span><b>'+gd[g].n+'</b><em class="ch">▾</em></button><div class="gb"><i style="width:'+Math.round(gd[g].n/mx*100)+'%;background:'+col+'"></i></div>';
+  var gd=TYD.gd,cg=TYD.cg,cy=TYD.cy,names=GROUPS.filter(function(g){return gd[g].n>0}).sort(function(a,b){return gd[b].n-gd[a].n});
+  var tot=names.reduce(function(a,g){return a+gd[g].n},0),pp=pcts(names.map(function(g){return gd[g].n})),ctot=cg?GROUPS.reduce(function(a,g){return a+(cg[g]||0)},0):0;
+  var h=names.map(function(g,gi){
+    var o=!!openG[g],col=GCOL[g],cp=ctot?(cg[g]||0)/ctot*100:null;
+    var r='<button type="button" class="gh" data-g="'+esc(g)+'" aria-expanded="'+o+'"><i style="background:'+col+'"></i><span>'+esc(g)+'</span><b>'+pp[gi]+'%<em class="ct">'+gd[g].n+'</em></b><em class="ch">▾</em></button><div class="gb"><i style="width:'+(gd[g].n/tot*100).toFixed(1)+'%;background:'+col+'"></i>'+(cp!=null?'<u class="cm" style="left:'+cp.toFixed(1)+'%" title="'+cy+': '+pr(cp)+'"></u>':'')+'</div>';
     if(o){
       var it=gd[g].it.slice().sort(function(a,b){var ga=a[0]===g,gb=b[0]===g;if(ga!==gb)return ga?1:-1;return b[1]-a[1]});
       r+='<div class="gi">'+it.map(function(x){var gen=x[0]===g,auto=GRP0[x[0]]==null;
-        return'<div class="r"><span>'+(gen?'<span class="gm">Niet nader gespecificeerd</span>':esc(x[0])+(auto?'<small>automatisch</small>':''))+'</span><b>'+x[1]+'</b></div>'}).join("")+'</div>';
+        return'<div class="r"><span>'+(gen?'<span class="gm">Niet nader gespecificeerd</span>':esc(x[0])+(auto?'<small>automatisch</small>':''))+'</span><b>'+pr(x[1]/tot*100)+'<em class="ct">'+x[1]+'</em></b></div>'}).join("")+'</div>';
     }
     return r}).join("");
   if(TYD.unspec)h+='<div class="hint">Niet gespecificeerd: '+TYD.unspec+'</div>';
-  $("typ").innerHTML=(h||'<div class="empty">Nog geen gegevens.</div>')+'<div class="hint">Klik op een categorie om te zien welke soorten daarin vallen. Nieuwe soorten worden automatisch ingedeeld.</div>';
+  $("typ").innerHTML=(h||'<div class="empty">Nog geen gegevens.</div>')+'<div class="hint">Klik op een categorie om te zien welke soorten daarin vallen. Nieuwe soorten worden automatisch ingedeeld.'+(cg&&ctot?' Het streepje in een balk is het aandeel in '+cy+'.':'')+'</div>';
 }
 $("typ").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-g]");if(!b)return;var g=b.getAttribute("data-g");openG[g]=!openG[g];drawTypes()});
 
@@ -417,64 +432,93 @@ function drawRecords(A,y,S,now){
 var NLH=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Amsterdam",hour:"numeric",hour12:false,weekday:"short"});
 function nlhw(ts){var o={};NLH.formatToParts(new Date(ts)).forEach(function(p){if(p.type==="hour")o.h=+p.value%24;if(p.type==="weekday")o.wd=p.value});return o}
 var DELEN=[["Nacht","00:00 – 06:00",0,6,"#4b5fd6"],["Ochtend","06:00 – 12:00",6,12,"#f0b429"],["Middag","12:00 – 18:00",12,18,"#f08a24"],["Avond","18:00 – 24:00",18,24,"#8a5cf6"]];
-function drawDagdeel(A,y){
-  var T=meldTs(A.filter(function(i){return yOf(i.ts)===y})),n=T.length,u=Array(24).fill(0),we=0;
+function pcts(arr){            // hele percentages die samen precies 100 zijn (grootste rest eerst)
+  var t=arr.reduce(function(a,c){return a+c},0);if(!t)return arr.map(function(){return 0});
+  var ex=arr.map(function(v){return v/t*100}),fl=ex.map(Math.floor),left=100-fl.reduce(function(a,c){return a+c},0);
+  ex.map(function(v,i){return[v-fl[i],i]}).sort(function(p,q){return q[0]-p[0]}).slice(0,left).forEach(function(x){fl[x[1]]++});return fl}
+function pr(p){return p>0&&p<0.5?"<1%":Math.round(p)+"%"}
+function dagdata(A,y){
+  var T=meldTs(A.filter(function(i){return yOf(i.ts)===y})),u=Array(24).fill(0),we=0;
   T.forEach(function(t){var o=nlhw(t);u[o.h]++;if(o.wd==="Sat"||o.wd==="Sun")we++});
+  return{n:T.length,u:u,we:we,tot:DELEN.map(function(d){var s=0;for(var k=d[2];k<d[3];k++)s+=u[k];return s})};
+}
+function drawDagdeel(A,y,cy){
+  var D=dagdata(A,y),n=D.n,u=D.u,we=D.we,tot=D.tot,C=cy!=null?dagdata(A,cy):null;if(C&&!C.n)C=null;
   if(!n){$("dp").innerHTML='<div class="empty">Nog geen meldingen dit jaar.</div>';$("dpT").textContent="";$("dpN").textContent="";return}
-  var tot=DELEN.map(function(d){var s=0;for(var k=d[2];k<d[3];k++)s+=u[k];return s}),mx=Math.max.apply(null,tot),top=tot.indexOf(mx);
-  var rows=DELEN.map(function(d,i){var p=Math.round(tot[i]/n*100);
-    return'<div class="dpr"><div class="dpn"><b>'+d[0]+'</b><span>'+d[1]+'</span></div><div class="dpb"><i style="width:'+Math.max(2,tot[i]/mx*100)+'%;background:'+d[4]+'"></i></div><div class="dpv"><b>'+tot[i]+'</b><span>'+p+'%</span></div></div>'}).join("");
+  var mx=Math.max.apply(null,tot),top=tot.indexOf(mx),pp=pcts(tot);
+  var rows=DELEN.map(function(d,i){var p=tot[i]/n*100,cp=C?C.tot[i]/C.n*100:null;
+    return'<div class="dpr"><div class="dpn"><b>'+d[0]+'</b><span>'+d[1]+'</span>'+(C?'<span class="cmp">'+cy+': '+pr(cp)+'</span>':'')+'</div><div class="dpb"><i style="width:'+p.toFixed(1)+'%;background:'+d[4]+'"></i>'+(C?'<u class="cm" style="left:'+cp.toFixed(1)+'%" title="'+cy+': '+pr(cp)+'"></u>':'')+'</div><div class="dpv"><b>'+pp[i]+'%</b><span>'+tot[i]+' '+(tot[i]===1?'melding':'meldingen')+'</span></div></div>'}).join("");
   var um=Math.max.apply(null,u.concat([1])),strip='<div class="uu">'+u.map(function(v,k){return'<i title="'+(k<10?"0":"")+k+':00 – '+(k<9?"0":"")+(k+1)+':00: '+v+' meldingen" style="height:'+Math.max(3,v/um*100)+'%;background:'+DELEN[Math.floor(k/6)][4]+'"></i>'}).join("")+'</div><div class="ul"><span>0</span><span>6</span><span>12</span><span>18</span><span>24 u</span></div>';
-  $("dp").innerHTML=rows+'<div class="uh">Per uur</div>'+strip;
+  $("dp").innerHTML=rows+'<div class="uh">Per uur</div>'+strip+(C?'<div class="hint">Het streepje in een balk is het aandeel in '+cy+'.</div>':'');
   $("dpT").textContent=n+" meldingen";
-  $("dpN").textContent="Drukste dagdeel: "+DELEN[top][0].toLowerCase()+" ("+tot[top]+"). Doordeweeks "+(n-we)+" ("+Math.round((n-we)/n*100)+"%), in het weekend "+we+" ("+Math.round(we/n*100)+"%).";
+  var wp=pcts([n-we,we]);
+  $("dpN").textContent="Drukste dagdeel: "+DELEN[top][0].toLowerCase()+" ("+pp[top]+"%). Doordeweeks "+wp[0]+"% ("+(n-we)+"), in het weekend "+wp[1]+"% ("+we+").";
 }
 
+// ----- Jaarkeuze en vergelijken -----
+var selY=null,cmpY;                    // selY: gekozen jaar (null = huidig jaar); cmpY: undefined = automatisch vorig jaar, null = niet vergelijken
+function jarenIn(A,cur){var s={};s[cur]=1;A.forEach(function(i){s[yOf(i.ts)]=1});return Object.keys(s).map(Number).sort(function(a,b){return a-b})}
+function vergelijkJaren(A,y){var s={};A.forEach(function(i){s[yOf(i.ts)]=1});Object.keys(jaren||{}).forEach(function(k){if(/^\d{4}$/.test(k)&&jaren[k]&&jaren[k].meldingen!=null)s[k]=1});delete s[y];return Object.keys(s).map(Number).sort(function(a,b){return b-a})}
+function drawYbar(yrs,y,cur,opts,cy){
+  var h='<span class="yl">Jaar</span><span class="yt">'+yrs.map(function(v){return'<button type="button" data-y="'+v+'"'+(v===y?' class="on" aria-pressed="true"':' aria-pressed="false"')+'>'+v+'</button>'}).join("")+'</span>';
+  if(opts.length)h+='<span class="yl">Vergelijk met</span><select id="cmpSel" aria-label="Vergelijk met jaar"><option value="">Geen</option>'+opts.map(function(v){return'<option value="'+v+'"'+(v===cy?' selected':'')+'>'+v+'</option>'}).join("")+'</select>';
+  else h+='<span class="yh">Vergelijken kan zodra er gegevens van een tweede jaar zijn.</span>';
+  $("ybar").innerHTML=h;
+}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#ybar .yt button");if(!b)return;var v=+b.getAttribute("data-y");selY=v===yOf(new Date())?null:v;cmpY=undefined;render()});
+document.addEventListener("change",function(e){if(e.target&&e.target.id==="cmpSel"){cmpY=e.target.value===""?null:+e.target.value;render()}});
+
 function render(){
-  var A=all(),now=new Date(),y=yOf(now),mo=mOf(now);lastY=y;
+  var A=all(),now=new Date(),cur=yOf(now),yrs=jarenIn(A,cur);lastY=cur;
+  var y=(selY!=null&&yrs.indexOf(selY)>-1)?selY:cur,isCur=y===cur,mo=isCur?mOf(now):11;
+  var cmpOpts=vergelijkJaren(A,y),cy=cmpY===undefined?(cmpOpts.indexOf(y-1)>-1?y-1:null):cmpY;if(cy!=null&&cmpOpts.indexOf(cy)<0)cy=null;
+  drawYbar(yrs,y,cur,cmpOpts,cy);
   var S=statsFor(A,y),off=S.off,grp=S.grp,perM=S.perM,vc=S.vc,YT=S.YT,tc=S.tc,sT=S.sT,vp=S.vp,warn=S.warn.slice();
   var vm=VEH.map(function(v,k){return vp[k][mo]});
   // referentie: het jaar daarvoor (vastgelegd in jaren.json, anders berekend uit de gegevens)
-  var P=statsFor(A,y-1),prev=jaren&&jaren[y-1]?jaren[y-1]:null;
+  var P=cy!=null?statsFor(A,cy):{YT:0,sT:0,vc:[],perM:[],tc:{}},prev=cy!=null&&jaren&&jaren[cy]?jaren[cy]:null,hasP=P.YT>0;
   if(!prev&&P.YT>0){prev={meldingen:P.YT,alarmeringen:P.sT};VEH.forEach(function(v,k){prev[v]=P.vc[k]})}
   var prevM=prev&&prev.perMaand&&prev.perMaand.length===12?prev.perMaand:(P.YT>0?P.perM:null);
-  setV("k1",YT);$("t1").textContent=sT>YT?(sT+" alarmeringen"):(off.totaal?("startwaarde "+off.totaal+" + "+grp+" geteld"):(perM[mo]+" deze maand"));
-  $("f1").textContent=prev&&prev.meldingen!=null?(y-1)+": "+prev.meldingen+" meldingen":"";
-  VEH.forEach(function(v,i){setV("k"+(i+2),vc[i]);$("t"+(i+2)).textContent=vm[i]+" deze maand";
-    $("f"+(i+2)).textContent=prev&&prev[v]!=null?(y-1)+": "+prev[v]:"";
+  var alarmN=A.filter(function(i){return yOf(i.ts)===y}).length;
+  setV("k1",YT);$("t1").textContent=!isCur?(alarmN+" alarmeringen"):(sT>YT?(sT+" alarmeringen"):(off.totaal?("startwaarde "+off.totaal+" + "+grp+" geteld"):(perM[mo]+" deze maand")));
+  $("f1").textContent=prev&&prev.meldingen!=null?cy+": "+prev.meldingen+" meldingen":"";
+  VEH.forEach(function(v,i){setV("k"+(i+2),vc[i]);$("t"+(i+2)).textContent=isCur?vm[i]+" deze maand":nf1(vc[i]/12)+" per maand";
+    $("f"+(i+2)).textContent=prev&&prev[v]!=null?cy+": "+prev[v]:"";
     spark("s"+(i+2),vp[i].slice(0,mo+1),"var("+COL[i]+")");ring("r"+(i+2),YT?vc[i]/YT:0,"var("+COL[i]+")")});
   spark("s1",perM.slice(0,mo+1),"#fff");
   // de balk telt meldingen: alarmeringen van dezelfde melding (bijv. twee voertuigen na elkaar) tellen als één
   var MT=meldTs(A),vandaag=dayKey(now);
   var cn=function(f){return MT.filter(f).length};
-  $("gl").innerHTML=[["Vandaag",cn(function(t){return dayKey(t)===vandaag})],["7 dagen",cn(function(t){return t>=+now-6048e5})],[MAANDN[mo].charAt(0).toUpperCase()+MAANDN[mo].slice(1),cn(function(t){return yOf(t)===y&&mOf(t)===mo})]].map(function(x){return"<div><b>"+x[1]+"</b><span>"+x[0]+"</span></div>"}).join("");
+  $("gl").innerHTML=(!isCur?[["Meldingen",YT],["Alarmeringen",alarmN],["Per maand",nf1(YT/12)]]:[["Vandaag",cn(function(t){return dayKey(t)===vandaag})],["7 dagen",cn(function(t){return t>=+now-6048e5})],[MAANDN[mo].charAt(0).toUpperCase()+MAANDN[mo].slice(1),cn(function(t){return yOf(t)===y&&mOf(t)===mo})]]).map(function(x){return"<div><b>"+x[1]+"</b><span>"+x[0]+"</span></div>"}).join("");
   $("yr").textContent=y;
   if(feedOff&&feedOff.totaal!=null&&+feedOff.jaar!==y&&+feedOff.jaar!==y-1)warn.push("De startwaarden tellen niet mee, want \"jaar\" in data.json is niet "+y+".");
   $("wn").textContent=warn.length?"Let op: "+warn.join(" ")+" Controleer data.json.":"";
-  $("pdfl").innerHTML=jaren&&jaren[y-1]?'<a href="jaaroverzicht/Jaaroverzicht-'+(y-1)+'.pdf" target="_blank" rel="noopener" style="color:inherit">Jaaroverzicht '+(y-1)+' (PDF)</a>':"";
+  var pj=jaren&&jaren[y]&&!isCur?y:(jaren&&jaren[y-1]?y-1:0);$("pdfl").innerHTML=pj?'<a href="jaaroverzicht/Jaaroverzicht-'+pj+'.pdf" target="_blank" rel="noopener" style="color:inherit">Jaaroverzicht '+pj+' (PDF)</a>':"";
 
   // gebiedsgrafiek
   var W=640,H=190,pl=26,pb=22,mx=Math.max.apply(null,perM.concat(prevM||[],[4])),n=Math.ceil(mx/4)*4;
   var xs=function(i){return pl+i*(W-pl-8)/11},ys=function(v){return H-pb-v/n*(H-pb-12)};
   var pts=perM.map(function(v,i){return[xs(i),ys(v)]}),ln=pts.map(function(p,i){return(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)}).join(" ");
   var g="";for(var q=0;q<=4;q++){var yy=ys(n*q/4);g+='<line x1="'+pl+'" x2="'+(W-8)+'" y1="'+yy+'" y2="'+yy+'" stroke="var(--line)"/><text x="0" y="'+(yy+4)+'">'+Math.round(n*q/4)+'</text>'}
-  var lab=MON.map(function(m,i){return'<text x="'+xs(i)+'" y="'+(H-4)+'" text-anchor="middle"'+(i===mo?' style="fill:var(--red);font-weight:700"':'')+'>'+m+'</text>'}).join("");
-  var dots=pts.map(function(p,i){return i<=mo?'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(i===mo?5:3)+'" fill="'+(i===mo?'var(--red)':'var(--card)')+'" stroke="var(--red)" stroke-width="2"><title>'+MON[i]+': '+perM[i]+(prevM?' (vorig jaar '+prevM[i]+')':'')+'</title></circle>':""}).join("");
+  var lab=MON.map(function(m,i){return'<text x="'+xs(i)+'" y="'+(H-4)+'" text-anchor="middle"'+(isCur&&i===mo?' style="fill:var(--red);font-weight:700"':'')+'>'+m+'</text>'}).join("");
+  var dots=pts.map(function(p,i){return i<=mo?'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(isCur&&i===mo?5:3)+'" fill="'+(isCur&&i===mo?'var(--red)':'var(--card)')+'" stroke="var(--red)" stroke-width="2"><title>'+MON[i]+': '+perM[i]+(prevM?' ('+cy+': '+prevM[i]+')':'')+'</title></circle>':""}).join("");
   var up=pts.slice(0,mo+1),lnU=up.map(function(p,i){return(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)}).join(" ");
   var vl=VEH.map(function(v,k){var q=vp[k].slice(0,mo+1);return'<path d="'+q.map(function(c,a){return(a?"L":"M")+xs(a).toFixed(1)+" "+ys(c).toFixed(1)}).join(" ")+'" fill="none" stroke="var('+COL[k]+')" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/>'}).join("");
   $("months").innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4261c" stop-opacity=".35"/><stop offset="1" stop-color="#d4261c" stop-opacity="0"/></linearGradient></defs>'+g+lab+
-   (prevM?'<path d="'+prevM.map(function(c,a){return(a?"L":"M")+xs(a).toFixed(1)+" "+ys(c).toFixed(1)}).join(" ")+'" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round" opacity=".8"><title>Vorig jaar</title></path>':'')+
+   (prevM?'<path d="'+prevM.map(function(c,a){return(a?"L":"M")+xs(a).toFixed(1)+" "+ys(c).toFixed(1)}).join(" ")+'" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round" opacity=".8"><title>'+cy+'</title></path>':'')+
    '<path d="'+lnU+' L'+up[up.length-1][0]+' '+(H-pb)+' L'+up[0][0]+' '+(H-pb)+'Z" fill="url(#ag)"/><path class="area" d="'+lnU+'" fill="none" stroke="var(--red)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>'+vl+dots+'</svg>';
 
-  $("legp").style.display=prevM?"":"none";
-  // per voertuig
-  var mxv=Math.max.apply(null,vc.concat([1]));
-  $("veh").innerHTML=VEH.map(function(v,i){return'<div class="hb"><div class="hl"><span>Auto '+v+'</span><b>'+vc[i]+'</b></div><div class="ht"><i style="width:'+Math.round(vc[i]/mxv*100)+'%;background:var('+COL[i]+')"></i></div><small>'+(YT?Math.round(vc[i]/YT*100):0)+'% van alle meldingen</small></div>'}).join("");
+  $("legp").style.display=prevM?"":"none";if(prevM)$("legp").lastChild.nodeValue=String(cy);
+  // per voertuig: de volle balk is 100% van alle meldingen
+  $("vT").textContent=isCur?"dit jaar":String(y);
+  $("veh").innerHTML=VEH.map(function(v,i){var p=YT?Math.min(100,vc[i]/YT*100):0,cp=hasP&&P.YT?Math.min(100,P.vc[i]/P.YT*100):null;
+    return'<div class="hb"><div class="hl"><span>Auto '+v+'</span><b>'+pr(p)+'</b></div><div class="ht"><i style="width:'+p.toFixed(1)+'%;background:var('+COL[i]+')"></i>'+(cp!=null?'<u class="cm" style="left:'+cp.toFixed(1)+'%" title="'+cy+': '+pr(cp)+'"></u>':'')+'</div><small>'+vc[i]+' '+(vc[i]===1?'uitruk':'uitrukken')+' van '+YT+' meldingen'+(cp!=null?' · '+cy+': '+pr(cp):'')+'</small></div>'}).join("")+(hasP?'<div class="hint">Het streepje in een balk is het aandeel in '+cy+'.</div>':'');
   // soort uitruk
   var gd={};GROUPS.forEach(function(g){gd[g]={n:0,it:[]}});
   Object.keys(tc).forEach(function(t){var g=groepVan(t);if(!gd[g])g="Dienstverlening";gd[g].n+=tc[t];gd[g].it.push([t,tc[t]])});
-  TYD={gd:gd,unspec:YT>sT?YT-sT:0};
-  $("tt").textContent=sT+" alarmeringen";
+  var cg=null;if(hasP){cg={};Object.keys(P.tc).forEach(function(t){var g=groepVan(t);if(!gd[g])g="Dienstverlening";cg[g]=(cg[g]||0)+P.tc[t]})}
+  TYD={gd:gd,unspec:YT>sT?YT-sT:0,cg:cg,cy:cy};
+  $("tt").textContent=YT+" meldingen";
   drawTypes();
   // recent
   var chips=function(i){return'<span class="chip" style="background:'+tcol(nt(i.type))+'">'+esc(nt(i.type))+'</span>'+i.voertuigen.map(function(v){return'<span class="chip" style="background:var('+(VEH.indexOf(v)<0?"--c4":COL[VEH.indexOf(v)])+')">'+esc(v)+'</span>'}).join("")};
@@ -491,7 +535,7 @@ function render(){
     var nw=Date.now()-new Date(i.ts)<36e5,tm=new Date(i.ts).toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Amsterdam"});
     rh+='<li class="a" style="--sc:'+PCOL[+i.prio]+';animation-delay:'+Math.min(n,12)*.04+'s"><div class="tm"><b>'+tm+'</b><span>'+agoShort(i.ts)+'</span></div><div class="m"><b>'+esc(i.loc)+'<span class="p p'+(PCOL[+i.prio]?+i.prio:2)+'">PRIO '+(PCOL[+i.prio]?+i.prio:2)+'</span>'+(nw?'<span class="p new">NIEUW</span>':'')+'</b>'+(i.oms?'<span class="d">'+esc(p2000(i.oms))+'</span>':'')+'<div class="cs">'+chips(i)+'</div></div></li>'});
   $("recent").innerHTML=rh;
-  drawRecords(A,y,S,now);drawDagdeel(A,y);
+  drawRecords(A,y,S,isCur?now:new Date(Date.UTC(y+1,0,2)));drawDagdeel(A,y,hasP?cy:null);
   var L=A[0];$("last").textContent=L?(L.voertuigen.length?L.voertuigen.join(" + ")+" · ":"")+L.loc:"Voer een alarmering in via Beheer";
   tick();
   $("demo").style.display=state.demo?"":"none";
@@ -664,7 +708,7 @@ render();if(DATA_URL){load();setInterval(load,REFRESH_MS)}
   var knop=document.getElementById("autoscroll-knop"),H=document.documentElement;
   H.style.scrollBehavior="auto";
   var c=autoScroll({
-    speed:g("snelheid",100),   // pixels per seconde
+    speed:g("snelheid",32),   // pixels per seconde
     pause:g("pauze",6),       // seconden wachten bovenaan en onderaan
     idle:g("wacht",20),       // seconden pauze na een aanraking
     max:function(){return Math.max(0,H.scrollHeight-window.innerHeight)},
