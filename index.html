@@ -664,7 +664,7 @@ render();if(DATA_URL){load();setInterval(load,REFRESH_MS)}
   var knop=document.getElementById("autoscroll-knop"),H=document.documentElement;
   H.style.scrollBehavior="auto";
   var c=autoScroll({
-    speed:g("snelheid",40),   // pixels per seconde
+    speed:g("snelheid",100),   // pixels per seconde
     pause:g("pauze",6),       // seconden wachten bovenaan en onderaan
     idle:g("wacht",20),       // seconden pauze na een aanraking
     max:function(){return Math.max(0,H.scrollHeight-window.innerHeight)},
