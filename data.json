@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T18:49:42Z",
+ "updated": "2026-12-31T10:55:17Z",
  "bron_tot": "2026-12-18T22:15:00Z",
  "indeling": 4,
  "soorten": {
@@ -11,6 +11,7 @@
   "Brand bijgebouw": "Brand",
   "Brand spoorvervoer": "Brand",
   "Brand sportaccommodatie": "Brand",
+  "Brand winkel": "Brand",
   "Brandgerucht": "Brand",
   "Buitenbrand": "Brand",
   "Buitensluiting": "Dienstverlening",
@@ -21,8 +22,10 @@
   "Industriebrand": "Brand",
   "Liftopsluiting": "Dienstverlening",
   "Luid/optisch alarm": "Alarm",
+  "Nablussen": "Brand",
   "Natuurbrand": "Brand",
   "OMS brandmelding": "Alarm",
+  "OMS drukknopmelding": "Alarm",
   "Ongeval gev. stof": "Leefmilieu",
   "Ongeval spoor": "Ongeval",
   "Ongeval wegvervoer": "Ongeval",
@@ -31,13 +34,22 @@
   "Stank/hind. lucht": "Leefmilieu",
   "Stormschade": "Dienstverlening",
   "Voertuigbrand": "Brand",
-  "Woningbrand": "Brand",
   "Wateroverlast": "Dienstverlening",
-  "Brand winkel": "Brand",
-  "Nablussen": "Brand",
-  "OMS drukknopmelding": "Alarm"
+  "Woningbrand": "Brand"
  },
  "incidents": [
+  {
+   "ts": "2026-12-31T10:54:26Z",
+   "prio": 2,
+   "tx": "bon-04 br container holterenk obs de holterenkstraat holten",
+   "loc": "Buitenbrand (container) op Holterenkstraat in Holten",
+   "oms": "bon-04 br container holterenk obs de holterenkstraat holten",
+   "voertuigen": [
+    "05-5231"
+   ],
+   "id": "169cfed873e0",
+   "type": "Containerbrand"
+  },
   {
    "ts": "2026-12-28T18:21:08Z",
    "prio": 1,
